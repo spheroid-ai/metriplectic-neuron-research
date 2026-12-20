@@ -1,5 +1,10 @@
 # Research history
 
+## Scaling across skills · 20 December 2026
+
+- Clarified that the three controller sizes describe the current simulations. We expect larger networks as we integrate more sensory and motor skills.
+- Explained how to measure energy per successful action over continuous operation. The working paper and experimental results are unchanged.
+
 ## Article update · 20 December 2026
 
 - Documented the three simulated controller sizes, including the visual populations in the hand controller and the separate timing oscillators for Mozart.

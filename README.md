@@ -6,7 +6,7 @@ Spheroid Research · Dan Oprisa and Peter Toth · 20 December 2026
 
 Spheroid is developing a neural architecture inspired by biology and physics. Our goal is a single network that can see, hear, feel and move, learning from the consequences of its own actions.
 
-## 645 metriplectic neurons connect vision, touch and movement
+## Connecting vision, touch and movement
 
 In our simulated arm and hand, groups of neurons oscillate, exchange spikes and dissipate energy. Their timing coordinates the fingers with the arm. Moving the bulb before a trial changed the reach. Moving the socket changed where the hand carried it.
 
@@ -20,19 +20,11 @@ Our network is built from groups of metriplectic neurons. Their rhythms help det
 
 [Watch the experiment](https://spheroid.ai/research/#demo) · [Compare the hand movements](https://spheroid.ai/research/#comparison) · [Inspect the measurements](data/README.md)
 
-## Under 1,000 neurons per controller
+## From separate controllers to a shared network
 
-| Simulated task | Metriplectic neurons | What the circuit does |
-|---|---:|---|
-| [Cube](https://spheroid.ai/#cube) | 358 | Turns, reverses and holds in response to touch cues. |
-| [Mozart](https://spheroid.ai/#piano) | 389 | Plays eight notes in order after hearing the phrase once, using familiar movements, 320 additional timing oscillators and stored sound patterns. |
-| [Bulb](https://spheroid.ai/research/#comparison) | 645 | Uses visual cues, joint feedback and fingertip forces to guide the bulb to the socket opening. |
+The [cube](https://spheroid.ai/#cube), [Mozart](https://spheroid.ai/#piano) and [bulb](https://spheroid.ai/research/#comparison) simulations use separate controllers. The [research article](https://spheroid.ai/research/#controllers) reports their sizes and the additional timing and memory resources used in the musical task.
 
-These are separate task-specific networks. For the bulb, three camera views drive 252 neurons through supplied colour filters. The remaining 393 comprise 60 touch cells, 56 for joint feedback, 168 for motor control, 28 for slower rhythms, 80 unused auditory cells and one cue cell. Counts include the entire circuit even where a film shows a selection of its activity.
-
-## Our hardware target is always-on control at 20 W
-
-We want compact networks that can learn from far fewer human demonstrations and use less energy per successful action. Our [20 W target](https://spheroid.ai/research/#hardware) covers the onboard computer, excluding motors and offline training. Actual power and comparative savings remain unmeasured.
+We expect larger networks as we combine vision, hearing, touch and movement. Our goal is continuous learning and control on the robot. The [onboard power target](https://spheroid.ai/research/#hardware) applies to the computer, excluding motors and offline training. We still need to measure the power it draws in operation.
 
 - **Training through evolution and experience.** Across simulated trials, selection favours circuits that improve the movement. Within a piano practice trial, motor and pressure signals change selected connections. We set the learning rate η to 0.25 per 50 ms update. The [calculation](interaction.py) shows how the local evidence and energy factor scale it.
 - **More self-play, less human data.** We want to learn across simulated tasks with a few demonstrations, then test how much knowledge carries over to physical hands.

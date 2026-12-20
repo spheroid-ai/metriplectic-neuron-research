@@ -220,10 +220,10 @@
 <figcaption>The two routes have equal strength. We average their signals and square the amplitude. Relative phase determines the result. This illustrates a mechanism we want networks to discover. The motor experiment above tested a designed firing pathway. <a href="https://github.com/spheroid-ai/metriplectic-neuron-research/blob/v0.6/interaction.py">Check the calculation.</a></figcaption></figure>
 </div></details></section>
 <div class="wide counts" id="controllers">
-<div class="label">Three separate controllers in simulation</div>
-<h3>Under 1,000 neurons each</h3>
+<div class="label">Current simulations &nbsp; / &nbsp; Three separate controllers</div>
+<h3>Inside the three controllers</h3>
 <div class="examples"><a href="https://spheroid.ai/#cube"><strong>358</strong>Turn a cube ↗</a><a href="https://spheroid.ai/#piano"><strong>389</strong>Play Mozart ↗</a><a href="#demo"><strong>645</strong>Carry a bulb ↑</a></div>
-<p class="scope">We count metriplectic neurons. The Mozart circuit also uses 320 timing oscillators and a separate store of sound patterns. Each task has its own wiring, calibration and training. Memory and electricity use need separate measurements.</p>
+<p class="scope">Each of these simulations used fewer than 1,000 metriplectic neurons. The Mozart circuit also used 320 timing oscillators and a separate store of sound patterns. Each controller had its own wiring, calibration and training.</p>
 </div>
 <section id="next"><div class="prose"><div class="tag">06 &nbsp; / &nbsp; The research programme</div>
 <h2>What should carry over?</h2>
@@ -241,10 +241,10 @@
 <div class="label">Research goals &nbsp; / &nbsp; Onboard intelligence</div>
 <h3>Always on at <em>20 W</em></h3>
 <p>We want a robot that can sense, remember and act all day on battery power. Our target covers the onboard computer, including sensory processing, memory, adaptation and control. It excludes motors and offline training. We have yet to measure it on hardware.</p>
-<div><h4>Smaller networks</h4><p>Each neuron carries an evolving state. We want its rhythm and its connections to do enough work that a compact network can control many movements. A first test is to combine abilities that currently need separate circuits.</p></div>
+<div><h4>Scaling across skills</h4><p>We expect the network to grow as we combine vision, sound, touch and movement. A first test is whether one network can learn a new skill while retaining earlier ones. We’ll measure how much extra memory, training and power each skill requires.</p></div>
 <div><h4>A different way to train</h4><p>Across trials, we vary circuits in simulation and keep changes that improve movement. During practice, the timing of two local signals can write a memory. We want the two processes to work together across tasks.</p></div>
 <div><h4>Less human data</h4><p>We aim to replace much of the demonstration data with self-play. Let the robot practise on varied objects in simulation, then measure how many human demonstrations it still needs on a new one.</p></div>
-<div><h4>Less energy per action</h4><p>We want to reduce the electricity a robot uses to make a successful movement. That includes processing the sensors and updating memory, even between movements. We need to measure it at the computer’s power supply.</p></div>
+<div><h4>Less energy per action</h4><p>A robot that waits for a signal still spends energy watching and listening. To measure the cost of continuous control, we would meter the onboard computer over the entire task, including pauses, corrections and failed attempts, then divide by the number of successes.</p></div>
 <div><h4>Hardware that oscillates</h4><p>Today, software calculates how each oscillator moves. A physical oscillator can generate the rhythm directly. We’re exploring how digital circuits could read and steer a network of those devices.</p></div>
 <p class="scope">A fair comparison with today’s robot policies would hold task success, speed and sensing conditions fixed. We would count model memory, demonstration time, simulation and training costs, and joules per successful movement. Today’s leading robot policies can handle a much wider range of tasks. Whether our approach can reduce those costs at comparable capability remains open.</p>
 </div></section>
