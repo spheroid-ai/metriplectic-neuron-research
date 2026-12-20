@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Spheroid Research</title>
+  <id>https://spheroid.ai/research/</id>
+  <link href="https://spheroid.ai/research/feed.xml" rel="self"/>
+  <link href="https://spheroid.ai/research/"/>
+  <updated>2026-12-20T14:30:00Z</updated>
+  <entry>
+    <title>Computing with Metriplectic Neurons · Working paper 0.6</title>
+    <id>https://github.com/spheroid-ai/metriplectic-neuron-research/tree/v0.6</id>
+    <author><name>Dan Oprisa</name></author>
+    <author><name>Peter Toth</name></author>
+    <link href="https://spheroid.ai/research/"/>
+    <link href="https://spheroid.ai/research/paper/main.pdf" rel="enclosure" type="application/pdf"/>
+    <updated>2026-12-20T14:30:00Z</updated>
+    <summary>How groups of oscillating neurons can use feedback to guide movement and retain a memory after practice. Includes simulations, interactive comparisons and the working paper.</summary>
+  </entry>
+</feed>

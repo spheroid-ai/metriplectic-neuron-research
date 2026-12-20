@@ -1,0 +1,558 @@
+\begin{thebibliography}{78}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Oprisa and Toth(2017)]{critical}
+Dan Oprisa and Peter Toth.
+\newblock {Criticality \& Deep Learning I: Generally Weighted Nets}.
+\newblock \href{https://arxiv.org/abs/1702.08039}{arXiv:1702.08039}, 2017.
+
+\bibitem[Oprisa and Toth(2018)]{draft}
+Dan Oprisa and Peter Toth.
+\newblock {Real World Networks as a (discrete) Gauge Theory}.
+\newblock Unpublished working manuscript begun in 2018, equations 23--25 and
+  Section 7.2, 2018.
+
+\bibitem[Toth et~al.(2020)Toth, Rezende, Jaegle, Racanière, Botev, and
+  Higgins]{hgn}
+Peter Toth, Danilo~Jimenez Rezende, Andrew Jaegle, Sébastien Racanière,
+  Aleksandar Botev, and Irina Higgins.
+\newblock {Hamiltonian Generative Networks}.
+\newblock In \emph{International Conference on Learning Representations}, 2020.
+\newblock URL \url{https://arxiv.org/abs/1909.13789}.
+
+\bibitem[Oprisa and Toth(2026)]{metr}
+Dan Oprisa and Peter Toth.
+\newblock {Metriplector: From Field Theory to Neural Architecture}.
+\newblock \href{https://arxiv.org/abs/2603.29496}{arXiv:2603.29496}, 2026.
+
+\bibitem[Morrison(1986)]{morrison}
+Philip~J. Morrison.
+\newblock {A paradigm for joined Hamiltonian and dissipative systems}.
+\newblock \emph{Physica D: Nonlinear Phenomena}, 18:\penalty0 410--419, 1986.
+\newblock \doi{10.1016/0167-2789(86)90209-5}.
+
+\bibitem[Grmela and Öttinger(1997)]{grmela}
+Miroslav Grmela and Hans~Christian Öttinger.
+\newblock {Dynamics and thermodynamics of complex fluids. I. Development of a
+  general formalism}.
+\newblock \emph{Physical Review E}, 56:\penalty0 6620--6632, 1997.
+\newblock \doi{10.1103/physreve.56.6620}.
+
+\bibitem[Öttinger and Grmela(1997)]{ottinger}
+Hans~Christian Öttinger and Miroslav Grmela.
+\newblock {Dynamics and thermodynamics of complex fluids. II. Illustrations of
+  a general formalism}.
+\newblock \emph{Physical Review E}, 56:\penalty0 6633--6655, 1997.
+\newblock \doi{10.1103/physreve.56.6633}.
+
+\bibitem[Todorov et~al.(2012)Todorov, Erez, and Tassa]{mujoco}
+Emanuel Todorov, Tom Erez, and Yuval Tassa.
+\newblock {MuJoCo: A physics engine for model-based control}.
+\newblock In \emph{2012 IEEE/RSJ International Conference on Intelligent Robots
+  and Systems}, pages 5026--5033, 2012.
+\newblock \doi{10.1109/iros.2012.6386109}.
+
+\bibitem[{Sharpa}(2026)]{sharpa}
+{Sharpa}.
+\newblock {Sharpa Wave. Dynamic Tactile Array and technical specifications},
+  2026.
+\newblock URL \url{https://www.sharpa.com/pages/wave}.
+\newblock Product description accessed December 20, 2026.
+
+\bibitem[Wilson(1974)]{wilson}
+Kenneth~G. Wilson.
+\newblock {Confinement of quarks}.
+\newblock \emph{Physical Review D}, 10:\penalty0 2445--2459, 1974.
+\newblock \doi{10.1103/physrevd.10.2445}.
+
+\bibitem[Singer(2011)]{singer}
+A.~Singer.
+\newblock {Angular synchronization by eigenvectors and semidefinite
+  programming}.
+\newblock \emph{Applied and Computational Harmonic Analysis}, 30:\penalty0
+  20--36, 2011.
+\newblock \doi{10.1016/j.acha.2010.02.001}.
+
+\bibitem[Singer and Wu(2012)]{sync}
+A.~Singer and H.-T. Wu.
+\newblock {Vector diffusion maps and the connection Laplacian}.
+\newblock \emph{Communications on Pure and Applied Mathematics}, 65:\penalty0
+  1067--1144, 2012.
+\newblock \doi{10.1002/cpa.21395}.
+
+\bibitem[Kenyon(2011)]{kenyon}
+Richard Kenyon.
+\newblock {Spanning forests and the vector bundle Laplacian}.
+\newblock \emph{The Annals of Probability}, 39:\penalty0 1983--2017, 2011.
+\newblock \doi{10.1214/10-aop596}.
+
+\bibitem[Gao et~al.(2021)Gao, Brodzki, and Mukherjee]{gao}
+Tingran Gao, Jacek Brodzki, and Sayan Mukherjee.
+\newblock {The Geometry of Synchronization Problems and Learning Group
+  Actions}.
+\newblock \emph{Discrete \& Computational Geometry}, 65:\penalty0 150--211,
+  2021.
+\newblock \doi{10.1007/s00454-019-00100-2}.
+
+\bibitem[Fujita and Matsui(2002)]{fujita}
+Yukari Fujita and Tetsuo Matsui.
+\newblock {Quantum gauged neural network: U(1) gauge theory}.
+\newblock In \emph{Proceedings of the 9th International Conference on Neural
+  Information Processing, 2002. ICONIP '02.}, pages 1360--1367, 2002.
+\newblock \doi{10.1109/iconip.2002.1202843}.
+
+\bibitem[Kemuriyama et~al.(2005)Kemuriyama, Matsui, and Sakakibara]{gauge}
+Motohiro Kemuriyama, Tetsuo Matsui, and Kazuhiko Sakakibara.
+\newblock {Gauged neural network: Phase structure, learning, and associative
+  memory}.
+\newblock \emph{Physica A: Statistical Mechanics and its Applications},
+  356:\penalty0 525--553, 2005.
+\newblock \doi{10.1016/j.physa.2005.05.083}.
+
+\bibitem[Cohen et~al.(2019)Cohen, Weiler, Kicanaoglu, and Welling]{cohen}
+Taco~S. Cohen, Maurice Weiler, Berkay Kicanaoglu, and Max Welling.
+\newblock {Gauge Equivariant Convolutional Networks and the Icosahedral CNN}.
+\newblock \href{https://arxiv.org/abs/1902.04615}{arXiv:1902.04615}, 2019.
+
+\bibitem[de~Haan et~al.(2020)de~Haan, Weiler, Cohen, and Welling]{haan}
+Pim de~Haan, Maurice Weiler, Taco Cohen, and Max Welling.
+\newblock {Gauge Equivariant Mesh CNNs: Anisotropic convolutions on geometric
+  graphs}.
+\newblock \href{https://arxiv.org/abs/2003.05425}{arXiv:2003.05425}, 2020.
+
+\bibitem[Bodnar et~al.(2022)Bodnar, Giovanni, Chamberlain, Liò, and
+  Bronstein]{sheaf}
+Cristian Bodnar, Francesco~Di Giovanni, Benjamin~Paul Chamberlain, Pietro Liò,
+  and Michael~M. Bronstein.
+\newblock {Neural Sheaf Diffusion: A Topological Perspective on Heterophily and
+  Oversmoothing in GNNs}.
+\newblock \href{https://arxiv.org/abs/2202.04579}{arXiv:2202.04579}, 2022.
+
+\bibitem[Choi et~al.(2026)Choi, Choi, and Kang]{choi}
+Yoonhyuk Choi, Jiho Choi, and Jiwoo Kang.
+\newblock {Gauge-Equivariant Graph Networks via Self-Interference
+  Cancellation}.
+\newblock In \emph{Proceedings of the 43rd International Conference on Machine
+  Learning}, volume 306 of \emph{PMLR}, pages 19996--20020, 2026.
+\newblock URL \url{https://proceedings.mlr.press/v306/choi26d.html}.
+
+\bibitem[Kuramoto(1984)]{kura2}
+Yoshiki Kuramoto.
+\newblock \emph{{Chemical Oscillations, Waves, and Turbulence}}.
+\newblock Springer, Berlin, Heidelberg, 1984.
+\newblock \doi{10.1007/978-3-642-69689-3}.
+
+\bibitem[Sakaguchi and Kuramoto(1986)]{sakaguchi}
+Hidetsugu Sakaguchi and Yoshiki Kuramoto.
+\newblock {A Soluble Active Rotator Model Showing Phase Transitions via Mutual
+  Entrainment}.
+\newblock \emph{Progress of Theoretical Physics}, 76:\penalty0 576--581, 1986.
+\newblock \doi{10.1143/ptp.76.576}.
+
+\bibitem[Acebrón et~al.(2005)Acebrón, Bonilla, Pérez~Vicente, Ritort, and
+  Spigler]{kuramoto}
+Juan~A. Acebrón, L.~L. Bonilla, Conrad~J. Pérez~Vicente, Félix Ritort, and
+  Renato Spigler.
+\newblock {The Kuramoto model: A simple paradigm for synchronization
+  phenomena}.
+\newblock \emph{Reviews of Modern Physics}, 77:\penalty0 137--185, 2005.
+\newblock \doi{10.1103/revmodphys.77.137}.
+
+\bibitem[Dörfler and Bullo(2014)]{dorfler}
+Florian Dörfler and Francesco Bullo.
+\newblock {Synchronization in complex networks of phase oscillators: A survey}.
+\newblock \emph{Automatica}, 50:\penalty0 1539--1564, 2014.
+\newblock \doi{10.1016/j.automatica.2014.04.012}.
+
+\bibitem[Wiley et~al.(2006)Wiley, Strogatz, and Girvan]{strogatz}
+Daniel~A. Wiley, Steven~H. Strogatz, and Michelle Girvan.
+\newblock {The size of the sync basin}.
+\newblock \emph{Chaos: An Interdisciplinary Journal of Nonlinear Science},
+  16:\penalty0 015103, 2006.
+\newblock \doi{10.1063/1.2165594}.
+
+\bibitem[Arnaudon et~al.(2022)Arnaudon, Peach, Petri, and Expert]{hodge}
+Alexis Arnaudon, Robert~L. Peach, Giovanni Petri, and Paul Expert.
+\newblock {Connecting Hodge and Sakaguchi-Kuramoto through a mathematical
+  framework for coupled oscillators on simplicial complexes}.
+\newblock \emph{Communications Physics}, 5:\penalty0 211, 2022.
+\newblock \doi{10.1038/s42005-022-00963-7}.
+
+\bibitem[Hoppensteadt and Izhikevich(1996{\natexlab{a}})]{hop}
+Frank~C. Hoppensteadt and Eugene~M. Izhikevich.
+\newblock {Synaptic organizations and dynamical properties of weakly connected
+  neural oscillators}.
+\newblock \emph{Biological Cybernetics}, 75:\penalty0 117--127,
+  1996{\natexlab{a}}.
+\newblock \doi{10.1007/s004220050279}.
+
+\bibitem[Hoppensteadt and Izhikevich(1996{\natexlab{b}})]{memory}
+Frank~C. Hoppensteadt and Eugene~M. Izhikevich.
+\newblock {Synaptic organizations and dynamical properties of weakly connected
+  neural oscillators II. Learning phase information}.
+\newblock \emph{Biological Cybernetics}, 75:\penalty0 129--135,
+  1996{\natexlab{b}}.
+\newblock \doi{10.1007/s004220050280}.
+
+\bibitem[Aonishi(1998)]{aonishi}
+Toru Aonishi.
+\newblock {Phase transitions of an oscillator neural network with a standard
+  Hebb learning rule}.
+\newblock \emph{Physical Review E}, 58:\penalty0 4865--4871, 1998.
+\newblock \doi{10.1103/physreve.58.4865}.
+
+\bibitem[Seliger et~al.(2002)Seliger, Young, and Tsimring]{seliger}
+Philip Seliger, Stephen~C. Young, and Lev~S. Tsimring.
+\newblock {Plasticity and learning in a network of coupled phase oscillators}.
+\newblock \emph{Physical Review E}, 65:\penalty0 041906, 2002.
+\newblock \doi{10.1103/physreve.65.041906}.
+
+\bibitem[Aoki and Aoyagi(2009)]{aoki}
+Takaaki Aoki and Toshio Aoyagi.
+\newblock {Co-evolution of Phases and Connection Strengths in a Network of
+  Phase Oscillators}.
+\newblock \emph{Physical Review Letters}, 102:\penalty0 034101, 2009.
+\newblock \doi{10.1103/physrevlett.102.034101}.
+
+\bibitem[Ba et~al.(2016)Ba, Hinton, Mnih, Leibo, and Ionescu]{fast}
+Jimmy Ba, Geoffrey Hinton, Volodymyr Mnih, Joel~Z. Leibo, and Catalin Ionescu.
+\newblock {Using Fast Weights to Attend to the Recent Past}.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~29, 2016.
+\newblock URL \url{https://arxiv.org/abs/1610.06258}.
+
+\bibitem[Miconi et~al.(2018)Miconi, Stanley, and Clune]{plastic}
+Thomas Miconi, Kenneth Stanley, and Jeff Clune.
+\newblock {Differentiable plasticity: training plastic neural networks with
+  backpropagation}.
+\newblock In \emph{Proceedings of the 35th International Conference on Machine
+  Learning}, volume~80 of \emph{Proceedings of Machine Learning Research},
+  pages 3559--3568, 2018.
+\newblock URL \url{https://proceedings.mlr.press/v80/miconi18a.html}.
+
+\bibitem[Bellec et~al.(2020)Bellec, Scherr, Subramoney, Hajek, Salaj,
+  Legenstein, and Maass]{eprop}
+Guillaume Bellec, Franz Scherr, Anand Subramoney, Elias Hajek, Darian Salaj,
+  Robert Legenstein, and Wolfgang Maass.
+\newblock {A solution to the learning dilemma for recurrent networks of spiking
+  neurons}.
+\newblock \emph{Nature Communications}, 11:\penalty0 3625, 2020.
+\newblock \doi{10.1038/s41467-020-17236-y}.
+
+\bibitem[Hodgkin and Huxley(1952)]{hod}
+A.~L. Hodgkin and A.~F. Huxley.
+\newblock {A quantitative description of membrane current and its application
+  to conduction and excitation in nerve}.
+\newblock \emph{The Journal of Physiology}, 117:\penalty0 500--544, 1952.
+\newblock \doi{10.1113/jphysiol.1952.sp004764}.
+
+\bibitem[Izhikevich(2003)]{spike}
+E.M. Izhikevich.
+\newblock {Simple model of spiking neurons}.
+\newblock \emph{IEEE Transactions on Neural Networks}, 14:\penalty0 1569--1572,
+  2003.
+\newblock \doi{10.1109/tnn.2003.820440}.
+
+\bibitem[Tsodyks and Markram(1997)]{short}
+Misha~V. Tsodyks and Henry Markram.
+\newblock {The neural code between neocortical pyramidal neurons depends on
+  neurotransmitter release probability}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 94:\penalty0
+  719--723, 1997.
+\newblock \doi{10.1073/pnas.94.2.719}.
+
+\bibitem[Buzsáki and Draguhn(2004)]{bio}
+György Buzsáki and Andreas Draguhn.
+\newblock {Neuronal Oscillations in Cortical Networks}.
+\newblock \emph{Science}, 304:\penalty0 1926--1929, 2004.
+\newblock \doi{10.1126/science.1099745}.
+
+\bibitem[Lisman and Buzsaki(2008)]{buzsaki}
+J.~Lisman and G.~Buzsaki.
+\newblock {A Neural Coding Scheme Formed by the Combined Function of Gamma and
+  Theta Oscillations}.
+\newblock \emph{Schizophrenia Bulletin}, 34:\penalty0 974--980, 2008.
+\newblock \doi{10.1093/schbul/sbn060}.
+
+\bibitem[Fries(2015)]{fries}
+Pascal Fries.
+\newblock {Rhythms for Cognition: Communication through Coherence}.
+\newblock \emph{Neuron}, 88:\penalty0 220--235, 2015.
+\newblock \doi{10.1016/j.neuron.2015.09.034}.
+
+\bibitem[Womelsdorf et~al.(2007)Womelsdorf, Schoffelen, Oostenveld, Singer,
+  Desimone, Engel, and Fries]{womel}
+Thilo Womelsdorf, Jan-Mathijs Schoffelen, Robert Oostenveld, Wolf Singer,
+  Robert Desimone, Andreas~K. Engel, and Pascal Fries.
+\newblock {Modulation of Neuronal Interactions Through Neuronal
+  Synchronization}.
+\newblock \emph{Science}, 316:\penalty0 1609--1612, 2007.
+\newblock \doi{10.1126/science.1139597}.
+
+\bibitem[Markram et~al.(1997)Markram, Lübke, Frotscher, and Sakmann]{markram2}
+Henry Markram, Joachim Lübke, Michael Frotscher, and Bert Sakmann.
+\newblock {Regulation of Synaptic Efficacy by Coincidence of Postsynaptic APs
+  and EPSPs}.
+\newblock \emph{Science}, 275:\penalty0 213--215, 1997.
+\newblock \doi{10.1126/science.275.5297.213}.
+
+\bibitem[Bi and Poo(1998)]{bi}
+Guo-qiang Bi and Mu-ming Poo.
+\newblock {Synaptic Modifications in Cultured Hippocampal Neurons: Dependence
+  on Spike Timing, Synaptic Strength, and Postsynaptic Cell Type}.
+\newblock \emph{The Journal of Neuroscience}, 18:\penalty0 10464--10472, 1998.
+\newblock \doi{10.1523/jneurosci.18-24-10464.1998}.
+
+\bibitem[Gerstner et~al.(2018)Gerstner, Lehmann, Liakoni, Corneil, and
+  Brea]{eligibility}
+Wulfram Gerstner, Marco Lehmann, Vasiliki Liakoni, Dane Corneil, and Johanni
+  Brea.
+\newblock {Eligibility Traces and Plasticity on Behavioral Time Scales:
+  Experimental Support of NeoHebbian Three-Factor Learning Rules}.
+\newblock \emph{Frontiers in Neural Circuits}, 12:\penalty0 53, 2018.
+\newblock \doi{10.3389/fncir.2018.00053}.
+
+\bibitem[Attwell and Laughlin(2001)]{attwell}
+David Attwell and Simon~B. Laughlin.
+\newblock {An Energy Budget for Signaling in the Grey Matter of the Brain}.
+\newblock \emph{Journal of Cerebral Blood Flow \& Metabolism}, 21:\penalty0
+  1133--1145, 2001.
+\newblock \doi{10.1097/00004647-200110000-00001}.
+
+\bibitem[Howarth et~al.(2012)Howarth, Gleeson, and Attwell]{howarth}
+Clare Howarth, Padraig Gleeson, and David Attwell.
+\newblock {Updated Energy Budgets for Neural Computation in the Neocortex and
+  Cerebellum}.
+\newblock \emph{Journal of Cerebral Blood Flow \& Metabolism}, 32:\penalty0
+  1222--1232, 2012.
+\newblock \doi{10.1038/jcbfm.2012.35}.
+
+\bibitem[Grmela(2018)]{guide}
+Miroslav Grmela.
+\newblock {GENERIC guide to the multiscale dynamics and thermodynamics}.
+\newblock \emph{Journal of Physics Communications}, 2:\penalty0 032001, 2018.
+\newblock \doi{10.1088/2399-6528/aab642}.
+
+\bibitem[Zaidni and Morrison(2025)]{four}
+Azeddine Zaidni and Philip~J. Morrison.
+\newblock {Metriplectic 4-bracket algorithm for constructing thermodynamically
+  consistent dynamical systems}.
+\newblock \href{https://arxiv.org/abs/2501.00159}{arXiv:2501.00159}, 2025.
+
+\bibitem[Öttinger(2006)]{mielke}
+Hans~Christian Öttinger.
+\newblock {Nonequilibrium thermodynamics for open systems}.
+\newblock \emph{Physical Review E}, 73:\penalty0 036126, 2006.
+\newblock \doi{10.1103/physreve.73.036126}.
+
+\bibitem[van~der Schaft and Jeltsema(2014)]{port}
+Arjan van~der Schaft and Dimitri Jeltsema.
+\newblock {Port-Hamiltonian Systems Theory: An Introductory Overview}.
+\newblock \emph{Foundations and Trends in Systems and Control}, 1:\penalty0
+  173--378, 2014.
+\newblock \doi{10.1561/2600000002}.
+
+\bibitem[Moses~Badlyan et~al.(2018)Moses~Badlyan, Maschke, Beattie, and
+  Mehrmann]{openPort}
+A.~Moses~Badlyan, B.~Maschke, C.~Beattie, and V.~Mehrmann.
+\newblock {Open physical systems: from GENERIC to port-Hamiltonian systems}.
+\newblock \href{https://arxiv.org/abs/1804.04064}{arXiv:1804.04064}, 2018.
+
+\bibitem[Mehrmann et~al.(2017)Mehrmann, Morandin, Olmi, and Schöll]{power}
+Volker Mehrmann, Riccardo Morandin, Simona Olmi, and Eckehard Schöll.
+\newblock {Qualitative Stability and Synchronicity Analysis of Power Network
+  Models in Port-Hamiltonian Form}.
+\newblock \href{https://arxiv.org/abs/1712.03160}{arXiv:1712.03160}, 2017.
+
+\bibitem[Gonzalez(1996)]{gonzalez}
+O.~Gonzalez.
+\newblock {Time integration and discrete Hamiltonian systems}.
+\newblock \emph{Journal of Nonlinear Science}, 6:\penalty0 449--467, 1996.
+\newblock \doi{10.1007/bf02440162}.
+
+\bibitem[Öttinger(2018)]{integrators}
+Hans~Christian Öttinger.
+\newblock {GENERIC Integrators: Structure Preserving Time Integration for
+  Thermodynamic Systems}.
+\newblock \emph{Journal of Non-Equilibrium Thermodynamics}, 43:\penalty0
+  89--100, 2018.
+\newblock \doi{10.1515/jnet-2017-0034}.
+
+\bibitem[Yoshida(1990)]{yoshida}
+Haruo Yoshida.
+\newblock {Construction of higher order symplectic integrators}.
+\newblock \emph{Physics Letters A}, 150:\penalty0 262--268, 1990.
+\newblock \doi{10.1016/0375-9601(90)90092-3}.
+
+\bibitem[Greydanus et~al.(2019)Greydanus, Dzamba, and Yosinski]{ham}
+Sam Greydanus, Misko Dzamba, and Jason Yosinski.
+\newblock {Hamiltonian Neural Networks}.
+\newblock \href{https://arxiv.org/abs/1906.01563}{arXiv:1906.01563}, 2019.
+
+\bibitem[Cranmer et~al.(2020)Cranmer, Greydanus, Hoyer, Battaglia, Spergel, and
+  Ho]{lag}
+Miles Cranmer, Sam Greydanus, Stephan Hoyer, Peter Battaglia, David Spergel,
+  and Shirley Ho.
+\newblock {Lagrangian Neural Networks}.
+\newblock \href{https://arxiv.org/abs/2003.04630}{arXiv:2003.04630}, 2020.
+
+\bibitem[Šípka and Pavelka(2021)]{learning}
+Martin Šípka and Michal Pavelka.
+\newblock {Learning the GENERIC evolution}.
+\newblock \href{https://arxiv.org/abs/2109.12659}{arXiv:2109.12659}, 2021.
+
+\bibitem[Zhang et~al.(2022)Zhang, Shin, and Karniadakis]{gn}
+Zhen Zhang, Yeonjong Shin, and George~Em Karniadakis.
+\newblock {GFINNs: GENERIC formalism informed neural networks for deterministic
+  and stochastic dynamical systems}.
+\newblock \emph{Philosophical Transactions of the Royal Society A},
+  380:\penalty0 20210207, 2022.
+\newblock \doi{10.1098/rsta.2021.0207}.
+
+\bibitem[Scellier and Bengio(2017)]{scellier}
+Benjamin Scellier and Yoshua Bengio.
+\newblock {Equilibrium Propagation: Bridging the Gap between Energy-Based
+  Models and Backpropagation}.
+\newblock \emph{Frontiers in Computational Neuroscience}, 11:\penalty0 24,
+  2017.
+\newblock \doi{10.3389/fncom.2017.00024}.
+
+\bibitem[Stern et~al.(2021)Stern, Hexner, Rocks, and Liu]{stern}
+Menachem Stern, Daniel Hexner, Jason~W. Rocks, and Andrea~J. Liu.
+\newblock {Supervised Learning in Physical Networks: From Machine Learning to
+  Learning Machines}.
+\newblock \emph{Physical Review X}, 11:\penalty0 021045, 2021.
+\newblock \doi{10.1103/physrevx.11.021045}.
+
+\bibitem[Dillavou et~al.(2022)Dillavou, Stern, Liu, and Durian]{dillavou}
+Sam Dillavou, Menachem Stern, Andrea~J. Liu, and Douglas~J. Durian.
+\newblock {Demonstration of Decentralized Physics-Driven Learning}.
+\newblock \emph{Physical Review Applied}, 18:\penalty0 014040, 2022.
+\newblock \doi{10.1103/physrevapplied.18.014040}.
+
+\bibitem[Wang et~al.(2024)Wang, Wanjura, and Marquardt]{wang}
+Qingshan Wang, Clara~C. Wanjura, and Florian Marquardt.
+\newblock {Training coupled phase oscillators as a neuromorphic platform using
+  equilibrium propagation}.
+\newblock \emph{Neuromorphic Computing and Engineering}, 4:\penalty0 034014,
+  2024.
+\newblock \doi{10.1088/2634-4386/ad752b}.
+
+\bibitem[Jaras et~al.(2025)Jaras, Orchard, Maldonado, and Vergara]{jaras}
+Ismael Jaras, Marcos~E. Orchard, Pedro~E. Maldonado, and Rodrigo~C. Vergara.
+\newblock {Unveiling the role of local metabolic constraints on the structure
+  and activity of spiking neural networks}.
+\newblock \emph{PLOS Computational Biology}, 21:\penalty0 e1013148, 2025.
+\newblock \doi{10.1371/journal.pcbi.1013148}.
+
+\bibitem[Still et~al.(2012)Still, Sivak, Bell, and Crooks]{thermal}
+Susanne Still, David~A. Sivak, Anthony~J. Bell, and Gavin~E. Crooks.
+\newblock {Thermodynamics of Prediction}.
+\newblock \emph{Physical Review Letters}, 109:\penalty0 120604, 2012.
+\newblock \doi{10.1103/physrevlett.109.120604}.
+
+\bibitem[Torrejon et~al.(2017)Torrejon, Riou, Araujo, Tsunegi, Khalsa,
+  Querlioz, Bortolotti, Cros, Yakushiji, Fukushima, Kubota, Yuasa, Stiles, and
+  Grollier]{spin}
+Jacob Torrejon, Mathieu Riou, Flavio~Abreu Araujo, Sumito Tsunegi, Guru Khalsa,
+  Damien Querlioz, Paolo Bortolotti, Vincent Cros, Kay Yakushiji, Akio
+  Fukushima, Hitoshi Kubota, Shinji Yuasa, Mark~D. Stiles, and Julie Grollier.
+\newblock {Neuromorphic computing with nanoscale spintronic oscillators}.
+\newblock \emph{Nature}, 547:\penalty0 428--431, 2017.
+\newblock \doi{10.1038/nature23011}.
+
+\bibitem[Romera et~al.(2018)Romera, Talatchian, Tsunegi, Abreu~Araujo, Cros,
+  Bortolotti, Trastoy, Yakushiji, Fukushima, Kubota, Yuasa, Ernoult,
+  Vodenicarevic, Hirtzlin, Locatelli, Querlioz, and Grollier]{romera}
+Miguel Romera, Philippe Talatchian, Sumito Tsunegi, Flavio Abreu~Araujo,
+  Vincent Cros, Paolo Bortolotti, Juan Trastoy, Kay Yakushiji, Akio Fukushima,
+  Hitoshi Kubota, Shinji Yuasa, Maxence Ernoult, Damir Vodenicarevic, Tifenn
+  Hirtzlin, Nicolas Locatelli, Damien Querlioz, and Julie Grollier.
+\newblock {Vowel recognition with four coupled spin-torque nano-oscillators}.
+\newblock \emph{Nature}, 563:\penalty0 230--234, 2018.
+\newblock \doi{10.1038/s41586-018-0632-y}.
+
+\bibitem[Maass et~al.(2002)Maass, Natschläger, and Markram]{liquid}
+Wolfgang Maass, Thomas Natschläger, and Henry Markram.
+\newblock {Real-Time Computing Without Stable States: A New Framework for
+  Neural Computation Based on Perturbations}.
+\newblock \emph{Neural Computation}, 14\penalty0 (11):\penalty0 2531--2560,
+  2002.
+\newblock \doi{10.1162/089976602760407955}.
+
+\bibitem[Tanaka et~al.(2019)Tanaka, Yamane, Héroux, Nakane, Kanazawa, Takeda,
+  Numata, Nakano, and Hirose]{physicalrc}
+Gouhei Tanaka, Toshiyuki Yamane, Jean~Benoit Héroux, Ryosho Nakane, Naoki
+  Kanazawa, Seiji Takeda, Hidetoshi Numata, Daiju Nakano, and Akira Hirose.
+\newblock {Recent advances in physical reservoir computing: A review}.
+\newblock \emph{Neural Networks}, 115:\penalty0 100--123, 2019.
+\newblock \doi{10.1016/j.neunet.2019.03.005}.
+
+\bibitem[Wolf(2026)]{opu}
+Alexander~A. Wolf.
+\newblock {Oscillatory Processing Units as a computing substrate for biomimetic
+  intelligence}.
+\newblock \href{https://arxiv.org/abs/2611.13840}{arXiv:2611.13840}, 2026.
+
+\bibitem[Ijspeert(2008)]{cpg}
+Auke~Jan Ijspeert.
+\newblock {Central pattern generators for locomotion control in animals and
+  robots: A review}.
+\newblock \emph{Neural Networks}, 21:\penalty0 642--653, 2008.
+\newblock \doi{10.1016/j.neunet.2008.03.014}.
+
+\bibitem[Johansson and Flanagan(2009)]{johansson}
+Roland~S. Johansson and J.~Randall Flanagan.
+\newblock {Coding and use of tactile signals from the fingertips in object
+  manipulation tasks}.
+\newblock \emph{Nature Reviews Neuroscience}, 10:\penalty0 345--359, 2009.
+\newblock \doi{10.1038/nrn2621}.
+
+\bibitem[Engel et~al.(1997)Engel, Flanders, and Soechting]{pianists}
+K.~C. Engel, M.~Flanders, and J.~F. Soechting.
+\newblock {Anticipatory and sequential motor control in piano playing}.
+\newblock \emph{Experimental Brain Research}, 113:\penalty0 189--199, 1997.
+\newblock \doi{10.1007/bf02450317}.
+
+\bibitem[Xu et~al.(2021)Xu, Luo, Wang, Darrell, and Calandra]{xu}
+Huazhe Xu, Yuping Luo, Shaoxiong Wang, Trevor Darrell, and Roberto Calandra.
+\newblock {Towards Learning to Play Piano with Dexterous Hands and Touch}.
+\newblock \href{https://arxiv.org/abs/2106.02040}{arXiv:2106.02040}, 2021.
+
+\bibitem[Zakka et~al.(2023)Zakka, Wu, Smith, Gileadi, Howell, Peng, Singh,
+  Tassa, Florence, Zeng, and Abbeel]{zakka}
+Kevin Zakka, Philipp Wu, Laura Smith, Nimrod Gileadi, Taylor Howell, Xue~Bin
+  Peng, Sumeet Singh, Yuval Tassa, Pete Florence, Andy Zeng, and Pieter Abbeel.
+\newblock {RoboPianist: Dexterous Piano Playing with Deep Reinforcement
+  Learning}.
+\newblock In \emph{Proceedings of the 7th Conference on Robot Learning}, volume
+  229 of \emph{PMLR}, pages 2975--2994, 2023.
+\newblock URL \url{https://proceedings.mlr.press/v229/zakka23a.html}.
+
+\bibitem[Xie et~al.(2026)Xie, Qi, and Sadigh]{handel}
+Amber Xie, Haozhi Qi, and Dorsa Sadigh.
+\newblock {HandelBot: Real-World Piano Playing via Fast Adaptation of Dexterous
+  Robot Policies}.
+\newblock \href{https://arxiv.org/abs/2603.12243}{arXiv:2603.12243}, 2026.
+
+\bibitem[Azadjou et~al.(2026)Azadjou, Marjaninejad, and Valero-Cuevas]{music}
+Hesam Azadjou, Ali Marjaninejad, and Francisco~J. Valero-Cuevas.
+\newblock {Perception in action: a robotic system that can teach itself to
+  melodiously play music by ear}.
+\newblock \emph{Journal of the Royal Society Interface}, 23:\penalty0 20250909,
+  2026.
+\newblock \doi{10.1098/rsif.2025.0909}.
+
+\bibitem[Shewchuk(1997)]{two}
+Jonathan~Richard Shewchuk.
+\newblock {Adaptive Precision Floating-Point Arithmetic and Fast Robust
+  Geometric Predicates}.
+\newblock \emph{Discrete \& Computational Geometry}, 18:\penalty0 305--363,
+  1997.
+\newblock \doi{10.1007/pl00009321}.
+
+\end{thebibliography}

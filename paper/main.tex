@@ -1,0 +1,971 @@
+% Spheroid Labs, working paper. Independent of any conference submission.
+\documentclass{article}
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage[final]{neurips_2025}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools,bm,booktabs,graphicx}
+\usepackage[table]{xcolor}
+\usepackage{hyperref}
+\usepackage{tikz,subcaption,float}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\graphicspath{{figures/}}
+\definecolor{blueink}{HTML}{174F91}
+\definecolor{teal}{HTML}{12726D}
+\definecolor{rust}{HTML}{B7441B}
+\hypersetup{colorlinks=true,urlcolor=blueink,citecolor=blueink,linkcolor=blueink,
+pdftitle={Computing with Metriplectic Neurons},pdfauthor={Dan Oprisa and Peter Toth}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\TT}{\mathbb{T}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\phasewrap}{\operatorname{wrap}}
+\raggedbottom
+\setlength{\emergencystretch}{1.1em}
+\title{Computing with Metriplectic Neurons\\[3pt]
+\large A physical architecture for learning through interaction}
+\author{Dan Oprisa \qquad Peter Toth\\[3pt]
+Spheroid Labs \quad $\cdot$ \quad Working paper 0.6 \quad $\cdot$ \quad 20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every movement changes what a machine senses. That feedback can guide the action in progress and teach the machine how to act next time.
+We investigate whether the same physical interactions can support both functions.
+Our proposed architecture consists of groups of metriplectic neurons that oscillate, exchange spikes and adapt their connections using finite local resources.
+The timing of a signal relative to the activity of a receiving group can determine whether it propagates.
+A change in that relationship can persist as memory.
+We give a geometric account of which timing differences carry information, derive an energy balance for changes to a connection and identify a common mathematical form for oscillator coupling and local learning.
+In simulation, we trace the effect of timing on motor commands, show that a hand adjusts its reach and carry when objects move, and isolate a change in motor memory that survives a reset.
+These studies use separate circuits with supplied pathways.
+Whether a network can discover relationships that remain useful across tasks and bodies is the central open problem.
+\end{abstract}
+
+\section{Learning while acting}\label{sec:intro}
+
+A glass begins to slip. The hand tightens its grip.
+When the same person next lifts the glass, the fingers may already be applying more pressure before it slips.
+The first adjustment reflects feedback about the movement in progress.
+The second is evidence that something about the earlier interaction persisted.
+
+We want to build a computer in which perception, memory and action arise from the continuous activity of one network.
+Our hypothesis is that \emph{the relationships through which a signal travels can themselves change as a consequence of carrying it}.
+Those changes give experience a way to influence future computation.
+The challenge is to retain what will help on the next encounter, even when the object or the desired movement is different.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\fontfamily{lmss}\selectfont\footnotesize,
+ box/.style={draw=blueink!35,fill=blueink!4,rounded corners=2pt,align=center,
+ minimum height=.88cm,minimum width=3.12cm},line join=round]
+\node[box] (s) at (0,0) {\textbf{Sensation}\\Contact changes};
+\node[box] (c) at (4.72,0) {\textbf{Neural activity}\\Signals meet in time};
+\node[box] (a) at (9.44,0) {\textbf{Action}\\The grip adjusts};
+\draw[->,blueink,thick] (s)--(c);
+\draw[->,blueink,thick] (c)--(a);
+\draw[->,teal,thick,rounded corners=3pt] (a.north)--++(0,.52)-|(s.north);
+\node[fill=white,text=teal,inner xsep=5pt] at (4.72,.96) {Feedback during this movement};
+\draw[->,rust,thick,rounded corners=3pt] ([xshift=-8mm]c.south)--++(0,-.55)--++(1.6,0)--([xshift=8mm]c.south);
+\node[anchor=east,text=rust] at (3.77,-.94) {Changes a connection};
+\node[anchor=west,text=rust] at (5.66,-.94) {Influences the next response};
+\end{tikzpicture}
+\end{center}
+
+Dexterous manipulation is our first experimental setting because it makes this distinction measurable.
+We can move an object while keeping a controller fixed.
+We can also hold the movement during practice fixed and intervene on which changes survive a reset.
+The questions extend to other bodies. A finger striking a key and a speaker coordinating airflow and lip motion both turn a timed movement into sound.
+A general architecture should let us ask whether a memory formed from that sound could guide either body.
+
+\subsection{Three principles of the architecture}
+
+\paragraph{Computation through dynamics.}
+A sensory input perturbs a system that is already moving.
+Oscillations sustain activity, spikes select which signals propagate and dissipation lets some effects fade.
+A \emph{metriplectic} model combines reversible evolution with irreversible changes and accounts for energy exchanged with the environment.
+Here we implement those laws numerically.
+
+\paragraph{Representation through relationships.}
+Each population keeps its own clock. Each connection determines how to compare activity across two clocks.
+Two routes can bring signals to the same group at different points in its cycle.
+Their relative timing can decide whether a cell fires.
+Changing the zero of a clock while translating every dependent quantity must leave behavior unchanged.
+That freedom to choose coordinates is \emph{gauge symmetry}.
+
+\paragraph{Learning through adaptation.}
+A connection can change as a function of activity at its ends.
+Finite stores constrain when and how far it can change.
+The stronger hypothesis is that, through experience, a network could select which paths should carry information, which distinctions should persist and which can be forgotten.
+We supply the candidate paths and the opportunities to write in these experiments.
+
+\paragraph{What we can test today.}
+The general proposal motivates three experiments, each testing one part of it.
+In a motor circuit, we trace a change in timing along a particular route to the output (Section~\ref{sec:results}).
+In a trained robotic hand, we isolate the persistent effect of motor and fingertip activity on a later key press (Section~\ref{sec:piano}).
+In a second hand, we test what can change during a reach and grasp while holding learned settings fixed (Section~\ref{sec:wave}).
+The hands operate in simulation. The studies identify mechanisms and leave the benefits of integrating them in one adaptive controller to be established.
+
+\section{From learning physical laws to computing with them}\label{sec:lineage}
+
+\paragraph{Using physics to study learning.}
+In 2017 we asked whether the statistical physics of phase transitions could help explain behavior in neural networks \citep{critical}.
+That work used physics as a tool for analyzing a learning system.
+It led us to a design question. What physical structure would we choose for the computer itself?
+
+\paragraph{Comparing signals across a network.}
+In 2018 we began a working manuscript on networks as discrete gauge theories \citep{draft}.
+When two vertices describe a signal in different coordinates, an edge can carry a transformation from one description to the other.
+Transformations compose along a path.
+Two paths between the same endpoints can change a signal differently.
+With a phase as the signal, that difference is an angle that survives any consistent relabeling of the vertices.
+This geometric description left open which physical state to put at each vertex and how that state would evolve.
+
+\paragraph{Learning a law of motion from images.}
+A second line of work began with the question of what dynamics a model should learn.
+Hamiltonian Generative Networks \citep{hgn}, developed by Toth and colleagues at DeepMind and presented at ICLR 2020, inferred latent positions and momenta from sequences of images.
+A learned scalar energy function determined their time evolution through Hamilton's equations.
+The model could generate a trajectory forward or backward from a latent state.
+Here the physical law described the system \emph{in the images}.
+It also demonstrated how much structure a single energy function can impose on a learned state transition.
+
+\paragraph{Making dynamics do the work.}
+In Metriplector \citep{metr} we used the input to configure an abstract physical system.
+Consider finding the path through a tree maze.
+A learned mapping gave corridor cells high conductance, made walls almost insulating and placed opposite sources at the start and goal.
+The resulting field exposed the route between them.
+There is no physical current in the maze itself.
+The model introduced a field because the way it relaxes helps solve the problem.
+
+The earlier work used five separate task models. Appendix~\ref{app:earlier} gives their results and the role of the planner in the arm experiment.
+
+\paragraph{Putting the dynamics inside the controller.}
+Here the network stays active as observations arrive.
+It issues the command directly from the activity of motor populations.
+It can also modify connections while it is running.
+The graph of the 2018 draft gives us a place to put local populations and specify their relationships.
+Hamiltonian dynamics gives them persistent motion.
+Dissipation lets an activated cell relax, a resource recover and a connection change.
+The new design problem is how to combine these processes without losing track of either physical information or energy.
+
+\section{Inside a metriplectic neuron group}\label{sec:overview}
+One way to picture the architecture is to start with a grid of interacting sites, give each site its own internal variables and reconnect the sites into a sparse graph.
+A group now has a shared clock, a finite energy store and one or more neurons.
+Each \emph{metriplectic neuron} (MN) has activation, inhibition and a recoverable synaptic resource.
+Two kinds of connections link these populations.
+Reversible couplings change the motion of the clocks.
+Directed synapses carry spikes between cells.
+A single stored angle can influence both interactions.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\fontfamily{lmss}\selectfont\footnotesize,line join=round]
+\definecolor{navy}{HTML}{20394C}
+\color{navy}
+\node[anchor=west,font=\fontfamily{lmss}\selectfont\small\bfseries] at (0,3.98) {A\quad Interacting sites};
+\node[anchor=west,font=\fontfamily{lmss}\selectfont\small\bfseries] at (4.38,3.98) {B\quad One population};
+\node[anchor=west,font=\fontfamily{lmss}\selectfont\small\bfseries] at (9.13,3.98) {C\quad Motor circuit};
+\foreach \i in {0,...,5}{
+ \foreach \j in {0,...,5}{
+ \coordinate (p\i\j) at ({1.92+0.342*(\i-\j)},{1.19+0.165*(\i+\j)+0.65*sin(49*\i)*cos(34*\j)});
+ }}
+\foreach \i in {0,...,5}{
+ \foreach \j in {0,...,5}{
+ \ifnum\i>0 \pgfmathtruncatemacro{\pr}{\i-1}\draw[blueink!62,thin] (p\pr\j)--(p\i\j);\fi
+ \ifnum\j>0 \pgfmathtruncatemacro{\pr}{\j-1}\draw[blueink!62,thin] (p\i\pr)--(p\i\j);\fi
+ \fill[blueink] (p\i\j) circle(1.05pt);
+ }}
+\draw[rust,thick] (p42) circle (3.4pt);
+\draw[->,rust,semithick,dashed] (p42) to[out=42,in=172] (4.46,2.52);
+\node[align=center] at (1.95,.32) {A field evolves on\\a grid of coupled sites.};
+\draw[rounded corners=5pt,blueink!40,fill=blueink!3] (4.48,1.08) rectangle (8.59,3.51);
+\draw[blueink,thick,fill=white] (5.37,2.61) circle (.56);
+\draw[teal,line width=2.3pt] (5.37,2.61) ++(133:.56) arc(133:227:.56);
+\draw[blueink,thick,->] (5.37,2.61)--++(158:.46);
+\fill[blueink] (5.37,2.61) circle (1.3pt);
+\node[blueink] at (5.37,1.73) {Clock};
+\foreach \j/\k in {2.97/1,2.43/2,1.89/3}{
+ \draw[blueink!50,->] (5.96,2.61)--(6.76,\j);
+ \draw[fill=white,blueink] (7,\j) circle (.21);
+ \draw[teal,->] (7.23,\j)--(8.27,\j);
+}
+\draw[teal,thick] (7.42,2.97)--++(.1,0)--++(.045,.26)--++(.05,-.36)--++(.055,.1)--++(.2,0);
+\draw[teal,thick] (7.66,1.89)--++(.1,0)--++(.045,.26)--++(.05,-.36)--++(.055,.1)--++(.12,0);
+\draw[fill=white,rust] (4.87,1.24) rectangle (6.14,1.45);
+\fill[rust!80] (4.9,1.27) rectangle (5.71,1.42);
+\node[anchor=west,rust] at (6.28,1.35) {Shared store};
+\node[align=center] at (6.53,.32) {Cells share a rhythm.\\Each cell can fire separately.};
+\foreach \y/\sign in {3.04/+,1.65/-}{
+ \draw[blueink!60,->] (9.39,2.35)--(9.91,\y);
+ \draw[blueink,fill=blueink!6] (10.19,\y) circle (.27);
+ \draw[blueink] (10.19,\y)--++(143:.22);
+ \draw[teal,thick,->] (10.49,\y)--(11.62,\y);
+ \draw[blueink,fill=blueink!6] (11.94,\y) circle (.29);
+ \node at (11.94,\y) {$\sign$};
+ \draw[navy,->] (12.27,\y)--(12.86,2.35);
+}
+\draw[->,navy] (9.01,2.35)--(9.39,2.35);
+\draw[->,navy] (12.86,2.35)--(13.45,2.35);
+\draw[rust,very thick] (10.96,2.91)--(11.12,3.17) (10.96,3.17)--(11.12,2.91);
+\node[anchor=north] at (10.2,1.25) {Readers};
+\node[anchor=north] at (11.96,1.25) {Motors};
+\node[align=center] at (11.25,.32) {Opposing rates shape\\one motor command.};
+\end{tikzpicture}
+\caption{\textbf{From a field to a motor command.} A and B illustrate a design choice. We replace a regular grid with a graph of populations, each with a clock and an energy store. In C the cross marks the projection removed in each reader pair in Section~\ref{sec:results}. This intervention tests whether a timing difference reaches the motors through that route.}\label{fig:arch}
+\end{figure}
+
+
+\paragraph{What a group computes.}
+An incoming spike can raise a cell's activation or increase the inhibition it must overcome.
+The clock modulates sensitivity to incoming excitation and opens a window for firing later in the cycle.
+A cell whose activation crosses threshold can fire in that window if it has enough resources.
+Even a small group is sensitive to combinations of signals.
+Two weak inputs can elicit a spike together, arrive too far apart to do so, or meet an inhibitory event that suppresses them both.
+A population's pattern of spikes therefore represents a nonlinear function of recent inputs, timing and local state.
+
+\paragraph{How activity becomes a movement.}
+In the motor circuit of Section~\ref{sec:results}, tactile and motor measurements drive sensory groups.
+Fast gamma groups encode fingertip signals.
+Alpha groups provide inhibition and slow delta groups drive rhythmic activity.
+A tactile cue can recruit a pair of theta groups, called \emph{readers}, whose spikes reach opposing beta motor groups.
+These names denote rhythms in a designed circuit.
+They imply no one-to-one mapping to biological functions.
+Every 50\,ms, each pair of motor groups contributes its difference in normalized firing rates to one of seven commands.
+A fixed filter smooths these commands.
+There is a specific route through which a change in timing could now affect action.
+
+\paragraph{Where learning enters.}
+We supply the kinds of populations, candidate paths, sensor and actuator interfaces, and local rules for plasticity.
+A writable connection keeps an angle that can change with experience.
+In one circuit, activity at two ends of a connection proposes how much inhibition should change.
+In the hand, the temporal order of motor recruitment and pressure proposes a change in timing.
+Both proposals use local measurements and draw on a finite supply of energy.
+Neither requires differentiating through a movement.
+The experimenter sets when practice occurs and which connections can change.
+
+\paragraph{How oscillation and dissipation coexist.}
+Let $Z$ collect the variables of all groups and their connections.
+The total energy $H$ includes internal stores, interactions and heat.
+Entropy $S$ records irreversible changes.
+Between discrete events, the design takes the form
+\begin{equation}\label{eq:split}
+ \dot Z =
+ \underbrace{L\nabla H}_{\text{reversible motion}}+
+ \underbrace{M\nabla S}_{\text{dissipation}}+
+ \underbrace{P f}_{\text{external exchange}} .
+\end{equation}
+The first term moves the state along constant-energy surfaces, as in Hamiltonian mechanics.
+The second term can convert available energy to heat while keeping total energy fixed.
+The last term describes exchanges across the system boundary, such as a supply of energy or work delivered to a load.
+Together the first two terms give the metriplectic structure \citep{morrison,grmela,ottinger}.
+These are model energies.
+They do not measure the electricity consumed by the hardware running a simulation.
+
+Consider one group that repeatedly recruits a finger.
+Even if its clock keeps turning, recent firing can deplete the resource available for another spike.
+An attempted change in a connection may have to wait for energy to arrive from a shared store.
+Thus timing determines when an operation is possible and the energy balance can determine how much of it is possible.
+We now derive the state variables needed for the first decision and the budget for the second.
+
+\section{Which timing relationships carry information?}\label{sec:clocks}
+
+A clock hand has a position relative to the markings on its dial.
+Turning the dial and the hand together leaves that reading unchanged.
+Turning the hand alone changes the reading.
+For a group of neurons the markings define an excitability cycle.
+We want to distinguish a change of description from a change that can open a firing window.
+
+\paragraph{Comparing two clocks.}
+Let $G=(V,E)$ be the graph of reversible couplings. Other directed excitatory and inhibitory connections may follow different paths. Each group $g$ has a phase $\phi_g\in\TT=\mathbb R/2\pi\mathbb Z$, an action $I_g$ and a release reference $r_g$. A connection from $g$ to $h$ stores an offset $A_e$. For $e:g\to h$, a change of coordinates $\chi\in\TT^{|V|}$ acts by
+\begin{equation}\label{eq:gauge}
+ \phi'=\phi+\chi,\qquad r'=r+\chi,\qquad A'=A+D\chi,\qquad
+ (D\chi)_e=n_e\chi_h-m_e\chi_g .
+\end{equation}
+The integer orders $n_e,m_e$ make the map well-defined on circles. This paper uses unit orders in the experiments on graph cycles. Three useful angles measure the clock relative to its own reference ($q$), the edge relative to the two references ($a$), and the mismatch that drives the oscillators ($\delta$).
+\begin{equation}\label{eq:coords}
+ q=\phi-r,\qquad a=A-Dr,\qquad \delta=D\phi-A=Dq-a .
+\end{equation}
+For unit orders, a path from $s$ to $t$ has reference-relative angle $\sum_{e\in P}\pm A_e-(r_t-r_s)$. Traversing an edge backwards reverses its sign. A closed path gives a loop angle whose phase factor, called a holonomy, is $\exp(i\sum_P\pm A_e)$.
+
+\paragraph{What two paths can compute.}
+Consider an ideal unit signal sent along two paths with total offsets $a_1,a_2$.
+A receiver that averages the two complex amplitudes measures power
+\[
+ P=\left|\tfrac12(e^{ia_1}+e^{ia_2})\right|^2
+   =\cos^2\!\left((a_1-a_2)/2\right).
+\]
+Changing coordinates adds the same endpoint correction to both paths, leaving $P$ unchanged.
+Changing one physical offset can take $P$ from one to zero.
+A threshold at the receiver could therefore select between histories if a past event changed one path.
+This is a minimal illustration of collective geometry. The motor experiment below tests a firing window, not this ideal amplitude readout.
+
+\begin{theorem}[Angular coordinates with references]\label{th:frame}
+With a reference at every vertex, two triples $(\phi,r,A)$ have identical $(q,a)$ if and only if a change of coordinates \eqref{eq:gauge} relates them. With unit orders and references on a subset $R$, the \emph{connection and reference} pair $(A,r_R)$ is classified by fundamental loop angles and one open path angle to each additional reference in a connected component. If there are $c$ components and $c_R$ meet $R$, the number of independent angles of this pair is
+\begin{equation}\label{eq:count}
+ |E|-|V|+c+|R|-c_R .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Substitution proves invariance. If two complete coordinate lists agree, take $\chi=r'-r$. Equality of $q$ and $a$ forces the other two transformation rules. For the second claim choose a spanning tree per component, rooted at a reference if present. Set that reference to zero, then choose successive vertex changes to set every tree angle to zero. A component with no reference retains an irrelevant common shift. Each remaining edge is a fundamental loop angle up to orientation. The remaining reference values are signed root-to-reference path angles. Each surviving entry can be set independently in this representative. This proves completeness and the count, including isolated vertices.
+\end{proof}
+The second count excludes dynamical phases. When all vertices have references, there are $|E|$ connection coordinates in addition to $|V|$ clock readings. They need not all be reachable by a particular learning rule. For unequal orders ordinary cycle sums can fail to be invariant. An integer character $\exp(i b^\top A)$ requires $D^\top b=0$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\fontfamily{lmss}\selectfont\small]
+\foreach \x/\name/\ang/\refa/\col in {0/Original/180/180/blueink,4.52/Relabel/270/270/teal,9.04/Physical shift/270/180/rust}{
+\begin{scope}[xshift=\x cm]
+\node[font=\fontfamily{lmss}\selectfont\bfseries] at (0,1.36) {\name};
+\draw[black!30] (0,0) circle (.96);
+\foreach \j in {0,30,...,330}\draw[black!30] (\j:.85)--(\j:.95);
+\draw[teal,line width=3pt] (\refa-48.8:.96) arc[start angle=\refa-48.8,end angle=\refa+48.8,radius=.96];
+\draw[->,line width=1.2pt,\col] (0,0)--(\ang:.82);
+\fill[\col] (0,0) circle (.07);
+\end{scope}}
+\node[blueink] at (0,-1.34) {$q=\pi$ \quad open};
+\node[teal] at (4.52,-1.34) {$q=\pi$ \quad open};
+\node[rust] at (9.04,-1.34) {$q=3\pi/2$ \quad closed};
+\end{tikzpicture}
+\caption{\textbf{What changes when the clock turns?} The arc marks the release window and the hand marks the oscillator phase. In both interventions the incident edge angles compensate the phase shift, leaving the edge mismatches fixed. Only the middle dial moves the window with the hand. These dials illustrate the geometry.}\label{fig:clock}
+\end{figure}
+
+\paragraph{Why the additional angles matter.}
+A graph of two groups connected by one edge contains no loop at all.
+If both groups have references, there is still one measurable angle, $A_{g\to h}-(r_h-r_g)$.
+It measures how far a reference at $g$ would land from the reference at $h$ after transport.
+One can change this angle without changing the mismatch by moving a clock and its connection together.
+
+\paragraph{A prediction from incomplete coordinates.}
+Take a state with $q_g=\pi$ and shift $\phi\mapsto\phi+\chi$, $A\mapsto A+D\chi$, holding $r$ fixed. The mismatch $\delta$ and every unit-order loop phase stay fixed. Set $\chi_g=\pi/2$. For a window half-width $w\pi<\pi/2$, the release indicator at $g$ changes from one to zero (Fig.~\ref{fig:clock}). A cell above threshold with sufficient energy now misses a firing opportunity. The same shift also changes sensitivity to incoming excitation. A motor command can change only if the downstream network transmits such a difference. Section~\ref{sec:results} tests this prediction by cutting a specified pathway.
+
+\begin{corollary}[A limit on predictors]
+Suppose two exact states with identical $(\delta,\text{loop phases})$ and identical remaining predictor inputs produce commands $u_0,u_1$. Any deterministic predictor using only these inputs has worst-case error at least $\|u_0-u_1\|_\infty/2$ on the pair.
+\end{corollary}
+\begin{proof}
+Its prediction $b$ is common to the pair. Apply the triangle inequality to $(u_0-b)+(b-u_1)$.
+\end{proof}
+This is an exact information statement. Floating-point comparisons below have finite tolerance. A predictor with access to release angles or previous motor differences is outside the bound.
+
+\section{How a population can oscillate, fire and dissipate energy}\label{sec:physical}
+\paragraph{Cutting and reconnecting a field.}
+The grid construction in Section~\ref{sec:overview} raises a consistency question. Which parts of the energy law survive when we change the connectivity? A literal cut removes interaction energy, and rewiring may add it. A site cannot inherit a closed energy law while its incident edges exchange energy. The following construction states what must survive the cut. The measured circuits were assembled directly as graphs, without a numerical continuum limit.
+
+For example, put a complex amplitude $z_g$ at every vertex, write $U_e=e^{iA_e}$ and consider a field with source $b$, screening $\nu>0$ and edge strengths $K_e\ge0$,
+\begin{equation}
+ F(z)=\tfrac12\sum_{e:g\to h} K_e|z_h-U_ez_g|^2
+       +\tfrac{\nu}{2}\sum_g|z_g|^2-\operatorname{Re}\langle b,z\rangle .
+\end{equation}
+Under local rotations of $z$ and $b$, the unit-order law \eqref{eq:gauge} preserves $F$. For free amplitudes the stationary equation is $(D_U^* K D_U+\nu\,\mathrm{Id})z=b$, with $(D_Uz)_e=z_h-U_ez_g$. With $U_e=1$ and real amplitudes this is a screened graph Poisson equation. For $z_g=e^{i\phi_g}$ its edge term becomes $K_e(1-\cos\delta_e)$. Relaxation toward a solution of a Poisson equation is dissipative. The \emph{Poisson bracket} below generates the reversible motion.
+
+\paragraph{Assembly.}
+For the smooth part of \eqref{eq:split}, let $P$ map boundary inputs $f$ into changes of state. The structural conditions and their consequences are
+\begin{align}
+ L^\top&=-L,\quad M=M^\top\succeq0,\qquad &L\nabla S&=0,\qquad M\nabla H=0,\nonumber\\
+ \dot H&=\nabla H^\top Pf, &
+ \dot S&=\nabla S^\top M\nabla S+\nabla S^\top Pf . \label{eq:gen}
+\end{align}
+Here $L$ generates the reversible motion and $M$ the dissipative motion. A Poisson tensor $L$ must also satisfy the Jacobi identity. A constant canonical block per $(\phi_g,I_g)$ with zeros elsewhere suffices. For dissipative exchange $\ell$ let $B_\ell$ inject the participating variables into the full state. Take $M=\sum_\ell B_\ell M_\ell B_\ell^\top$ with $M_\ell\succeq0$ symmetric and $M_\ell B_\ell^\top\nabla H=0$. Each term then annihilates the \emph{total} energy gradient and contributes a nonnegative quadratic form to $\dot S$. Omitting the energy of an edge can invalidate this test. It applies to arbitrary graph topology. It does not show that an arbitrary fitted force admits such a description.
+
+\paragraph{One neuron and its group.}
+Write $v_i,B_i,u_i$ for activation, inhibition and available synaptic resource. The group stores $E_g$ exchange with a common store. With $S=s$ the bath entropy, the energy used for accounting is
+\begin{align}
+ H_{\rm osc}&=\sum_g\left[\omega_g I_g+\tfrac{\kappa}{2}(I_g-1)^2\right]
+                     +\sum_e K_e(1-\cos\delta_e),\\
+ H&=H_{\rm osc}+\tfrac12\sum_i[v_i^2+c_B B_i^2+c_u(1-u_i)^2]
+       +\sum_{j\in V\cup\{\text{bus}\}}\underbrace{\varepsilon_j(E_j+0.4 E_j^2)}_{F_j(E_j)}+T_0 s .
+\end{align}
+Thus $\dot\phi_g=\omega_g+\kappa(I_g-1)$ and the reversible torques are $-D^\top(K\sin\delta)$. The group rhythm determines when a cell may fire. Its activation and inhibition determine which cells are above threshold. The phase factor multiplying excitation and the conditions for release are
+\begin{equation}
+ s_{\rm in}(q_g)=\tfrac12(1+\cos q_g),\qquad
+ |\phasewrap(q_g-\pi)|\le w\pi,\qquad v_i\ge\vartheta_i(1+B_i).
+\end{equation}
+Here $w\simeq0.271$ is the fraction of a cycle open for release. The window and threshold are necessary conditions. The cost of the event supplies one more.
+
+\paragraph{The energy of a spike.}
+Suppress the cell index. A candidate spike with threshold $h=\vartheta(1+B)$ would transmit amplitude $u$, reset $v^+=\rho(v-h)$ and deplete $u^+=(1-d)u$, with $0\le \rho,d,u\le1$.
+Define
+\begin{equation}
+ \Delta H_u=\tfrac{c_u}{2}[(1-u^+)^2-(1-u)^2],\qquad
+ Q=\max\{\varepsilon_{\rm spike}u,\Delta H_u\}.
+\end{equation}
+Only a group with $F_g(E_g)-F_g(E_{\min})\ge Q$ can fund the event.
+Its store loses $Q$ and the bath receives
+\[
+ T_0\Delta s=Q-\Delta H_u-\tfrac12[(v^+)^2-v^2]\ \ge\ 0.
+\]
+The sign follows from the definition of $Q$ and $0\le v^+\le v$.
+The sum of the four energy changes vanishes.
+Thus two cells with identical activation, timing and inhibition can make different decisions if one has exhausted its local store.
+This argument covers a single idealized jump. The finite symplectic integration of the clocks can still have discretization error. Our numerical balance test below concerns changes to connections.
+
+\subsection{How an interaction becomes a memory}\label{sec:common}
+For a unit-order edge let $\delta=\phi_h-\phi_g-A$ and $V=K(1-\cos\delta)$.
+One measured difference gives us three derivatives,
+\begin{equation}\label{eq:shared}
+ \boxed{J=K\sin\delta}\qquad
+ \tau_g=-\partial_{\phi_g}V=J,\quad
+ \tau_h=-\partial_{\phi_h}V=-J,\quad -\partial_A V=J .
+\end{equation}
+The first two describe what the signal does now. The third gives a direction in which a mobile connection can turn.
+The potential alone does not force the connection to move.
+The distinction appears in the work balance,
+
+\begin{equation}\label{eq:work}
+ \dot V+\tau_g\dot\phi_g+\tau_h\dot\phi_h=(1-\cos\delta)\dot K-K\sin\delta\,\dot A .
+\end{equation}
+This identity uses fixed physical references. With moving coordinate frames all rates must be expressed relative to those frames. Changing $K$ when adding a connection can cost energy even with no change in $A$. Nonzero loop phase alone implies no continuous demand for power. Three equal edges on an oriented triangle with the same mismatch have cancelling torques at each vertex. At equal angular velocities and fixed links the power in \eqref{eq:work} vanishes even for a nontrivial loop.
+
+To see the connection with synchronization, use the dissipative law $\dot\phi=-\mu\nabla_\phi V$ with a heat reservoir. Taking columns $b_g=e_{\phi_g}-(\partial_{\phi_g}V/T_0)e_s$ and $M=\mu T_0\sum_g b_g b_g^\top$ gives exactly this law with $H=V+T_0s$, $S=s$. Unit orders and zero offsets give the symmetric Kuramoto interaction. Intrinsic drift can be supplied as a port, with its power accounted for. The MN circuit instead retains actions, threshold events and finite resources.
+
+\paragraph{The same shape in a sensory memory.}
+In the piano controller of Section~\ref{sec:piano}, a terminal measures normalized recruitment $x$ and activity $y$ in an associated pressure pathway. $X,Y$ are their traces from the previous packet.
+Overlap gives $c=xy$. Temporal order gives $d=Xy-Yx$.
+If recruitment precedes pressure, the first term can dominate. Reversing the order favors the second.
+Set $R=\sqrt{c^2+d^2}$ and, for $R>0$, $\psi=\operatorname{atan2}(d,c)$.
+At a stored angle $\theta$, the implemented potential and proposal become
+\begin{align}
+ V_\theta&=0.3(R-c\cos\theta-d\sin\theta)=0.3R[1-\cos(\psi-\theta)],\label{eq:pianoV}\\
+ \Delta\theta&=0.25g_p(E)(d\cos\theta-c\sin\theta)
+              =\boxed{0.25g_p(E)R\sin(\psi-\theta)} .\label{eq:pianoD}
+\end{align}
+Here $g_p(E)=\min\{1,(1+k)E/(E+k)\}$ for a fixed $k>0$.
+With no evidence ($R=0$) the proposal is zero and $\psi$ need never be evaluated.
+After forming the proposal, update $(X,Y)^+=\alpha(X,Y)+(1-\alpha)(x,y)$ with $\alpha=e^{-1/4}$.
+A write requires payment from the local store and an admissible angle (Appendix~\ref{app:measure}).
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.94\linewidth]{interaction}
+\caption{\textbf{One shape for two interactions.} The horizontal coordinate is $\delta$ for a pair of oscillators and $\psi-\theta$ for the pressure memory. Divide the potential by $K$ or $0.3R$ and the drive by $K$ or $0.25g_p(E)R$ where defined. Opposite angles have equal cost and opposite drives. Arrows indicate how a positive mobility reduces the mismatch. These are analytical curves.}\label{fig:shared}
+\end{figure}
+
+The motor terminal thus turns toward a relationship inferred from two local signals.
+Its turn is proportional to $-\partial_\theta V_\theta$ with evidence held fixed.
+In \eqref{eq:shared} the relative phase belongs to two oscillators. In \eqref{eq:pianoV} we construct the target from population measurements.
+The two laws share a shape. A single physical interaction that produces both the movement and this evidence would be a further result.
+
+\subsection{Why adaptation can silence a useful signal}\label{sec:competition}
+
+Consider holding the endpoints fixed while letting the connection turn freely.
+Once it matches the two clocks, the coupling stops pulling on either one.
+An architecture in which every connection tracks its inputs instantly would lose the very differences it could use to compute.
+With clamped phases, $\dot A=\mu K\sin\delta$ gives
+$\tan(\delta(t)/2)=\tan(\delta(0)/2)\exp(-\mu Kt)$ off the unstable antipode. Consequently $J$ tends to zero for generic initial conditions. It need not decrease monotonically far from alignment. For moving endpoints the mismatch is also driven by their relative velocity. This is a limit of fast, unconstrained tracking, not a theorem that every adaptive network goes silent.
+
+\paragraph{Which connections change first?} For a variable strength $r>0$, consider
+\begin{equation}
+ F_e=k\left[(1+r^2)/2-r\cos\delta+\lambda r\right].
+\end{equation}
+Constant angular mobility gives the linearized time $1/(\mu_Akr)$. Euclidean mobility in $w=r e^{iA}$ induces the angular factor $r^{-2}$, giving $r/(\mu_w k)$. At fixed $r$ the two predict opposite dependence on strength. This is a reason to separate fast signaling from slower, gated learning. These are analytical alternatives. The tests below use discrete, activity-dependent proposals. We have not measured either relaxation law in the hand.
+In the practice test we separate writing from reading by design. A finite pool can slow a write, but evidence that this preserves useful differences would require matching the number and cost of writes against simpler policies.
+
+\section{How much can a connection learn in one step?}\label{sec:write}
+Changing a preferred angle changes the energy of an interaction even if the two clocks are held still.
+In the motor circuit a memory links a group carrying a copy of motor activity to a sensory group.
+There are seven such motor channels and five fingertip channels, hence 35 possible pairings.
+Each pairing has a third local group completing a triangle.
+The triangle has two writable links oriented around the cycle and one fixed link. Relative to a flat initial connection, the angle changes on the three edges are $(m,0,m)$. The loop reads $e^{2im}$, injective on the allowed interval $0\le m\le1.2$. The same scalar sets inhibitory strength $1.5\sin m$ on a directed projection. Its effect can therefore travel through an ordinary gain as well as a phase interaction.
+
+For normalized discharge fractions $p_{\rm pre},p_{\rm post}$ and group entropy increment $\Delta s_g$ over one packet, the tested proposal is
+\begin{align}
+ g(E)&=1.2E/(0.2+E),\\
+ d&=0.11g(E)p_{\rm pre}(p_{\rm post}-0.025)-0.01(\Delta s_g/\varepsilon_g)m,\qquad
+ b=\clip_{[0,1.2]}(m+d)-m .\label{eq:prop}
+\end{align}
+Coactivity above a threshold promotes inhibition. Entropy production weakens an existing association. This is a supplied local rule. We now show how to limit its proposal using the available chemical energy. Assume $T_0,\varepsilon_g>0$ and $K_e\ge0$.
+
+\begin{proposition}[A paid write]\label{prop:paid}
+Hold phases fixed. For the two writable edges $W$ let $C=\sum_{e\in W}K_e+\eta$, where $\eta>0$. With $E_{\min}=0.05$ define
+\begin{align}
+ B&=[F_g(E)-F_g(E_{\min})]_+/C,\qquad \Delta m=\clip_{[-B,B]}(b),\qquad D_{\rm chem}=C|\Delta m|,\\
+ F_g(E')&=F_g(E)-D_{\rm chem},\qquad T_0\Delta s=D_{\rm chem}-\Delta V .\label{eq:heat}
+\end{align}
+For $E\ge E_{\min}$ the update exists uniquely, preserves energy and yields $T_0\Delta s\ge\eta|\Delta m|$. At the floor no write is admitted.
+\end{proposition}
+\begin{proof}
+$F_g$ is strictly increasing on the store interval. The budget keeps the right side in its range. Each cosine term changes by at most $K_e|\Delta m|$ by the mean value theorem. Substitute this bound in \eqref{eq:heat}. Adding the potential, chemical and heat increments gives zero.
+\end{proof}
+The proof assumes the gain changes no other stored potential at this instant. The implementation charges $\eta=0.6$ in model units per radian and $T_0=1$. Distinct writable triangles have disjoint edges and distinct paying pools. Reusing the same pool would require a joint budget.
+
+\paragraph{An exact discrete dissipative representation.}
+For a single paid write let $x=(m,E,s)$ and $h(x)=V(m)+F_g(E)+T_0s$. Let $\bar\nabla h$ use the secant slopes of $V$ and $F_g$ between the two states, taking the derivative when a coordinate is unchanged. For $v=x'-x$ the finite chain rule gives $\bar\nabla h^\top v=0$. Every nonzero admitted write has $\Delta s>0$, so the integrated mobility
+\[
+ \mathcal M=\frac{vv^\top}{\Delta s}
+ \quad\text{satisfies}\quad
+ \mathcal M\succeq 0,\qquad \mathcal M\bar\nabla h=0,\qquad
+ \mathcal M\nabla S=v .
+\]
+Use $\mathcal M=0$ for a blocked write. This discrete metric representation describes the realized step \emph{after} the proposal has been selected. Many task-irrelevant changes admit the same construction, so usefulness requires a separate test.
+
+\paragraph{How conservative is the price?}
+For a fixed turn $b$, the largest possible change of $K_e(1-\cos\delta_e)$ over the initial mismatch is $2K_e|\sin(b/2)|$. This follows by subtracting the two cosines. The two writable edges of a triangle form a tree, so their starting mismatches can attain these maxima simultaneously when vertex phases vary freely. Thus $2|\sin(b/2)|\sum_{e\in W} K_e+\eta|b|$ is the sharp phase-independent debit guaranteeing the same minimum heat at that step size. The implemented linear price upper-bounds it and agrees to first order. This calculation gives a comparison for future experiments without changing any reported run.
+
+\paragraph{Covariance during learning.}
+The proposal uses scalar observations in release coordinates. For any consistent chart, \eqref{eq:coords} gives identical gate readings, rates, stores, $\Delta V$ and admitted increments in exact arithmetic. Addition of the same $\Delta m$ commutes with \eqref{eq:gauge}. Induction over packets gives identical physical states if every carried variable is invariant or transported consistently. A complex eligibility trace from frame $t$ must acquire $e^{i(\chi_{t+1}-\chi_t)}$ on a pure relabeling before it is added to a current-frame quantity. The experiments below convert to a common chart at each boundary. They do not test continuous gauge fields, noncommuting transport or learned topology.
+
+\subsection{From one neural tick to a decision}\label{sec:algorithm}
+The following is the order of operations for the motor circuit. A packet lasts 50\,ms. Clock, cell, store, command and transmission states carry between packets within an episode.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Restore the selected prior memory and initialize the fast state. At a packet boundary, form the external drives from the sensory packet, delayed motor telemetry and preceding command. Hold these drives through the packet.
+\item Begin a loop of 150 ticks (steps 2 and 3). Advance the reversible phase and action variables with the fourth-order symplectic split. Damp relative action on the coupled edges, then exchange resources with the common pool.
+\item Within each of those ticks, route transmissions from the preceding tick through the sparse excitatory and inhibitory connections. For each cell apply leak and recovery, then pay for excitation and inhibition. Test the release window, threshold and ability to pay for a spike. On firing, reset the activation, deplete the resource, count the event and queue its signal for the next tick. Apply any enabled boundary exchange last.
+\item At the packet boundary normalize each count by the number of open ticks (at least one in the denominator) and average by group. For each opposing motor pair issue $u^+=\clip[0.55u+0.45(r_+-r_-)]$ within actuator limits.
+\item For each enabled memory, compute the proposal from packet activity, limit it by the local store and commit the angle and energy changes. Carry the updated state into the next packet. In the motor writing test only the 35 local collateral memories can change.
+\end{enumerate}
+\textbf{Reset convention for the separate piano study.}
+At practice start, copy the prior seven angles into a read bank and a writable bank. Every packet reads the prior bank and, in the learning condition, applies \eqref{eq:pianoD} to the writable bank using the old traces. At recall restore the same arm, auditory memory, earlier motor associations and initial fast state. Install either bank as the read bank and disable further writes. The seven values are the only practice-dependent state passed through this reset.
+
+\section{Interventions in a motor circuit}\label{sec:results}
+
+\paragraph{Prediction.}
+If the excitability cycle carries information missing from the oscillator mismatches, changing its alignment should alter firing even when every mismatch is fixed initially.
+If the resulting command change travels through the selected readers, cutting their motor projections in both copies should eliminate that change while leaving the difference in reader firing intact.
+
+\paragraph{Design.}
+We restored local memories formed during earlier simulated hand practice.
+The archive contains different simulated sensor calibrations, called devices.
+After excluding the device that motivated the contrast, we have 19 devices, two wirings and two simulation steps used in practice.
+Each of the resulting 76 sets of parameters starts a fresh episode. The two wirings have 507 and 497 neurons in 214 and 209 groups, respectively. Their reversible graphs have 172 edges, 122 and 117 components, and 80 independent cycles each. Full references add 92 path coordinates in either graph. Only 55 scalar directions are writable in the stored triangle parametrization. We manipulate timing directly. The imposed perturbation need not belong to the subset of angles that the network can learn.
+
+Each copy receives the same four consecutive 50\,ms packets of synthetic tactile and motor measurements.
+Each uses its own previous seven commands, starting at zero.
+There is no simulated hand in this circuit test.
+A decision counts as changed if any of the seven commands differs by more than $10^{-10}$. With writing disabled we compare the reference, a passive chart change and a quarter-turn of the first reader in each of 20 pairs. For the quarter-turn we also shift all incident offsets by $D\chi$, holding the release references fixed. This changes both input sensitivity and the release window. We measure their combined effect. We repeat the reference and quarter-turn after zeroing the same 20 excitatory projections from selected readers to motor groups in both copies. The other readers, spike costs and shared store remain in place.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{contrast}
+\caption{\textbf{The shift reached the motors through the selected projections.} Left, the maximum absolute difference across seven normalized commands and four packets per restored history. Each device contributes four measurements. Right, the number of packets with any difference above $10^{-10}$. The final comparison uses two disconnected copies.}\label{fig:contrast}
+\end{figure}
+
+\begin{table}[!htbp]
+\caption{\textbf{Matched circuit contrasts.} Count differences tally neuron--packet pairs with unequal spike counts. The reader column counts the first cell of each selected group. The last row measures the intervention of removing the projections by itself.}
+\label{tab:contrast}\centering\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Comparison & Decisions changed & Count differences & Readers & Peak $|\Delta u|$\\\midrule
+Relabel vs.\ original &0/304&0&0&0\\
+Shift vs.\ original &304/304&10,492&3,760&0.05082\\
+Shift vs.\ original, both cut &0/304&3,760&3,760&0\\
+Cut vs.\ intact, no shift &304/304&5,144&0&0.04795\\\bottomrule
+\end{tabular}
+\end{table}
+\paragraph{Outcome.}
+The largest initial discrepancy in either cycle characters or edge mismatches was $8.89\,10^{-16}$ or less. Initial Hamiltonians agreed exactly in the recorded arithmetic. Relabeling preserved every observed command and count. The peak shift effect per history ranged from 0.04017 to 0.05082 with median 0.04579 (Fig.~\ref{fig:contrast}). After disconnection, the spike counts of selected readers still differed in 3,760 cell--packet pairs. The command difference disappeared throughout the four-packet window (Table~\ref{tab:contrast}). The cut changes the baseline too. This localizes a necessary pathway for the contrast over this horizon. It does not rule out later effects through shared resources. The 304 command comparisons are repeated observations from 19 device blocks.
+
+\paragraph{Writing under changes of frame.}
+We enabled the 35 local collateral memories on four histories of device 0, eight packets each. The 20 other memories remained fixed. The reference copies made 981 writes larger than $10^{-12}$ in 1,120 opportunities. Recomputing each exchange from the states before and after it gave an absolute balance error of $2.32\,10^{-12}$ or less per local write and bath discrepancy below $1.43\,10^{-11}$ per packet. The heat bound never failed. We then set each store to its floor on a separate copy. All 140 requested turns of 0.05 radians were blocked.
+
+
+The budget can stop a proposed change, even if the pair of neurons remains active.
+We also changed coordinate systems at every packet.
+Spike counts and commands agreed exactly.
+The accumulated store and bath discrepancies exceeded the prespecified numerical tolerance.
+A follow-up isolated round-off in the coordinate conversion (Appendix~\ref{app:measure}).
+
+\section{What does a hand retain from practice?}\label{sec:piano}
+A pianist has to keep one key depressed while preparing the next movement.
+This gives a behavioral test of both acquisition and use of a timing relationship.
+When the hand practices a passage, does fingertip feedback shape a lasting change?
+Does the change survive a reset and alter how long a key stays down?
+Can the hand reuse it for a different transition?
+
+\paragraph{The starting point.}
+We use a separate MN controller for an assisted Aero hand with curved fingers on a UR5e arm in MuJoCo \citep{mujoco}.
+Passive mechanical assistance supports finger curvature. A prior simulated demonstration of G--F supplied arm telemetry for learning motor associations. The controller also starts with earlier practice and a stored auditory representation.
+A cue starts recall.
+The controller does not have to discover how to strike a key or identify a new melody in this test.
+We vary a set of seven angles at motor terminals.
+Each angle affects how motor recruitment interacts with recent pressure.
+Sections~\ref{sec:acq} and~\ref{sec:reuse} describe archived development experiments.
+Section~\ref{sec:newcase} adds a preselected change of keyboard placement and noise.
+
+\subsection{Experience leaves a trace at the fingertip}\label{sec:acq}
+The hand practices E--D--C for four seconds.
+At each terminal the update compares two local events, motor activity and activity in a neural pathway driven by pressure.
+The order of the events sets the signed component $d$ in \eqref{eq:pianoD}.
+The rule sees neither a note label nor a score.
+During this episode the hand continues to read the old angles.
+This lets us separate the formation of a memory from its use.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{practice}
+\caption{\textbf{The experience that changed three connections.} Left, motor and pressure-path activity at one terminal in the E--D--C practice episode. These are neural discharges. Right, the three changing angles sampled after each 50\,ms packet. Only the original angles influence the hand during this episode.}\label{fig:practice}
+\end{figure}
+
+Three previously zero angles, at the index, middle and ring terminals, changed appreciably (Fig.~\ref{fig:practice}).
+A matched copy with writing disabled produced the same motor sequence and kept all three at zero.
+Both held the final C for 638\,ms, just below the required 650\,ms minimum.
+The difference between the copies was in what they could bring to the next attempt.
+
+\paragraph{Where the information came from.}
+We moved the keys out of reach and recorded fingertip signals as the hand moved through air.
+Then we put the keys back and supplied those same air recordings in place of the live fingertip channels.
+The hand made contact with the keys in simulation.
+Yet the angles it retained closely tracked the air condition (Table~\ref{tab:acq}).
+The replacement changed the movement too.
+The C hold actually improved to 690\,ms during this practice trial.
+The intervention demonstrates an effect on what gets stored.
+It cannot establish that live feedback was necessary to play the notes.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{What the hand stored after E--D--C.}
+Final angles in radians for the three affected terminals.
+The four other entries stayed at their initial values.
+Residual pressure-path activity in air can still trigger writes.}
+\label{tab:acq}
+\small\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Practice condition & Index & Middle & Ring & Writes\\\midrule
+Live fingertip signals & 0.65548 & 0.69907 & 0.84564 & 61\\
+Relabeled local coordinates & 0.65548 & 0.69907 & 0.84564 & 61\\
+Writes disabled & 0 & 0 & 0 & 0\\
+Keys out of reach & 0.00003 & $-0.05400$ & 0 & 41\\
+Keys in reach, fingertip signals from air & 0.00003 & $-0.05400$ & 0 & 41\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The same passage and a different transition}\label{sec:reuse}
+We reset the arm and fast neural activity, retained the seven angles and disabled further writes.
+Both copies used the same auditory memory and starting configuration.
+On E--D--C, the hand with the acquired angles held the final C for \textbf{736\,ms} at the fine simulation step (2\,ms), up from \textbf{638\,ms} with the prior values.
+At the coarser step (5\,ms) the corresponding change was from 635 to 740\,ms.
+The target was $800\pm150$\,ms.
+Only the acquired setting passed the exercise at both integration steps.
+The two grids check numerical sensitivity on one familiar reset.
+
+A different passage placed C in the middle of G--C--D, after a larger movement.
+Here the same change in memory increased the hold from 476 to 580\,ms at the fine step.
+Every tested setting still missed the exercise.
+Inspection of the circuit revealed an interruption.
+A signal releasing the arm also inhibited an incoming finger command.
+This motivated a change to the circuitry \emph{after} seeing the development result.
+
+\paragraph{A revised release pathway.}
+Let $u$ be the common arm release signal and $Y\in[0,1]$ a trace of recent pressure-path activity at a terminal.
+We designed the additional read
+\begin{equation}\label{eq:read}
+ u'=u[1-(1-Y)\sin\theta],\qquad \mathcal T=\exp[-4(u')^2].
+\end{equation}
+For a positive stored angle $\theta$, a finger with low recent pressure now receives less inhibition and can start moving while the arm releases.
+This extra path sees only $\sin\theta$.
+A scalar storing that value would give exactly the same transmission on this path.
+
+With the revised circuit on the centered keyboard, the acquired angles advanced C onset relative to the prior by 172 and 175\,ms at the two integration steps.
+They passed the musical and mechanical checks.
+So did a single common angle and a cyclic reassignment of the three changed angles.
+The local changes can influence movement, but the development result alone gives little evidence that the hand needs this particular assignment of angles to fingers.
+
+\paragraph{Which part of the movement changed?}
+The extra read uses all seven angles, including terminal 4, which stays at $0.767$ radians in both banks. With the read enabled, replacing the prior by the acquired bank moves C from $[1604,2080]$ to $[1432,2182]$\,ms on the centered keyboard at 2\,ms. The finger starts 172\,ms earlier and releases 102\,ms later.
+With the acquired bank fixed, disabling the read gives $[1604,2184]$\,ms. Thus enabling it mainly changes onset. We lack the prior with the read disabled, so we cannot estimate the interaction between bank and read.
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.96\linewidth]{events}
+\caption{\textbf{A longer hold can come from either end.} Changes in C event times at 2\,ms. Negative means earlier. Bank changes prior to acquired with the extra read on. Read switches the pathway on with the acquired bank fixed. These contrasts share an endpoint and cannot be added. The onset advance disappears when both placement and noise change.}\label{fig:events}
+\end{figure}
+
+\subsection{A new reset tests the scope of the result}\label{sec:newcase}
+We froze the revised circuitry and displaced the keyboard by $-0.6$\,mm while changing the noise stream.
+All five settings played G--C--D.
+The acquired angles lengthened the C hold by 108 and 110\,ms relative to the prior.
+Bypassing only the added read in \eqref{eq:read} shortened it by just 4 and 10\,ms.
+Other uses of the same memory remained active.
+We therefore cannot assign the full hold difference to this release pathway.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{timing}
+\caption{\textbf{A longer key press can still fail the contact test.} Each segment runs from C onset to release, with 2\,ms integration in blue (upper) and 5\,ms in orange (lower). The shaded band marks the onset tolerance around 1450\,ms. The left panel uses the revised circuit on the development setting. The right changes both keyboard placement and noise.}\label{fig:timing}
+\end{figure}
+
+\begin{table}[!htbp]
+\caption{\textbf{G--C--D with the revised release pathway.}
+Each pair gives the 2\,ms and 5\,ms results.
+A pass requires both musical and mechanical acceptance.
+Controller wall time is evaluated separately.
+The read-off setting disables only the additional read while retaining its charge.}
+\label{tab:hand}\centering\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+&Development&\multicolumn{3}{c}{Shifted keyboard, new noise stream}\\\cmidrule(l){3-5}
+Setting & Passes & C hold (ms) & Peak off-pad force (N)& Passes\\\midrule
+Acquired &2/2&752 / 750&0.659 / 0.685&0/2\\
+Prior &0/2&644 / 640&1.453 / 2.972&0/2\\
+Read off &0/2&748 / 740&1.453 / 2.972&0/2\\
+Uniform &2/2&752 / 740&0.659 / 3.039&0/2\\
+Relocated &2/2&748 / 740&0.659 / 3.039&0/2\\\bottomrule
+\end{tabular}
+\end{table}
+
+Every condition registered force outside the designated pads and failed mechanical acceptance (Table~\ref{tab:hand}).
+The passive coordinate copy agreed exactly on 33 logged arrays per grid.
+A single change to both placement and noise cannot identify either effect in isolation.
+The lesson from the three tests is that touch can change what a controller retains, and what it retains can improve a familiar movement.
+Reliable transfer requires the hand to solve the mechanics of contact as well as the timing of the notes.
+
+\paragraph{Could a fixed delay explain the change?}
+At 20\,Hz two control decisions span 100\,ms. After seeing the results we added that delay to prior C release, holding onset fixed. On familiar E--D--C, original G--C--D and revised displaced G--C--D, observed hold gains were 98, 104 and 108\,ms at 2\,ms resolution. The residuals are $-2$, $+4$ and $+8$\,ms. At 5\,ms the gains were 105, 100 and 110\,ms. A delay misses the revised centered gain of 274\,ms at 2\,ms, including the 172\,ms onset advance (Fig.~\ref{fig:events}). The uniform bank also produced that advance. Only a closed-loop test of a two-packet release delay can reveal its effects on timing and unintended contacts.
+
+\section{How a hand adapts to changes in object position}\label{sec:wave}
+The piano experiment changed what the hand retained and held the exercise fixed.
+We now hold the controller fixed and move the objects.
+Picking up a bulb and carrying it to a socket gives us two predictions.
+If the bulb moves, the hand should adjust its reach before touching it.
+If only the socket moves, the hand should still arrive at the original pickup point and redirect the bulb during transport.
+These predictions distinguish the use of feedback from replaying a movement that worked in an earlier setting.
+
+\paragraph{What the hand can sense.}
+A separate MN controller drives a simulated UR5e arm and Sharpa Wave hand, with six arm joints and 22 hand joints.
+It receives joint angles, colour signals from simulated cameras and touch from all five fingertips.
+At each tip we sum the forces and moments of all MuJoCo contacts on a capsule and express the result in that tip's local frame.
+This gives three force and three torque components per finger.
+We filter, perturb and quantize these signals, sample them at 100\,Hz and delay them by 20\,ms.
+Each 50\,ms decision receives five ordered samples.
+A group of 12 gamma neurons per fingertip encodes the two signs of each of the six channels.
+The physical Wave uses a spatial tactile array \citep{sharpa}.
+Our five resultant loads are a simulation model. No physical sensor readings, spatial pressure maps or measured hardware calibration enter the experiment.
+
+\paragraph{Experience before the test.}
+We supplied the home posture, anatomical transforms, colour contrasts and sensor geometry.
+The controller retained earlier experience of assisted grasps, a lift, transport and finger motion.
+We chose the controller after observing sustained support on a development layout.
+We then froze its program and starting parameters. The neural state and temporary responses to load continued to evolve during the movement.
+The simulator and evaluator knew the object coordinates. The controller received no coordinate labels or previous command sequence.
+This experiment tests adaptation during closed-loop execution. It does not measure acquisition of the full task from scratch.
+
+\paragraph{A new layout versus replay.}
+We placed a free bulb on the table, displaced the socket independently and changed the sensor noise.
+The hand reached, grasped and lifted the bulb by 136.4 and 136.9\,mm at integration steps of 2 and 5\,ms, respectively.
+The base entered the socket opening and contacted the thread on both grids.
+From the same initial arm and finger positions, replaying the reference run's 28 joint demands reached the overlap limit before grasp, at 3.932 and 3.935\,s.
+The live and replay movements differed in their access to feedback.
+A change of sensor noise also changed the first command in the live comparison, motivating the more selective tests below.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{displacement}
+\caption{\textbf{The hand corrects different parts of the movement.}
+A, after a 4.91\,mm bulb displacement, the change in palm position approaches the change in bulb position before touch.
+B, after a 33.85\,mm socket displacement, the change in bulb position approaches the change in socket position late in the carry.
+Each curve gives the length of the difference between two displacement vectors in the table plane. The panels end before the relevant mechanical contact. The two integration steps share the same placements.}\label{fig:displacement}
+\end{figure}
+
+\paragraph{Separating the two displacements.}
+With the original sensor noise, we first moved just the socket.
+The palm position changed by only 0.078 and 0.050\,mm at 3.85\,s.
+Just before either bulb could contact its socket, the base had followed the 33.85\,mm shift to within 2.60 and 3.71\,mm (Fig.~\ref{fig:displacement}B).
+Keeping the new socket fixed, we then moved the bulb 4.91\,mm.
+At 3.85\,s, the palm had shifted 4.40 and 4.41\,mm, leaving a vector error of 0.68\,mm on both grids (Fig.~\ref{fig:displacement}A).
+Changing just the sensor noise on this final layout shifted the palm by 0.13\,mm on both grids at the last sample before touch.
+
+For each object displacement, optical responses differed at 50\,ms and motor commands at 100\,ms.
+Joint motion diverged one integration step later. Encoder and tactile inputs diverged later still.
+The sequence supports visual guidance of the reach. It cannot establish that a specific visual connection was necessary.
+Touch becomes available during the grasp. No comparison here removes tactile feedback alone.
+
+\paragraph{Contact did not guarantee progress.}
+The six new live visits cover two object layouts, two integration steps and an additional noise setting on one layout.
+Only one layout was drawn afresh. All six visits reached the thread. Five lost alignment under load, and the continuously aligned visit ended slightly shallower than it began.
+None caught the thread, seated the bulb or released it successfully.
+The ability to guide a grasp to a displaced target leaves a distinct control problem.
+A hand can keep squeezing while the bulb backs out.
+For a controller that must learn from touch, distinguishing a stable grasp from progress along the thread is an important next test.
+
+
+\section{The relationship to prior work}\label{sec:related}
+\paragraph{Transport and gauges.}
+A directed edge transports data from one local coordinate system to another. The change of basis at its two ends is standard in lattice gauge theory \citep{wilson}. The unpublished graph construction in \citet{draft} uses the corresponding two-sided transformation and intertwiners. We specialize it to phases, for which an edge carries a single angle. Angular synchronization estimates phases from relative measurements \citep{singer}. Vector diffusion maps and vector bundle Laplacians compare sections through transport \citep{sync,kenyon}. Gao, Brodzki and Mukherjee give a geometric account of synchronization and holonomy \citep{gao}. Our path count is a spanning-forest argument in that tradition. Its role here is to identify exactly what a clock-dependent output can see.
+
+\paragraph{The nearest neural precedents.}
+Fujita and Matsui already put neural and synaptic phases in a local $U(1)$ theory \citep{fujita}. Kemuriyama et al.\ studied learning and associative memory in gauged networks \citep{gauge}. Both the compact angle and the cosine interaction have precedents in this literature. Gauge-equivariant convolutions and geometric graph models use changes of local frame to specify compatible maps \citep{cohen,haan}. Neural sheaf diffusion allows edge-dependent comparisons \citep{sheaf}. Choi et al.\ study self-interference cancellation in gauge-equivariant graph networks \citep{choi}. Our contribution is to use the firing references to predict which physical interventions preserve oscillator interaction yet change motor commands, then identify the pathway that carries the difference.
+
+\paragraph{Oscillators, memory and timing.}
+Kuramoto's phase reduction, phase-lag coupling and network synchronization provide the natural reference models \citep{kura2,sakaguchi,kuramoto,dorfler}. A winding state can be stable on a ring \citep{strogatz}. Frustration also has a higher-order formulation \citep{hodge}. Phase learning predates the present work by decades. Hoppensteadt and Izhikevich studied weakly connected neural oscillators and phase information \citep{hop,memory}. Aonishi analyzed an oscillator memory with a Hebb rule \citep{aonishi}. Adaptive phase oscillators can jointly develop coupling and collective organization \citep{seliger,aoki}. We retain a separate variable for the release reference, so preserving the oscillator interaction need not preserve the neural event.
+
+\paragraph{Memory and temporal credit.}
+Fast weights store recent activity in rapidly changing connections \citep{fast}. Differentiable plasticity optimizes the rules that govern those changes across tasks \citep{plastic}. In e-prop, local eligibility traces interact with learning signals that provide task information \citep{eprop}. Our trace specifies an order of events. Neither $R$ nor $\psi$ tells the terminal whether a later movement was successful. Temporal credit assignment remains a separate problem. A useful test would vary which pressure changes depend on action while keeping their marginal frequency fixed.
+
+\paragraph{Biological motivation.}
+Conductance-based models and reduced spiking models offer different accounts of excitability \citep{hod,spike}. Activity-dependent depletion provides a local source of history dependence \citep{short}. The coexistence of multiple rhythms, timing relative to slower cycles, and phase-dependent communication motivate group clocks \citep{bio,buzsaki,fries,womel}. Spike timing and eligibility traces motivate local updates with temporal order \citep{markram2,bi,eligibility}. Our pressure trace is a filtered population signal whose timescale we supply. Estimates of the cost of neural signaling \citep{attwell,howarth} motivate finite stores but do not calibrate our energy units.
+
+\paragraph{Open systems and physical learning.}
+The metriplectic bracket \citep{morrison} and GENERIC \citep{grmela,ottinger,guide} separate energy-preserving and entropy-producing dynamics. Four-bracket constructions provide systematic alternatives for specifying dissipation \citep{four}. Open GENERIC and port-Hamiltonian models make boundary exchanges explicit \citep{mielke,port,openPort}. Oscillatory power networks give a related example of dynamics on a graph \citep{power}. We use these structures to state consistency requirements on a neural update. Structure-preserving integration is a separate problem \citep{gonzalez,integrators,yoshida}.
+
+Hamiltonian and Lagrangian networks learn functions defining dynamics \citep{ham,lag}. Learning a GENERIC evolution and GFINNs address thermodynamic structure in identified models \citep{learning,gn}. Our equations specify a dynamical substrate in which the connections change during operation. Equilibrium propagation, coupled learning and its physical demonstrations connect local changes to a supervised objective \citep{scellier,stern,dillavou}. We establish a budget for a proposed change, without deriving a task objective from that budget. Wang et al.\ train coupled phase oscillators by comparing states under equilibrium propagation \citep{wang}. Our terminal observes an ongoing movement without a paired, nudged equilibrium. Jaras et al.\ study how local energy availability influences neural activity and plasticity \citep{jaras}. Our additional constraint is the explicit finite-step balance between a proposed change, its store and heat. Dissipation and predictive information are related in specific thermodynamic settings \citep{thermal}. An energy balance alone says nothing about the usefulness of a stored distinction. Spintronic oscillators demonstrate physical processing of temporal signals \citep{spin,romera}. No hardware efficiency is inferred from our simulation.
+
+\paragraph{Physical computing and trainable internal dynamics.}
+Liquid state machines use the response of a spiking circuit to recent inputs for real-time computation \citep{liquid}.
+Physical reservoirs exploit the dynamics of a device and often train a readout \citep{physicalrc}.
+Oscillatory Processing Units organize synthetic neurons into groups sharing a rhythm \citep{opu}.
+These precedents motivate a precise comparison.
+A frozen reservoir with a learned output map can exploit a long input history.
+The proposed local updates change the internal connections that determine how a future disturbance propagates.
+A matched reservoir would be a useful control for the benefit and cost of these changes.
+
+\paragraph{Embodied control.}
+Rhythmic motor control has a long history in central pattern generators \citep{cpg}. Fingertip feedback and anticipatory movements in piano playing motivate measuring both contact quality and timing \citep{johansson,pianists}. Piano robots have used tactile sensing \citep{xu}, simulated dexterous hands \citep{zakka}, rapid policy adaptation on real instruments \citep{handel} and acoustic exploration on physical hardware \citep{music}. Our three-note study in MuJoCo \citep{mujoco} holds a previously recorded auditory representation fixed. It isolates a practice-dependent motor interaction. It leaves learning an unfamiliar composition by ear to a separate study.
+
+\section{Toward a trainable physical computer}
+\paragraph{Which internal variables matter?}
+The graph tells us which interventions preserve oscillator interaction and which also preserve firing. These are distinct statements. Counting cycles alone would miss the reference-relative paths. Subtracting the references also provides a direct scalar implementation of every computation in the complete chart. Gauge covariance is a constraint on descriptions and a source of falsifiable interventions. It supplies no automatic performance advantage over an equally informed implementation.
+
+\paragraph{A scalar can implement the entire local update.}
+On the admitted arc $[-\pi/2,\pi/2]$, the single value $h=\sin\theta$ determines $b=\sqrt{1-h^2}=\cos\theta$.
+With the same gate and evidence, form
+\[
+ D=0.25g_p(E)(db-ch),\qquad h^+=h\cos D+b\sin D .
+\]
+Apply identical payment and range checks before committing the turn. On this arc the old angle is $\arcsin h$.
+The potential is $0.3(R-cb-dh)$, so even the payment can be represented with this coordinate.
+Our accompanying reference calculation compares the two representations on 80 measured ring-finger activity pairs at three fixed gains. It checks the identity to within $10^{-13}$ in the sine coordinate. It does not reconstruct the hidden resource trajectory.
+The relevant architectural question concerns the organization of interacting paths and their adaptation under a budget. A single angle cannot establish an advantage over a scalar.
+
+\paragraph{What does a resource limit explain?}
+The bound in Proposition~\ref{prop:paid} rules out a free change to a stored link at an empty pool. It is conservative. Across the four reference runs the local debit was 6.557736 model units, of which only $7.34\,10^{-6}$ was net potential increase. The net increase was about $0.000112\%$ of the debit. This fraction depends on the chosen price and cancellations in net changes. It measures neither information efficiency nor hardware power. A fair retention test would match access to past observations and compare a fixed write quota, random admission, bounded step size and resource gating at matched costs. Measure retention and interference after a reversal. A predictive or useful credit signal must come from the interaction with the environment. The price alone cannot decide which relationship deserves storage.
+
+\paragraph{First test for specific learning.}
+Prepare two simulated keyboards with identical geometry. Make the key under the index finger return slowly and that under the ring finger return quickly on A. Reverse these mechanics on B. After equal practice, test each bank on both instruments using previously withheld passages. Let $S_{ij}$ be the clean-contact pass rate with practice bank $i$ and test instrument $j$. Estimate the paired contrast
+\[
+ \tfrac12[(S_{AA}-S_{BA})+(S_{BB}-S_{AB})].
+\]
+Require an improvement over the prior, a common correction, a permuted bank and a fixed delay chosen on practice data.
+Cross position and noise independently. Pair within independently trained controllers and calculate uncertainty across controllers. A matched advantage would support environment-specific memory. Failure to beat a uniform correction would support simpler calibration. This protocol is prospective.
+
+\paragraph{A complementary test for geometry.}
+Hold the instantaneous scalar projection fixed, then excite a second quadrature. Two angles $\theta$ and $\pi-\theta$ give equal sine and opposite cosine. A subsequent rotation by $\epsilon$ separates the projected values by $2\cos\theta\sin\epsilon$. The present restricted arcs may exclude one branch. A future test would require an admissible two-branch store, a matched scalar history baseline, and a mechanical outcome for which separating the branches matters. The stronger test of spatial learning would cross keyboard displacement with several noise streams at each position and include a uniform and a permuted bank. The acquired bank would have to improve complete, clean contacts. Correct note order would be insufficient.
+
+
+\paragraph{Learning across tasks.}
+We call a proposed reusable unit of touch and action a \emph{dextum}. It would capture how a movement changes contact, even when the object changes.
+For example, the same onset of slip may call for a different change in grip depending on how much the fingers have already tightened.
+The network should learn when the earlier movement matters and retain that distinction across objects.
+A direct test would hold present fingertip evidence fixed, vary the earlier action, and measure whether an acquired connection predicts the effect of the next action on a new object.
+A task score, a frozen circuit with an equally informed readout and an intervention that erases the candidate memory would distinguish useful history from incidental correlation.
+
+\paragraph{One memory, two bodies.}
+Motor timing has an audible consequence in both a keystroke and a syllable.
+A stronger test of reuse would present a new rhythm once, then connect a single frozen auditory state to two separately trained motor systems.
+Give each only a start cue during recall. Withhold event times, the original waveform and motor trajectories.
+If swapping two such states shifts one intended event, both outputs should shift that event while preserving the others.
+Compare with an explicit event list at a matched storage budget and count omissions as well as timing errors.
+This separates the reuse of a design from the reuse of an acquired memory. We have not performed this test.
+
+\paragraph{Training and implementation.}
+The present experiments give each population a role and select when it may learn.
+A larger system must discover useful pathways under these local constraints.
+A proposed route is to combine exploratory movement with demonstrations, then test retention across changes of body, object and task.
+The key measurements would include the amount of practice needed for a new skill, interference with earlier skills and performance under a fixed resource budget.
+To evaluate a physical implementation we would also measure the cost of sensing, coupling, memory and readout.
+One candidate would use a physical oscillator network for the recurrent dynamics and electronic interfaces for sensing, writing and reading. A comparison must include those interfaces. The simulated heat bath alone cannot estimate hardware efficiency.
+
+\paragraph{Conclusion.}
+The field models in Metriplector used physical dynamics to solve a problem posed by an input.
+The network studied here keeps running as the input changes.
+A clock can determine whether a signal gets through, a local store can limit how much a connection changes, and a trace of touch can alter the next performance.
+The bulb experiment illustrates why the distinction matters. Reaching the right place and maintaining contact still leave the hand to learn which changes in pressure produce useful motion. The next architectural question is whether a common set of interactions can learn which of those changes to retain across many tasks.
+
+\appendix
+\section{Measurement details and checks}\label{app:measure}
+\paragraph{Motor circuit.}
+The exclusion was device 14. Wiring seeds were 496 and 497 and the two practice grids were 2 and 5\,ms.
+With opposing normalized motor rates $r_+,r_-$ the command at step $k+1$ is
+$u_{k+1}=\clip(0.55u_k+0.45(r_+-r_-))$ using fixed actuator bounds.
+Each decision contains 150 neural ticks. Each rate averages the cells in a group after dividing their spike counts by the number of open ticks, with a denominator of at least one. The window parameter is $w=0.27118898$ to eight decimal places.
+The circuit tests compare readout and internal trajectories at packet boundaries.
+\begin{table}[!htbp]
+\caption{\textbf{Changing coordinates every packet.} Maximum absolute differences over four histories and eight packets each. The compensated conversion is a follow-up prompted by the failed $10^{-9}$ absolute tolerance. The last row deliberately changes physical timing.}
+\label{tab:round}\centering\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Conversion & Decisions changed & Memory & Store level & Bath entropy\\\midrule
+Ordinary double precision &0/32&$4.71\,10^{-12}$&$8.75\,10^{-9}$&$6.26\,10^{-6}$\\
+Compensated round trip &0/32&0&0&0\\
+Physical reader shift &32/32&$5.92\,10^{-6}$&0.203&$2.96\,10^{4}$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{A failed tolerance and a diagnostic.}
+A fresh independent chart at each packet preserved every command and spike count. The largest increment discrepancy was $2.27\,10^{-12}$, but store and bath discrepancies exceeded the prespecified absolute tolerance of $10^{-9}$ (Table~\ref{tab:round}). Reference final bath entropies were roughly $2.4$--$2.5\,10^5$. An exploratory follow-up retained the low part of every rounded addition using error-free summation \citep{two}. The ordinary round trip changed an input by up to $2.27\,10^{-13}$, whereas compensated conversion recovered the original floating-point inputs exactly and all measured discrepancies vanished. This diagnoses sensitivity to repeated conversion in the common-frame implementation. Both copies use the same integrator in a common frame. An initial all-group mismatch also changed memory coordinates directly. We exclude that contrast from interpretation and report the more selective reader shift separately.
+
+\paragraph{Implementation of the timing update.}
+For fixed observations, the absolute second derivative of $V_\theta$ is bounded by $0.3\sqrt{2}$ since $x,y,X,Y\in[0,1]$. The effective step size on $V_\theta$ is $0.25g_p(E)/0.3\le 5/6$. The quadratic upper bound for a smooth function therefore guarantees descent for a nonzero update. This is a one-packet result. A shared rhythm can also generate a lag. The update receives no note identity or score. It uses existing sensory associations and a supplied trace timescale. The bank changed from $(0,0,0,0.767,0,0,0)$ to $(0,0,0,0.767,0.655,0.699,0.846)$ rad, rounded. The original angles were used for readout during acquisition. This controller checks payment for the temporary potential, its change and a nonnegative activity cost including $1.2\sin^2(\Delta\theta/2)$. It rejects turns outside $[-\pi/2,\pi/2]$. It does not use the triangle debit of Proposition~\ref{prop:paid}.
+
+\paragraph{Practice and recall controls.}
+The practice episode used noise stream 63103 at 2\,ms.
+For the air condition the keyboard moved 350\,mm laterally.
+The substitution experiment replaced only 30 fingertip measurements and differences.
+A write counts a site and packet with absolute change above $10^{-12}$.
+After reset only the seven angles carried the learned increment from this episode.
+The E--D--C comparison tested the live and frozen settings.
+The initial G--C--D test also included the two air settings, a cyclic permutation of the three changed entries and a uniform angle of 0.76666 radians.
+These tests precede the additional release read of \eqref{eq:read}.
+The revised circuit retains the original uses of the angles for recruitment and inhibition.
+\section{Reproduction and scope}\label{app:method}
+\paragraph{Inputs.}
+The circuit tests are deterministic conditional on the archived parameters. With packet index $k$ starting at zero and $j=0,\ldots,4$, the first five of twelve three-axis pad values are
+\[
+ t_j(k)=\big(0.92+0.65\sin(0.93k+j),\
+ 0.48\cos(0.74k-j),\ 0.42\sin(0.53k+0.7j)\big).
+\]
+The remaining pads are zero. Concatenate the pad vector and its first difference. For $\ell=0,\ldots,6$, use position $p_\ell(k)=0.39\cos(0.57k+0.6\ell)$, a second channel $-1.08+0.81\sin(0.81k+\ell)$ and the position difference. The resulting 72 tactile and 21 motor values are synthetic. Initial differences evaluate these functions at $k=-1$. The passive transformations use NumPy's default generator seeded with 20261220, uniform on $[-\pi,\pi]$. Apply one static vector per history in the frozen test and one per packet in the plasticity test. For a compensated conversion form $h=x+y$, $v=h-x$, $l=(x-(h-v))+(y-v)$ and use accurate summation of $(h,l,-y)$. The graph test uses a signed fundamental cycle matrix $C$ with $CD=0$. We evaluate $\max|\exp(iC\Delta A)-1|$ and $\|D\Delta\phi-\Delta A\|_\infty$ at initialization.
+
+\paragraph{Exercise protocol.}
+The following settings describe the revised G--C--D comparison. The new hand test used MuJoCo 3.12.0, NumPy 2.4.6 and one CPU thread. Each recall lasts 80 decisions at 20 Hz. Both integration grids use the same stream within a reset, 63106 for development and 86310 for the new case. The score asks for G, C and D at 450, 1450 and 2450 ms, each with a target hold of 800 ms. The full observer includes onset tolerance of 150 ms, duration, key isolation, release, posture and contact checks. Gross stops include 30 N force, 2.5 mm maximum overlap and 1.5 mm 95th-percentile overlap. A pass further requires zero off-pad contact force. The archived acquired setting on the centered keyboard missed the separate 5\,ms controller wall-time target on the coarser step. The off-pad statistic is the maximum absolute discrepancy between the contact and pad force channels, including contacts beyond the measured keys. No gross stop occurred. The largest observed controller p95 over the twelve local visits was 2.54 ms. Meeting a timing threshold cannot rescue a failed contact. The maximum independent release-accounting discrepancy was below $3.84\,10^{-12}$ model units.
+
+\paragraph{Bulb displacement protocol.}
+We used a 250\,ms settling interval and up to 595 decisions at 20\,Hz.
+From a reference scene, the planar socket shift was $(-33.424,-5.357)$\,mm and the bulb shift was $(0.068,4.905)$\,mm.
+The four combinations, in comparison order, were the reference, the shifted socket, both shifts, and both shifts with new sensor noise.
+The last was evaluated first as the new draw. The intermediate conditions isolate changes along this path. They do not form a factorial design.
+Only the two object contrasts held both noise and the initial measured encoders fixed.
+We measured the palm at the last 50\,ms boundary before either visit reached 0.05\,N of fingertip load and compared bulb positions at the last common state before socket interaction.
+For the socket contrast the latter times were 21.802 and 21.685\,s.
+The archived control preserved the reference demand and actuator sequence through each replay stop.
+The scoring interval excludes the step at which overlap exceeded 2.5\,mm.
+
+\paragraph{Mechanical and numerical scope.}
+Entry required opposed support, clearance above the opening followed by descent and an aligned interval of at least 200\,ms with depth at least 0.1\,mm, radial error at most 1\,mm and tilt at most $5^\circ$.
+We separately checked uninterrupted alignment from the first opposed ridge load of at least 0.05\,N.
+The two tests of catching the thread both failed in every new live visit.
+The detailed meshes in the film are for display. The simplified contact surfaces can disagree with the visible pads.
+Five of six new live visits exceeded 5\,ms at the 95th percentile of controller wall time. All six exceeded the separate $10^{-9}$ model-unit tolerance for excess heat in the arm.
+These are development measurements in simulation. They do not demonstrate hardware readiness or validate the energy accounting of the complete hand.
+
+
+\paragraph{Incomplete piano panel and availability.}
+The piano protocol specified a 24-reset paired panel and a one-reset fallback if transfer was unavailable. The first remote result stream could not be decoded and was lost before local persistence. A second worker timed out before execution. We report only the preselected local fallback and separately identified development records. No population test, multiple-comparison result or estimate of generalization follows. The protocol was recorded locally before the tests. There was no external preregistration. The accompanying tables, analysis and figure scripts permit reanalysis of reported contrasts. The underlying simulator assets, runtime, archived states and training code remain private. The reader cannot regenerate the full simulation from this release.
+
+\paragraph{Authorship and review.}
+This working paper has not undergone peer review. AI tools assisted with implementation, analysis and manuscript preparation. The \href{https://spheroid.ai/research/}{interactive article} and \href{https://github.com/spheroid-ai/metriplectic-neuron-research}{versioned research repository} accompany the paper.
+
+\section{Earlier field computations}\label{app:earlier}
+\begin{table}[!htbp]
+\caption{\textbf{What the earlier field models computed.}
+Results reported in Metriplector \citep{metr}, using a separate model for each task.
+The maze score measures path cells on larger grids.
+Sudoku uses the best evaluation checkpoint.
+The Reacher score includes a planner.
+These results belong to the earlier systems.}
+\label{tab:prior}\centering\small
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Task & Computation & Parameters & Reported result\\
+\midrule
+Tree mazes & Field on a learned grid & 43.8\,k & $0.95$--$0.99$ F1 on $39\times39$\\
+Sudoku & Repeated field solves & 120\,k & $97.2\%$ exact solutions\\
+CIFAR-100 & Coupled fields & 2.26\,M & $81.03\%$ accuracy\\
+FineWeb & Causal field updates & 18.5\,M & $1.182$ bits per byte\\
+Reacher & World model with planning & 913\,k & $44/50$ successful reaches\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The maze model trained on 250 grids of size $15\times15$.
+With a size-dependent scaling of the field equation it reached the range in Table~\ref{tab:prior} across seeds on 200 larger mazes.
+In Reacher a model trained on 10,000 random-policy episodes predicted the effects of candidate actions.
+A cross-entropy planner used these predictions to reach a target configuration within $0.05$ radians per joint.
+The planner was part of the Reacher evaluation.
+
+
+
+\begingroup\small
+\setlength{\bibsep}{3.5pt plus 0.5pt}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\endgroup
+\end{document}

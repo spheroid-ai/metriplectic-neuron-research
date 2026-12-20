@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the version of the working paper you used."
+title: "Computing with Metriplectic Neurons"
+type: software
+authors:
+  - family-names: Oprisa
+    given-names: Dan
+  - family-names: Toth
+    given-names: Peter
+version: "0.6"
+date-released: 2026-12-20
+url: "https://spheroid.ai/research/"
+repository-code: "https://github.com/spheroid-ai/metriplectic-neuron-research"
+preferred-citation:
+  type: report
+  title: "Computing with Metriplectic Neurons"
+  authors:
+    - family-names: Oprisa
+      given-names: Dan
+    - family-names: Toth
+      given-names: Peter
+  institution:
+    name: Spheroid Labs
+  year: 2026
+  version: "0.6"
+  url: "https://github.com/spheroid-ai/metriplectic-neuron-research/blob/v0.6/paper/main.pdf"
