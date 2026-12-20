@@ -1,5 +1,9 @@
 # Research history
 
+## Early simulations · 20 December 2026
+
+- Moved the three task examples into the opening section. Each used its own controller before scaling up. The full breakdown of the bulb controller now accompanies the film.
+
 ## Scaling across skills · 20 December 2026
 
 - Clarified that the three controller sizes describe the current simulations. We expect larger networks as we integrate more sensory and motor skills.
