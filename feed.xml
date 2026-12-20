@@ -4,7 +4,16 @@
   <id>https://spheroid.ai/research/</id>
   <link href="https://spheroid.ai/research/feed.xml" rel="self"/>
   <link href="https://spheroid.ai/research/"/>
-  <updated>2026-12-20T14:30:00Z</updated>
+  <updated>2026-12-20T15:00:47Z</updated>
+  <entry>
+    <title>645 neurons connect vision, touch and movement</title>
+    <id>https://spheroid.ai/research/#scale</id>
+    <author><name>Dan Oprisa</name></author>
+    <author><name>Peter Toth</name></author>
+    <link href="https://spheroid.ai/research/#scale"/>
+    <updated>2026-12-20T15:00:47Z</updated>
+    <summary>Inside three simulated hand controllers with fewer than 1,000 metriplectic neurons each. How we train the circuits, what a connection learns and why we are targeting an always-on onboard computer at 20 W.</summary>
+  </entry>
   <entry>
     <title>Computing with Metriplectic Neurons · Working paper 0.6</title>
     <id>https://github.com/spheroid-ai/metriplectic-neuron-research/tree/v0.6</id>

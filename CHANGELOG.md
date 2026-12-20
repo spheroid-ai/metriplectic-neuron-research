@@ -1,5 +1,11 @@
 # Research history
 
+## Article update · 20 December 2026
+
+- Documented the three simulated controller sizes, including the visual populations in the hand controller and the separate timing oscillators for Mozart.
+- Identified the piano learning rate as a design choice and distinguished it from the interaction potential and the trace decay.
+- Added the 20 W onboard computing target and proposed comparisons for data use, memory and energy. These are research goals. The paper and the measured results remain at v0.6.
+
 ## 0.6 · 20 December 2026 · first public working paper
 
 - Published the article, working paper, sources and reduced measurements. The earlier film uses the website edition of the same recording.

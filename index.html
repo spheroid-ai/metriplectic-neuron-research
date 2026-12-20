@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The physics of embodied intelligence · Spheroid Research</title>
-<meta name="description" content="Spheroid is developing a neural architecture inspired by biology and physics. Explore the principles behind it, see a simulated robot at work and examine the evidence for learning through touch.">
+<meta name="description" content="In simulation, 645 metriplectic neurons connect visual cues and touch to arm and finger control. Explore the physics, the training methods and our 20 W hardware target.">
 <meta name="theme-color" content="#faf9f5">
 <meta property="og:title" content="The physics of embodied intelligence · Spheroid">
 <meta property="og:description" content="Can the same interactions that guide a movement also change what a machine remembers? Inside Spheroid’s research on neural computation and learning.">
@@ -18,7 +18,7 @@
 <meta name="citation_author" content="Peter Toth">
 <meta name="citation_publication_date" content="2026/12/20">
 <meta name="citation_pdf_url" content="https://spheroid.ai/research/paper/main.pdf">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=4792959d8c">
 <script defer src="assets/measured.js"></script><script defer src="assets/publication.js"></script><script defer src="assets/essay.js"></script>
 <script defer src="assets/motion.js"></script>
 </head><body>
@@ -41,7 +41,17 @@
 <p>Imagine lifting a glass that turns out to be heavier than it looks. As it starts to slip, you tighten your grip. The next time you pick it up, you may grip it more firmly from the start.</p>
 <p>The first adjustment saves the glass. The second reveals a memory. <strong>Could the same neural interactions that guide a movement also change how a machine moves next time?</strong></p>
 <p>That question goes beyond the hand. A speaker coordinates breath, tongue and lips to produce a sound. A robot guiding a connector into a socket has to combine what it sees with what it feels when the tip disappears from view. In both cases an action changes the evidence available for the next action.</p>
-<p>We’re starting with dexterous robotics. The hand gives us a way to test an idea about intelligence by measuring what a machine does, what it senses and what it keeps from one attempt to the next.</p></div></section>
+<p>Our first test is a robotic hand. We can change what it sees, measure what it feels and find out what it remembers on its next attempt.</p></div>
+<div class="wide circuit" id="scale">
+<div class="label">Inside the simulated arm and hand</div>
+<h3><em>645</em> metriplectic neurons</h3>
+<p>One network connects vision, touch and joint feedback to movement. Its neurons oscillate in groups. The timing of their spikes helps coordinate the arm and fingers as the hand reaches, closes and lifts.</p>
+<div class="circuit-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<ul aria-label="All 645 neurons by function">
+<li>Visual cues<strong>252</strong></li><li>Touch<strong>60</strong></li><li>Joint feedback<strong>56</strong></li><li>Motor control<strong>168</strong></li><li>Other groups<strong>109</strong></li>
+</ul>
+<p class="scope">Each of three camera views drives 84 neurons through colour filters we chose. The count includes 28 slower rhythm neurons, 80 auditory neurons unused in this task and one cue cell. <a href="#demo">Watch the hand&nbsp;↓</a></p>
+</div></section>
 <section id="architecture"><div class="prose"><div class="tag">02 &nbsp; / &nbsp; The architecture</div>
 <h2>A network that keeps moving</h2>
 <p>Our network is built from groups of <strong>metriplectic neurons</strong>. Each group keeps a rhythm. A touch sends a wave of spikes through groups that are already active. Where the wave travels and when it arrives help determine which muscles or motors respond.</p>
@@ -55,8 +65,9 @@
 <p>Imagine two groups of neurons firing slightly out of step. The difference in timing tells each group whether to speed up or slow down. It also tells their connection which way to adjust. One local measurement can guide both processes.</p>
 <div class="laws">
 <div><span>Coupling two rhythms</span><em>J = K sin δ</em></div>
-<div><span>Learning from touch</span><em>Δθ = 0.25 g<sub>p</sub>(E) R sin(ψ − θ)</em></div></div>
-<p>In the first equation, the timing mismatch <em>δ</em> sets the pull between two oscillators with coupling strength <em>K</em>. In the second, a hand compares the timing of motor and pressure signals with a stored angle <em>θ</em>. The evidence points towards <em>ψ</em>. Its strength <em>R</em> and the energy available for learning set the size of the change.</p>
+<div><span>Learning from touch</span><em>Δθ = η g<sub>p</sub>(E) R sin(ψ − θ)</em></div></div>
+<p>In the first equation, the timing mismatch <em>δ</em> sets the pull between two oscillators with coupling strength <em>K</em>. In the second, a hand compares the timing of motor and pressure signals with a stored angle <em>θ</em>. The evidence points towards <em>ψ</em>. Its strength <em>R</em> and the local energy factor <em>g<sub>p</sub>(E)</em> scale the change.</p>
+<p><strong>How fast should a connection learn?</strong> We set the learning rate <em>η</em> to 0.25 per 50 ms update in our <a href="#practice">touch experiment</a>. With unit evidence and full energy, a small mismatch shrinks by about a quarter in one accepted update. The interaction gives the direction. We chose the speed.</p>
 <p>The same sine curve describes both responses. We built the hand’s timing rule separately. Our aim is to make a single physical interaction do both jobs.</p>
 <p><strong>Learning too fast can silence the signal.</strong> Hold the two rhythms fixed and let the connection absorb their entire mismatch. The pull falls to zero. We want to understand when limiting the speed or energy of an update preserves a difference the network still needs.</p></div>
 <details id="energy" class="wide deep"><summary><span class="over">Mathematics</span><span>Explore oscillation, dissipation and the cost of learning</span></summary>
@@ -71,7 +82,10 @@
 <div class="control"><input id="mismatch" type="range" min="-180" max="180" value="60" aria-label="Timing mismatch in degrees"><output id="lawAngle">60°</output></div></div>
 <div><div id="lawGraph"></div><div class="readRow"><span id="cost"></span><span id="pull"></span></div></div></div>
 <figcaption>In scaled units the curves are 1 − cos δ and sin δ. At perfect alignment the pull vanishes. At 180° it also vanishes, but that balance is unstable. The two mechanisms share this mathematical shape. We built the rule that turns motor and pressure activity into evidence. <a href="paper/main.pdf#page=7">See the derivation.</a></figcaption></figure>
-<div class="prose"><h3 class="sub">Why a connection needs a budget</h3>
+<div class="prose"><h3 class="sub">Where the learning rate enters</h3>
+<p>For a fixed observation the model assigns the mismatch a potential <em>V = κR[1 − cos(ψ − θ)]</em>. The derivative gives <em>−∂V/∂θ = κR sin(ψ − θ)</em>. We set the potential scale <em>κ = 0.30</em> and the update gain <em>η = 0.25</em> independently. The proposed turn is therefore <em>−(η/κ) g<sub>p</sub>(E) ∂V/∂θ</em>.</p>
+<p>The ratio is 5/6 in this implementation. The paper bounds the change in potential for a single update. That bound allows many rates and gives no guarantee that this one works best for the task. The trace of past activity has a separate time constant of four updates. <a href="https://github.com/spheroid-ai/metriplectic-neuron-research/blob/v0.6/interaction.py">Inspect the numerical check ↗</a></p>
+<h3 class="sub">Why a connection needs a budget</h3>
 <p>Writing a memory draws on a local energy store. The circuit can reject the change if it would spend too much. Move the slider to test the same proposed change with different reserves.</p></div><figure class="wide experiment budget"><div class="split"><div><div class="label">A single proposed update</div><h3>Change the available reserve</h3><div class="control"><input id="store" aria-label="Local reserve" type="range" min="5" max="60" value="27"><output id="reserve">0.27</output></div>
 <div class="track"><div id="debit"></div></div></div><div><p id="write" aria-live="polite"></p><p class="caption">Illustrative request for 0.4 radians, with a reserve floor of 0.05. All energy values are in model units.</p></div></div>
 <figcaption>One example of the rule in the paper. We chose the coefficients for this illustration. The measured experiment used a separate set of memories.</figcaption></figure>
@@ -102,7 +116,7 @@
 <section id="motion"><div class="prose"><div class="tag">03 &nbsp; / &nbsp; Experiments in simulation</div>
 <h2>A hand that adjusts as it moves</h2>
 <p>We moved a bulb on a table before a trial. The hand changed its reach before it touched the bulb. When we moved only the socket, the hand picked up the bulb almost exactly as before, then carried it in a different direction.</p>
-<p>We kept the controller’s learned settings fixed across trials. It guided a simulated Sharpa Wave hand on a UR5e arm using colour signals from a camera, joint measurements and touch. We gave it no object coordinates or sequence of movements to follow.</p></div>
+<p>We kept the controller’s learned settings fixed across trials. It guided a simulated Sharpa Wave hand on a UR5e arm using colour cues from three camera views, joint measurements and touch. One overhead view starts the reach. Two side views alternate during the movement. We gave it no object coordinates or sequence of movements to follow.</p></div>
 <figure id="demo" class="wide film">
 <div class="reachPanel"><video id="hand" controls muted playsinline preload="metadata" poster="assets/reach.jpg" aria-label="MuJoCo simulation of a Sharpa Wave hand reaching, picking up a bulb and carrying its base into the socket opening"><source src="assets/reach.mp4" type="video/mp4"></video>
 <div class="sensePanel"><div class="label">Five simulated fingertips</div>
@@ -205,6 +219,12 @@
 <div><div id="dual"></div><div class="readRow"><span>Combined power</span><strong id="power" aria-live="polite">50%</strong></div></div></div>
 <figcaption>The two routes have equal strength. We average their signals and square the amplitude. Relative phase determines the result. This illustrates a mechanism we want networks to discover. The motor experiment above tested a designed firing pathway. <a href="https://github.com/spheroid-ai/metriplectic-neuron-research/blob/v0.6/interaction.py">Check the calculation.</a></figcaption></figure>
 </div></details></section>
+<div class="wide counts" id="controllers">
+<div class="label">Three separate controllers in simulation</div>
+<h3>Under 1,000 neurons each</h3>
+<div class="examples"><a href="https://spheroid.ai/#cube"><strong>358</strong>Turn a cube ↗</a><a href="https://spheroid.ai/#piano"><strong>389</strong>Play Mozart ↗</a><a href="#demo"><strong>645</strong>Carry a bulb ↑</a></div>
+<p class="scope">We count metriplectic neurons. The Mozart circuit also uses 320 timing oscillators and a separate store of sound patterns. Each task has its own wiring, calibration and training. Memory and electricity use need separate measurements.</p>
+</div>
 <section id="next"><div class="prose"><div class="tag">06 &nbsp; / &nbsp; The research programme</div>
 <h2>What should carry over?</h2>
 <p>Return to the slipping glass. A robot might remember how hard to grip that particular glass. A more useful memory would capture how slip changes when the fingers adjust pressure. That relationship could help it lift a tool it has never handled.</p>
@@ -215,8 +235,19 @@
 <div class="prose"><h3 class="sub">The next test is a memory swap</h3>
 <p>Imagine two otherwise identical keyboards. On one, the key under the index finger returns slowly. On the other, the key under the ring finger does. After equal practice we would swap the two memories and ask the hands to play new passages.</p>
 <p>If each hand makes cleaner contacts with the memory from its own keyboard, even against a common delay, that would be evidence for learning something specific about the instrument. If a single adjustment works just as well, we will have learned that a general timing correction is enough.</p><h3 class="sub">One rhythm, two bodies</h3>
-<p>Give two separately trained motor systems a single stored auditory memory and a start signal. Withhold the original audio, event times and movements. Swap in a second memory in which one beat arrives later. Both outputs should move that beat and preserve the others. Compare timing and missed events with an explicit list of onset times.</p><p>We also need to learn how to train larger networks and measure the cost of sensing, communication and adaptation. A physical implementation might use oscillating devices for the dynamics and electronics at the interfaces. Its efficiency remains a hardware question.</p></div>
-</div></details></section>
+<p>Give two separately trained motor systems a single stored auditory memory and a start signal. Withhold the original audio, event times and movements. Swap in a second memory in which one beat arrives later. Both outputs should move that beat and preserve the others. Compare timing and missed events with an explicit list of onset times.</p></div>
+</div></details>
+<div class="wide aims" id="hardware">
+<div class="label">Research goals &nbsp; / &nbsp; Onboard intelligence</div>
+<h3>Always on at <em>20 W</em></h3>
+<p>We want a robot that can sense, remember and act all day on battery power. Our target covers the onboard computer, including sensory processing, memory, adaptation and control. It excludes motors and offline training. We have yet to measure it on hardware.</p>
+<div><h4>Smaller networks</h4><p>Each neuron carries an evolving state. We want its rhythm and its connections to do enough work that a compact network can control many movements. A first test is to combine abilities that currently need separate circuits.</p></div>
+<div><h4>A different way to train</h4><p>Across trials, we vary circuits in simulation and keep changes that improve movement. During practice, the timing of two local signals can write a memory. We want the two processes to work together across tasks.</p></div>
+<div><h4>Less human data</h4><p>We aim to replace much of the demonstration data with self-play. Let the robot practise on varied objects in simulation, then measure how many human demonstrations it still needs on a new one.</p></div>
+<div><h4>Less energy per action</h4><p>We want to reduce the electricity a robot uses to make a successful movement. That includes processing the sensors and updating memory, even between movements. We need to measure it at the computer’s power supply.</p></div>
+<div><h4>Hardware that oscillates</h4><p>Today, software calculates how each oscillator moves. A physical oscillator can generate the rhythm directly. We’re exploring how digital circuits could read and steer a network of those devices.</p></div>
+<p class="scope">A fair comparison with today’s robot policies would hold task success, speed and sensing conditions fixed. We would count model memory, demonstration time, simulation and training costs, and joules per successful movement. Today’s leading robot policies can handle a much wider range of tasks. Whether our approach can reduce those costs at comparable capability remains open.</p>
+</div></section>
 <section id="company"><div class="prose">
 <div class="tag">07 &nbsp; / &nbsp; Building Spheroid</div>
 <h2>From lab to factory floor</h2>
