@@ -1,0 +1,10 @@
+controller,step_ms,cases,yaw_at_least_60,movement_check,guide_check,guide_and_peak_lt_2.5mm,legacy_check,guide_peak_and_zero_refusals
+Adaptive,2,20,20,20,12,3,0,0
+Adaptive,5,20,20,20,9,0,0,0
+Writes disabled,2,20,13,8,5,4,0,4
+Writes disabled,5,20,13,8,4,2,0,2
+Shifted phase,2,20,20,20,0,0,0,0
+Constant touch,2,20,4,0,0,0,0,0
+Reversed polarity,2,20,5,0,0,0,0,0
+Online IK,2,20,20,20,14,9,0,0
+Online IK,5,20,20,20,12,0,0,0

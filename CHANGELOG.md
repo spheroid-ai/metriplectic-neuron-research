@@ -1,5 +1,10 @@
 # Research history
 
+## Turning by touch · 21 December 2026
+
+- Added a [simulation note](https://spheroid.ai/research/turning/), a 46.5-second film and aggregate measurements for the 232-neuron finger controller. Compare the same 20 setups with and without grip updates at two simulation timesteps.
+- Documented the supplied calibration, arm force rule, prepared start and dependence on contact limits. The pickup experiment and working paper 0.6 are unchanged.
+
 ## Early simulations · 20 December 2026
 
 - Moved the three task examples into the opening section. Each used its own controller before scaling up. The full breakdown of the bulb controller now accompanies the film.

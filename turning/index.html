@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turning by touch · Spheroid Research</title>
+<meta name="description" content="A simulated five-finger hand adjusts its grip mid-turn. See how the result changes when we require closer contact accuracy.">
+<link rel="canonical" href="https://spheroid.ai/research/turning/">
+<link rel="alternate" type="application/atom+xml" href="https://spheroid.ai/research/feed.xml" title="Spheroid Research">
+<meta name="theme-color" content="#faf9f5">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Turning by touch · Spheroid Research">
+<meta property="og:description" content="Watch 232 oscillating neurons adjust a simulated hand’s grip as friction changes. Compare all 20 cases with grip updates on and off.">
+<meta property="og:url" content="https://spheroid.ai/research/turning/">
+<meta property="og:image" content="https://spheroid.ai/research/turning/turning.jpg">
+<meta property="og:image:alt" content="Simulated Sharpa Wave fingers turning a bulb, alongside the circuit’s response to a 35% drop in friction.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-21">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172a38;background:#faf9f5;font:18px/1.57 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body>header,article,footer{width:min(90%,1040px);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:1.55rem 0;border-bottom:1px solid #ccd3d5}
+a{color:#174e94;text-underline-offset:.2em}header a{text-decoration:none}header strong{letter-spacing:.18em;color:#172a38}
+header span,.tag,.time,figcaption,footer,small{font-size:.84rem;color:#475c68}.tag{letter-spacing:.1em;color:#0e7065;text-transform:uppercase;font:600 .8rem/1.5 Menlo,monospace}
+main{padding:clamp(35px,6vw,78px) 0}
+h1,h2{font-family:"Iowan Old Style",Georgia,serif;letter-spacing:-.04em;font-weight:400;line-height:1.05}
+h1{font-size:clamp(50px,7vw,87px);margin:18px 0 22px}h2{font-size:clamp(33px,4.2vw,51px);margin:1.3em 0 .45em}
+.intro{font-size:clamp(19px,2.2vw,24px);max-width:785px;margin:0 0 2rem}figure{margin:0}video{display:block;width:100%;height:auto;background:#0d1924;aspect-ratio:16/9;border-radius:4px}figcaption{margin:.8rem 0 2.4rem}
+.copy{max-width:725px;margin:0 auto}.box{padding:clamp(18px,3vw,36px);background:#e8f0f3;border-radius:5px;margin:2.4rem 0}
+.row{display:grid;grid-template-columns:149px 1fr 70px;gap:14px;align-items:center;margin-top:1rem;font-variant-numeric:tabular-nums}.track{background:#d0dde0;height:17px}
+.bar{background:#0e7065;height:100%}.second{background:#46648b}.barLabel{text-align:right;font-size:1.15rem;font-weight:600}
+button{color:#174e94;background:#fff;border:1px solid #adbdc5;padding:.54em .78em;border-radius:5px;font:inherit;font-size:.94rem;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#193a4e;border-color:#193a4e}button:focus-visible{outline:3px solid #b64b24;outline-offset:3px}
+.controls{display:flex;gap:6px;flex-wrap:wrap;margin:.45rem 0 1.1rem}#note{margin:1rem 0 .4rem}summary{cursor:pointer;color:#174e94;font-weight:600}
+details{border-block-start:1px solid #ccd3d5;padding:1rem 0;font-size:1rem}
+table{width:100%;border-collapse:collapse;font-size:.94rem;font-variant-numeric:tabular-nums;text-align:right}th,td{padding:10px 5px;border-bottom:1px solid #ccd3d5}th:first-child,td:first-child{text-align:left}
+footer{padding:1.5rem 0 3rem;border-top:1px solid #ccd3d5}a:focus-visible,summary:focus-visible{outline:3px solid #b64b24}
+@media(max-width:550px){body{font-size:16px}.row{grid-template-columns:100px 1fr 48px;gap:7px}.barLabel{font-size:1rem}header span{display:none}.box{margin:1.8rem -.45rem}table{font-size:.83rem}h1{font-size:47px}button{font-size:.86rem}}
+.links{display:flex;flex-wrap:wrap;gap:12px 23px;font-size:16px;margin-top:30px}
+#comparison{scroll-margin:20px}
+@media(max-width:600px){body>header{font-size:14px;gap:12px}body>header span{display:none}.box{padding:16px}.box button{font-size:14px}.row{grid-template-columns:104px minmax(0,1fr) 55px;gap:8px;font-size:15px}.barLabel{font-size:16px}article>figure{width:calc(100% + 10vw);margin-inline:-5vw}figcaption{padding-inline:5vw}}
+</style></head>
+<body><header><a href="https://spheroid.ai/"><strong>( SPHEROID</strong></a><span>Research notes &nbsp; / &nbsp; 21 December 2026</span><a href="https://spheroid.ai/research/">All research ↗</a></header>
+<main><article>
+<div class="tag">Dexterity &nbsp; / &nbsp; MuJoCo simulation</div>
+<h1>Turning by touch</h1>
+<p class="intro">Try turning a lightbulb without moving your wrist. One finger has to let go while the others keep the bulb steady. Can a small neural circuit adjust that grip as the surface gets more slippery?</p>
+<figure><video controls playsinline muted preload="metadata" poster="turning.jpg" width="1280" height="720" aria-label="Four simulation replays with fingertip force, rhythmic activity, grip settings and joint commands"><source src="turning-by-touch.mp4" type="video/mp4"></video>
+<figcaption>Four selected simulations, rendered in Blender from MuJoCo motion. At 14 seconds the view shifts to the orange trial. Watch what happens when friction drops by 35%. The panel shows sampled neural activity and contact forces every 50 ms.</figcaption></figure>
+<div class="copy">
+<p>We built a controller with 232 metriplectic neurons. Groups of neurons oscillate together. Their relative timing helps one finger ease off while others continue the turn. Five settings can change as the hand moves, one per finger. Pressure during a lift has a different effect from pressure during a hold.</p>
+<p>The bulb starts partway in the socket. We supply the turning rhythm and calibrate the finger movements on a reference bulb. Before each trial, we position the arm using the simulated setup. During the turn, contact signals drive the finger circuit without a camera. A separate force rule guides the arm down.</p>
+<h2 id="comparison">Did changing the grip help?</h2>
+<p>In the orange trial we reduced friction by 35% seven seconds into the turn. Over 15 seconds the hand turned the bulb <strong>144° with grip updates and less than 4° without them</strong>. On the wider green bulb the two results were close, at 129° and 133°. Both comparisons use a 2 ms simulation step.</p>
+<p>We tried the same 20 setups with and without those five updates. We varied bulb size, friction, loading and alignment, then applied a disturbance during the turn. The hand met our movement goal more often with updates enabled. The result depended on what counted as acceptable contact.</p>
+<div class="box">
+<div class="tag">Compare the same 20 cases</div>
+<div class="controls" id="rule" role="group" aria-label="Scoring rule"><button aria-pressed="false">Movement</button><button aria-pressed="true">Guide contact</button><button aria-pressed="false">Overlap limit</button><button aria-pressed="false">No wall contact</button></div>
+<div class="controls" id="step" role="group" aria-label="Physics timestep"><button aria-pressed="true">2 ms step</button><button aria-pressed="false">5 ms step</button></div>
+<div aria-live="polite">
+<div class="row">Grip updates<div class="track"><div class="bar" style="width:60%"></div></div><div class="barLabel">12/20</div></div>
+<div class="row">Updates off<div class="track"><div class="bar second" style="width:25%"></div></div><div class="barLabel">5/20</div></div>
+<p id="note">The socket wall may guide the thread under limited contact. The trial must meet the movement goal and stay within the guide rule.</p>
+</div><small>Both timesteps test the same 20 cases. Each trial lasts 15 simulated seconds.</small></div>
+<p>When we allowed limited guidance from the socket, 12 of 20 runs passed with grip updates and 5 passed without them at the finer timestep. We then excluded trials where any two simulated parts overlapped by 2.5 mm or more. Only 3 passed with updates and 4 without. At the coarser step those counts were 0 and 2.</p>
+<p><strong>The hand changes how it turns. Reliable turning under tighter physical constraints remains open.</strong> The next test will stop each trial at the first contact violation. We also need to test whether experience with one object can help on another.</p>
+<details><summary>How the scores work</summary>
+<p>The movement score requires at least 60° of net rotation, 1.2 mm of axial advance, five qualifying finger repositionings and a numerical check on the model’s energy and entropy. On rotation alone, 20 adaptive and 13 fixed runs exceeded 60° on each timestep. Eight fixed runs met the full movement score. The simulation kept running after contact flags, so a movement score alone cannot establish physical success.</p>
+<table><thead><tr><th>Rule</th><th>2 ms<br>on / off</th><th>5 ms<br>on / off</th></tr></thead><tbody>
+<tr><td>Movement</td><td>20 / 8</td><td>20 / 8</td></tr>
+<tr><td>With guide checks</td><td>12 / 5</td><td>9 / 4</td></tr>
+<tr><td>Guide + peak &lt; 2.5 mm</td><td>3 / 4</td><td>0 / 2</td></tr>
+<tr><td>Strict wall rule</td><td>0 / 0</td><td>0 / 0</td></tr></tbody></table>
+<p>Each entry counts passes out of 20 with grip updates on and off. The guide rule permits specified contacts when radial error is at most 1 mm, tilt at most 5°, contact force at most 5 N and that guide contact’s overlap below 2.5 mm. Other disallowed contacts fail the run. The additional peak check screens all contacts using recorded maxima. It was added during review. It does not measure typical overlap or identify which contact caused the peak. The original strict rule rejects wall contact.</p>
+<p>Additional controls include a different learning phase, constant touch, reversed drive and a version with live inverse kinematics. That last version passed the guide test in 14 and 12 cases at 2 and 5 ms, respectively. <a href="counts.csv" download>Download the aggregate counts</a>.</p></details>
+<details><summary>What was measured and what was supplied?</summary>
+<p>The simulated Sharpa Wave has a simplified contact surface on each fingertip. Five delayed force measurements and their aggregate axial projection supply the controller. A hand-designed rule updates the grip settings inside the circuit. Finger commands use a calibrated mapping, a startup ramp and actuator limits. Arm descent uses an external force calculation. No inverse kinematics runs during the direct finger turn. Geometry is used during calibration and arm placement. This experiment is separate from the <a href="https://spheroid.ai/research/#motion">pickup study</a>.</p>
+<p>The mass label gives the simulated body mass setting. The simulator scaled a 65 g body using a 60 g reference. The displayed masses reflect that scaling. The hand was calibrated on a bulb with a 26 mm radius. The friction multipliers apply to the fingertip pads and bulb surface. A regrip counts when a finger unloads below 0.05 N, moves at least 1.5° in the return direction while opposing fingers support the bulb and regains contact.</p>
+<p>The panels visualize sampled state, including membrane activity relative to thresholds. Their brightness cannot be read as a spike count. The model recorded small energy residuals as well as some rejected state changes in every adaptive run. We have yet to resolve those effects in this benchmark. This study tests within-trial adaptation in simulation. It does not show generalization to a new task, physical hardware performance or a complete insertion.</p></details>
+<details><summary>Video description and credits</summary>
+<p>Four simulated hands begin with different bulbs. Blue shows a sideways push. Orange shows a friction drop. Green shows the wider bulb. Purple shows the low-friction case. The rhythm diagram, fingertip forces, individual grip settings and joint signals change with each movement. The final table compares all twenty cases at two timesteps. The studio colours identify cases. The timer in each close-up shows time within that trial. The comparison alongside it covers the full 15 seconds. “Limit” means the run exceeded the allowed socket contact and we omit its final values.</p>
+<p>Simulation and rendering by Spheroid. We used the <a href="../assets/LICENSE_SHARPA.txt">Sharpa Wave</a> and <a href="../assets/LICENSE_UR5E.txt">UR5e</a> visual models from <a href="https://github.com/google-deepmind/mujoco_menagerie/tree/98a70c569c4c1b6da467a20012f766ee1f8dc521">MuJoCo Menagerie</a> with studio materials and colour markings. <a href="turning-by-touch.mp4" download>Download the 46.5-second film</a>.</p></details>
+<p class="links"><a href="https://github.com/spheroid-ai/metriplectic-neuron-research/tree/main/turning">Study on GitHub ↗</a><a href="counts.csv" download>Results CSV ↓</a><a href="../index.html#motion">Pickup study ↗</a></p>
+</div></article></main>
+<footer>Spheroid Research &nbsp;·&nbsp; Simulation note &nbsp;·&nbsp; 21 December 2026</footer>
+<script>
+const values=[[[20,8],[20,8]],[[12,5],[9,4]],[[3,4],[0,2]],[[0,0],[0,0]]];
+const notes=["The hand must turn, advance and reposition fingers. This score alone permits motion after a contact violation.",document.getElementById('note').textContent,"We also exclude any run with at least 2.5 mm of simulated overlap anywhere. The apparent benefit disappears.","Under the original wall rule no trial passed, with or without grip updates."];
+const axes=['rule','step'].map(id=>[...document.querySelectorAll('#'+id+' button')]);
+const current=[1,0];
+function refresh(){
+ const [rule,step]=current;
+ axes.forEach((list,k)=>list.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===current[k]))));
+ document.querySelectorAll('.bar').forEach((el,i)=>{const count=values[rule][step][i];el.style.width=(5*count)+'%';document.querySelectorAll('.barLabel')[i].textContent=count+'/20'});
+ document.getElementById('note').textContent=notes[rule];
+}
+axes.forEach((list,k)=>list.forEach((el,i)=>el.addEventListener('click',()=>{current[k]=i;refresh()})));
+refresh();
+</script></body></html>

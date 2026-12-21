@@ -20,6 +20,16 @@ Our network is built from groups of metriplectic neurons. Their rhythms help det
 
 [Watch the experiment](https://spheroid.ai/research/#demo) · [Compare the hand movements](https://spheroid.ai/research/#comparison) · [Inspect the measurements](data/README.md)
 
+## Turning by touch · 21 December 2026
+
+[![A simulated hand turns a bulb while the panel shows touch, grip updates and joint commands](turning/turning.jpg)](https://spheroid.ai/research/turning/)
+
+In a separate experiment, the bulb starts partway in the socket. A circuit of **232 metriplectic neurons** uses fingertip forces to adjust the grip as the fingers turn. We supplied the rhythm, starting pose, joint calibration and a force rule that guides the arm down.
+
+With limited socket guidance, 12 of 20 cases passed with grip updates and 5 without them at a 2 ms timestep. An additional check requiring less than 2.5 mm overlap across all simulated parts reduced those counts to 3 and 4. Pickup through final seating in one movement remains open.
+
+[Watch the film and compare the trials](https://spheroid.ai/research/turning/) · [Methods and limits](turning/README.md) · [Aggregate results](turning/counts.csv)
+
 ## From separate controllers to a shared network
 
 The [cube](https://spheroid.ai/#cube), [Mozart](https://spheroid.ai/#piano) and [bulb](https://spheroid.ai/research/#comparison) simulations use separate controllers. The [research article](https://spheroid.ai/research/#controllers) reports their sizes and the additional timing and memory resources used in the musical task.
@@ -78,4 +88,4 @@ This is a working paper. The results are from simulation. The public history beg
 
 ## Credits
 
-The included style file retains its original notices. The film uses visual models from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/98a70c569c4c1b6da467a20012f766ee1f8dc521). Preserve the [Sharpa](assets/LICENSE_SHARPA.txt) and [UR5e](assets/LICENSE_UR5E.txt) notices.
+The included style file retains its original notices. The bulb films use visual models from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/98a70c569c4c1b6da467a20012f766ee1f8dc521). Preserve the [Sharpa](assets/LICENSE_SHARPA.txt) and [UR5e](assets/LICENSE_UR5E.txt) notices.

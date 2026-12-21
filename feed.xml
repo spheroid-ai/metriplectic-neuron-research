@@ -4,7 +4,16 @@
   <id>https://spheroid.ai/research/</id>
   <link href="https://spheroid.ai/research/feed.xml" rel="self"/>
   <link href="https://spheroid.ai/research/"/>
-  <updated>2026-12-20T15:00:47Z</updated>
+  <updated>2026-12-21T19:59:21Z</updated>
+  <entry>
+    <title>Turning by touch</title>
+    <id>https://spheroid.ai/research/turning/</id>
+    <author><name>Spheroid Research</name></author>
+    <link href="https://spheroid.ai/research/turning/"/>
+    <link href="https://spheroid.ai/research/turning/turning-by-touch.mp4" rel="enclosure" type="video/mp4" length="13256387"/>
+    <updated>2026-12-21T19:59:21Z</updated>
+    <summary>Watch 232 metriplectic neurons adjust a simulated hand’s grip as friction changes. Compare 20 setups with grip updates on and off, and see how contact limits affect the result.</summary>
+  </entry>
   <entry>
     <title>645 neurons connect vision, touch and movement</title>
     <id>https://spheroid.ai/research/#scale</id>
