@@ -24,7 +24,7 @@ Our network is built from groups of metriplectic neurons. Their rhythms help det
 
 [![A simulated five-finger hand lifts a glowing bulb](lifting/lifting.jpg)](https://spheroid.ai/research/#lifting)
 
-Small newborn networks found their own way to pick up a standing light bulb in simulation. Each has 140 spiking oscillator cells and started with random movements. There were no demonstrations and no backpropagation through time.
+Small newborn networks found their own way to pick up a standing light bulb in simulation. Each has 140 spiking oscillator cells and started with random movements.
 
 Alone with 240 new bulbs each, 16 networks lift **84.8%** on average, the best 94.2%, the weakest 54.2%. In our first study with the same kind of network it was 57.5%. Since then we changed how they practise. Shown the picture of another table, they lift 1.4%. In practice a trainer knew where the bulb was. In the test there was none.
 

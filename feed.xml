@@ -4,14 +4,14 @@
   <id>https://spheroid.ai/research/</id>
   <link href="https://spheroid.ai/research/feed.xml" rel="self"/>
   <link href="https://spheroid.ai/research/"/>
-  <updated>2026-12-24T17:19:00Z</updated>
+  <updated>2026-12-24T18:38:00Z</updated>
   <entry>
     <title>Learning by doing</title>
     <id>https://spheroid.ai/research/lifting/</id>
     <author><name>Spheroid Research</name></author>
     <link href="https://spheroid.ai/research/#lifting"/>
-    <link href="https://spheroid.ai/research/lifting/learning-by-doing.mp4" rel="enclosure" type="video/mp4" length="22844831"/>
-    <updated>2026-12-24T17:19:00Z</updated>
+    <link href="https://spheroid.ai/research/lifting/learning-by-doing.mp4" rel="enclosure" type="video/mp4" length="20170342"/>
+    <updated>2026-12-24T18:38:00Z</updated>
     <summary>Networks of 140 spiking cells learn to pick up a light bulb in simulation, from their own movements. Compare every network, every control and where they still fail.</summary>
   </entry>
   <entry>

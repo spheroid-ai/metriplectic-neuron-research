@@ -174,14 +174,14 @@ article .chapter .chartHead:where(:not(details details *)){margin-top:0}
 <div id="studies">
 <details class="fold study wide" id="lifting" open><summary><span class="label">New simulation study &nbsp; / &nbsp; 24 December 2026</span><h2>Learning by doing</h2><span class="brief"><img src="lifting/lifting.jpg" width="1200" height="630" loading="lazy" alt="">On 240 new bulbs each, 16 networks lift 84.8% on average, the best 94.2%, the weakest 54.2%.</span></summary>
 <div class="study-body">
-<p class="intro">Nobody showed these hands how to hold a light bulb. Small networks started with random movements, found grips of their own and practised them alone. How far does that take them?</p>
-<figure class="reel"><video controls playsinline muted preload="metadata" poster="lifting/poster.jpg" width="2560" height="1440" aria-label="Film of simulated hands learning to pick up a bulb, with the spikes of their cells and the force on the fingertips"><source src="lifting/learning-by-doing.mp4" type="video/mp4"></video>
+<p class="intro">Small networks moved a simulated arm and hand at random, found grips of their own and practised them. How far does that take them?</p>
+<figure class="reel"><video controls playsinline muted preload="metadata" poster="lifting/poster.jpg?v=3" width="2560" height="1440" aria-label="Film of simulated hands learning to pick up a bulb, with the spikes of their cells and the force on the fingertips"><source src="lifting/learning-by-doing.mp4?v=3" type="video/mp4"></video>
 <figcaption>107 seconds, no sound. Rendered in Blender from recorded visits. A bulb lights up when its lift counts.</figcaption></figure>
 <ul class="facts">
 <li><b>84.8%</b><span>of 240 new bulbs lifted by each brain, on average. The best lifts 94.2%, the weakest 54.2%.</span></li>
 <li><b>140 cells</b><span>per brain. 56 feel, 84 command the 28 motors of arm and hand.</span></li>
 <li><b>89,000</b><span>movements of its own in the life of one brain, retries included.</span></li>
-<li><b>0</b><span>demonstrations. No backpropagation through time either.</span></li>
+<li><b>57.5%</b><span>was the average in our first study, with the same kind of network and another way to practise.</span></li>
 </ul>
 <p class="basis">MuJoCo simulation. The cells are Landau–Phasor neurons, a second kind of spiking oscillator that we develop alongside metriplectic neurons. In practice a trainer knew where the bulb was. In the test each network was alone.</p>
 <div class="fold-head"><span>The study, part by part</span><button type="button" data-parts="#lifting .part" hidden></button></div>
@@ -274,8 +274,8 @@ article .chapter .chartHead:where(:not(details details *)){margin-top:0}
 </div></details>
 <details class="fold part"><summary><h3>Video description and credits</h3></summary>
 <div class="part-body">
-<p>A simulated arm and hand hold a glowing bulb. Arms and hands drawn as points of light make their first random movements. In practice a hand knocks a bulb over, the scene runs back a second, and ten tries follow from there. In the test the hand lifts a bulb alone, first at normal speed. Then the picture moves from the arm down to a fingertip, 8 times slower, with the fingertip load and the spikes of the feeling cells. The whole brain, one cell and the learning rule as a diagram follow, each with the arm beside it. Then come five grips, 16 robots with the same bulb, the results, and one bulb behind the socket with a hand of the first study and one of the second.</p>
-<p>Simulation and rendering by Spheroid. The visual models of the <a href="assets/LICENSE_SHARPA.txt">Sharpa Wave</a> hand and the <a href="assets/LICENSE_UR5E.txt">UR5e</a> arm come from <a href="https://github.com/google-deepmind/mujoco_menagerie/tree/98a70c569c4c1b6da467a20012f766ee1f8dc521">MuJoCo Menagerie</a>, with studio materials. <a href="lifting/learning-by-doing.mp4" download>Download the film</a>.</p>
+<p>A simulated arm and hand hold a glowing bulb. Arms and hands drawn as points of light make their first random movements. In practice a hand knocks a bulb over, the scene runs back a second, and ten tries follow from there. In the test the hand lifts a bulb alone, first at normal speed. Then the picture moves from the arm down to the thumb, 8 times slower, with the load on thumb and middle finger and the spikes of the feeling cells. The whole brain, one cell and the learning rule as a diagram follow, each with the arm beside it. Then come five grips, 16 robots at their own tables with the same bulb, the results, and one bulb behind the socket with a hand of the first study and one of the second.</p>
+<p>Simulation and rendering by Spheroid. The visual models of the <a href="assets/LICENSE_SHARPA.txt">Sharpa Wave</a> hand and the <a href="assets/LICENSE_UR5E.txt">UR5e</a> arm come from <a href="https://github.com/google-deepmind/mujoco_menagerie/tree/98a70c569c4c1b6da467a20012f766ee1f8dc521">MuJoCo Menagerie</a>, with studio materials. <a href="lifting/learning-by-doing.mp4?v=3" download>Download the film</a>.</p>
 </div></details>
 </div>
 <p class="links"><a href="https://github.com/spheroid-ai/metriplectic-neuron-research/tree/main/lifting">Study on GitHub ↗</a><a href="lifting/brains.csv" download>Results CSV ↓</a><a href="#turning">Turning by touch ↓</a></p>
