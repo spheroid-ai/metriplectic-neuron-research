@@ -9,6 +9,8 @@
 - Replaced the first cut of the film on the same day. The arm is now visible wherever a hand is shown, and there are no formulas on screen. Recordings and numbers are the same.
 - Drew two scenes of the film again. The 16 robots now stand at their own tables as solid models. The slow close-up shows the thumb, which presses on the bulb. In the earlier view the index finger stood in front, and in this recording it never touches the bulb. The load curve now shows thumb and middle finger separately.
 - The front page of the website now opens with this film, right after the landing screen.
+- Explained the learning rule as global and local. The film and the text now follow one real lesson, computed step by step: the push that reaches all feeling cells, and the five fingertip connections of one cell, of which two grow. Earlier cuts showed only a diagram there.
+- Explained the check with a wrong photo in a part and a film scene of its own. The brains reach for the bulb in the photo. In all 54 lifts of this check (1.4%) both bulbs happened to stand within 35 mm of each other. Earlier cuts listed the 1.4% without a word on what it means.
 - Working paper 0.7 adds a section on both studies with the cell equations, the learning rule, the results of all 32 networks and the limits.
 
 ## Turning by touch · 21 December 2026

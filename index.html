@@ -77,6 +77,7 @@
 .dark figcaption{max-width:725px;margin-inline:auto}
 .study .formula{font:400 clamp(20px,2.7vw,27px)/1.4 var(--serif);margin-block:1.4rem;padding:.9rem 0;border-block:1px solid var(--rule)}
 .text h3{font:400 clamp(28px,3.1vw,38px)/1.1 var(--serif);letter-spacing:-.035em;margin-block:1.25em .5em}
+.part-body h4{font:400 clamp(20px,1.75vw,23px)/1.25 var(--serif);letter-spacing:-.02em;margin-block:1.7em .6em}
 .way{list-style:none;padding:0;margin-block:1.5rem;counter-reset:w}
 .way li{counter-increment:w;padding:.72rem 0 .72rem 3rem;border-top:1px solid var(--rule);position:relative}
 .way li:before{content:counter(w);position:absolute;left:.3rem;top:.45rem;font:400 1.7rem/1.2 var(--serif);color:var(--sea)}
@@ -175,8 +176,8 @@ article .chapter .chartHead:where(:not(details details *)){margin-top:0}
 <details class="fold study wide" id="lifting" open><summary><span class="label">New simulation study &nbsp; / &nbsp; 24 December 2026</span><h2>Learning by doing</h2><span class="brief"><img src="lifting/lifting.jpg" width="1200" height="630" loading="lazy" alt="">On 240 new bulbs each, 16 networks lift 84.8% on average, the best 94.2%, the weakest 54.2%.</span></summary>
 <div class="study-body">
 <p class="intro">Small networks moved a simulated arm and hand at random, found grips of their own and practised them. How far does that take them?</p>
-<figure class="reel"><video controls playsinline muted preload="metadata" poster="lifting/poster.jpg?v=3" width="2560" height="1440" aria-label="Film of simulated hands learning to pick up a bulb, with the spikes of their cells and the force on the fingertips"><source src="lifting/learning-by-doing.mp4?v=3" type="video/mp4"></video>
-<figcaption>107 seconds, no sound. Rendered in Blender from recorded visits. A bulb lights up when its lift counts.</figcaption></figure>
+<figure class="reel"><video controls playsinline muted preload="metadata" poster="lifting/poster.jpg?v=3" width="2560" height="1440" aria-label="Film of simulated hands learning to pick up a bulb, with the spikes of their cells and the force on the fingertips"><source src="lifting/learning-by-doing.mp4?v=4" type="video/mp4"></video>
+<figcaption>134 seconds, no sound. Rendered in Blender from recorded visits. A bulb lights up when its lift counts.</figcaption></figure>
 <ul class="facts">
 <li><b>84.8%</b><span>of 240 new bulbs lifted by each brain, on average. The best lifts 94.2%, the weakest 54.2%.</span></li>
 <li><b>140 cells</b><span>per brain. 56 feel, 84 command the 28 motors of arm and hand.</span></li>
@@ -209,7 +210,14 @@ article .chapter .chartHead:where(:not(details details *)){margin-top:0}
 <div class="plot" id="lift-plot" role="group" aria-label="Share of bulbs lifted by each brain"></div><div class="names" id="lift-names" aria-hidden="true"></div>
 <div class="key"><span>This condition</span><span>The same hand, led by the trainer</span></div>
 </div>
-<p>The controls show what the networks use. With the picture of another table they lift 1.4%. If every cell is set back to its first state 20 times a second, none of the bulbs come up. The cells carry what is needed from one beat to the next.</p>
+</div></details>
+<details class="fold part" id="uses"><summary><h3>Does it use what it sees and feels?</h3><span class="brief">With the photo of another table it reaches for the bulb in that photo.</span></summary>
+<div class="part-body">
+<p>Each brain looks at the table once, at the start. To find out whether it uses that look, we gave it the photo of another table, where the bulb stands somewhere else.</p>
+<figure class="dark"><img src="lifting/photo.jpg" width="1600" height="900" loading="lazy" alt="A robot hand closes above the table where a bulb made of points of light marks the spot from the wrong photo. The real white bulb stands untouched on the other side of the socket. On the left the two small grey pictures the brain was given, with the bulb circled."><figcaption>The same brain and the same bulb as in the test scene of the film, now with a wrong photo. The points of light mark where the bulb stands in that photo.</figcaption></figure>
+<p>The hand goes to the bulb in the photo. We repeated 15 of these visits with four of the brains and measured them. The fingertips came down 16 to 54 mm from the spot in the photo, which is a normal distance for a grip (15 to 63 mm in 181 lifts with the right photo). The real bulb stood up to 40 cm away.</p>
+<p>In the whole test the brains lift <strong>1.4%</strong> with a wrong photo. Here a low number is the good answer. A hand that only repeats one learned movement would not care which photo it gets. The 1.4% are lucky coincidences: in all 54 lifts the two bulbs happened to stand within 3.5 cm of each other. Where they stood more than 4 cm apart, the brains lifted none in 3,680 visits.</p>
+<p>Without any photo, none of the bulbs come up. The same happens if every cell is set back to its first state 20 times a second. The cells carry what is needed from one beat to the next.</p>
 <p>When the fingertips report no load, 43.7% remain. After the test we looked at why. Most of the loss comes from something we built in: each finger eases off when its tip feels load, and without that it presses too deep. When only the brain is cut off from touch and the fingers still ease off, it is 73%. Six of the brains need the touch, one of them for almost every lift. The other ten hardly notice.</p>
 </div></details>
 <details class="fold part" id="first"><summary><h3>What changed since our first study</h3><span class="brief">The first brains lifted 57.5%. We changed what a hand can practise.</span></summary>
@@ -231,16 +239,20 @@ article .chapter .chartHead:where(:not(details details *)){margin-top:0}
 <p>Here x is the arrow, P is everything that comes in, and p is how far the gate is open, from 0 to 1. The tanh limits the length of the arrow and leaves its direction alone. The gate opens when the input differs from what the cell got used to. Its connections can also learn to open or close it. For lifting, this surprise mattered little. In our first study, brains with the same lessons lifted 50.1% with it and 47.6% without.</p>
 <figure class="dark"><img src="lifting/cell.jpg" width="1600" height="900" loading="lazy" alt="One glowing cell with its arrow inside a dial. Two curves on the left show the turning arrow and the gate that opens after the touch. Grey lines show the same cell without the touch: its gate stays closed. Above them, small, the arm at the same moment."><figcaption>One feeling cell, recorded while the fingertips meet the bulb. The gate opens, the arrow takes in the news and then keeps turning in a new phase. The grey lines come from the same visit, repeated with the fingertips switched off just before the touch. There the gate stays closed. We picked a clear case. Of all feeling cells in the hands that lifted this bulb, 4% opened their gate at least a quarter wider at the touch, and 37% shifted noticeably.</figcaption></figure>
 </div></details>
-<details class="fold part"><summary><h3>How does a connection know what to change?</h3><span class="brief">The error goes one step back. It is not sent back in time.</span></summary>
+<details class="fold part" id="learning"><summary><h3>How it learns: global and local</h3><span class="brief">One push reaches every feeling cell. Each connection makes of it only what its own trace allows.</span></summary>
 <div class="part-body">
-<p>Learning uses the same meeting place, the eight shared patterns.</p>
-<ol class="way">
-<li>Each command cell hears the errors of its own motors.</li>
-<li>When it spikes, it pushes back on the shared patterns.</li>
-<li>The feeling cells hear that push. Each connection changes only by what it contributed itself.</li>
-</ol>
-<p>So the error goes one step back, through the same couplings that carry the patterns forward. It is not sent back in time, as it is when recurrent networks are trained by backpropagation.</p>
-<p>That way back matters. In our first study we gave groups of 16 brains the same lessons. With the right way back they lifted 50%. When the push came back scrambled, it was 38%. When it never reached the feeling cells, 13%.</p>
+<p>How does a single connection know whether it should grow? Two things decide that together. One is global and reaches all cells at once. The other is local and known only to the connection itself.</p>
+<p><strong>Global: the push on the shared patterns.</strong> The eight patterns are the only bridge from feeling to command, and learning uses the same bridge backwards. When arm and hand should have moved differently, each command cell hears the errors of its own motors. When it spikes, it pushes back on the patterns it reads from. All 56 feeling cells write into these patterns, so all of them hear the push that comes back. Action and reaction.</p>
+<p><strong>Local: the trace of each connection.</strong> For a short time a connection remembers what came through it and how its cell answered. It changes by its own trace times the push that its cell hears. A connection without a trace stays as it is. Surprise is local too. Each cell compares what comes in with what it has got used to, and its gate opens when the two differ.</p>
+<h4>One real lesson, step by step</h4>
+<p>This is one lesson of the brain in the film, from its first round of practising alone. The hand has closed around the bulb. In the try that worked, the arm goes up at this moment. The brain’s own command is less than a fifth of the way there. The error sits in the elbow and the wrist.</p>
+<figure class="dark"><img src="lifting/global.jpg" width="1600" height="600" loading="lazy" alt="The two clouds of cells with the eight patterns between them. The error of the motors on the right glows red, and so do the command cells, the patterns and all the feeling cells on the left. Beside them the arm in points of light: white where its own command leads, red and a little higher where the lesson leads."><figcaption>Global. The push has travelled from the motors through the command cells and the eight patterns to all feeling cells. The redder a cell, the more it takes part or hears. On the right the arm: white where its own command leads, red where the lesson leads.</figcaption></figure>
+<p>Now we look at the feeling cell that hears this push most. Five of its connections come from the fingertips, and the push is exactly the same for all five. But so far only the thumb and the middle finger have touched the bulb. So only their two connections carry a trace, and only these two grow, the thumb’s one and a half times as much as the middle finger’s. The other three stay as they are.</p>
+<figure class="dark"><img src="lifting/local.jpg" width="1600" height="620" loading="lazy" alt="A hand in points of light with glowing thumb and middle finger. Five lines run from its fingertips over five small curves into one glowing cell. A red band, the push, crosses all five curves. Only the curves of thumb and middle finger have risen, and only their lines have become thick."><figcaption>Local. The curves show the trace of each connection, the red band the push that all five hear. Only connections with a trace grow. The growth is drawn much larger than it is.</figcaption></figure>
+<p>What has the brain learned from this? We ran the same moment again with only these two connections changed in that direction. With the touch, the command to lift gets stronger. Without the touch, it stays exactly the same. This lesson ties the touch to the lift.</p>
+<h4>Does the way back matter?</h4>
+<p>Yes. In our first study we gave groups of 16 brains the same lessons. With the right way back they lifted 50%. When the push came back scrambled, it was 38%. When it never reached the feeling cells, 13%.</p>
+<p class="caption">The push goes one step back, through the same couplings that carry the patterns forward. It is not sent back in time, as it is when recurrent networks are trained by backpropagation. We picked this lesson because the effect is easy to see. Of all the moments with a touch that we looked at, the connection of this cell that changed most grew in 53 and shrank in 49. In training, 16 moments are averaged and every connection smooths its own changes. For the test with and without the touch we enlarged the change ten times.</p>
 </div></details>
 <details class="fold part"><summary><h3>Where it still fails</h3><span class="brief">Behind the socket, and with bulbs that are thinner and more slippery than any in practice.</span></summary>
 <div class="part-body">
@@ -274,8 +286,8 @@ article .chapter .chartHead:where(:not(details details *)){margin-top:0}
 </div></details>
 <details class="fold part"><summary><h3>Video description and credits</h3></summary>
 <div class="part-body">
-<p>A simulated arm and hand hold a glowing bulb. Arms and hands drawn as points of light make their first random movements. In practice a hand knocks a bulb over, the scene runs back a second, and ten tries follow from there. In the test the hand lifts a bulb alone, first at normal speed. Then the picture moves from the arm down to the thumb, 8 times slower, with the load on thumb and middle finger and the spikes of the feeling cells. The whole brain, one cell and the learning rule as a diagram follow, each with the arm beside it. Then come five grips, 16 robots at their own tables with the same bulb, the results, and one bulb behind the socket with a hand of the first study and one of the second.</p>
-<p>Simulation and rendering by Spheroid. The visual models of the <a href="assets/LICENSE_SHARPA.txt">Sharpa Wave</a> hand and the <a href="assets/LICENSE_UR5E.txt">UR5e</a> arm come from <a href="https://github.com/google-deepmind/mujoco_menagerie/tree/98a70c569c4c1b6da467a20012f766ee1f8dc521">MuJoCo Menagerie</a>, with studio materials. <a href="lifting/learning-by-doing.mp4?v=3" download>Download the film</a>.</p>
+<p>A simulated arm and hand hold a glowing bulb. Arms and hands drawn as points of light make their first random movements. In practice a hand knocks a bulb over, the scene runs back a second, and ten tries follow from there. In the test the hand lifts a bulb alone, first at normal speed. With the photo of another table the same hand reaches for the bulb in that photo and leaves the real one standing. Then the picture moves from the arm down to the thumb, 8 times slower, with the load on thumb and middle finger and the spikes of the feeling cells. The whole brain and one cell follow, each with the arm beside it. Two scenes show one real lesson: the push from the error of the motors through the eight patterns to all feeling cells, and the five connections of one cell from the fingertips, of which two grow. Then come five grips, 16 robots at their own tables with the same bulb, the results, and one bulb behind the socket with a hand of the first study and one of the second.</p>
+<p>Simulation and rendering by Spheroid. The visual models of the <a href="assets/LICENSE_SHARPA.txt">Sharpa Wave</a> hand and the <a href="assets/LICENSE_UR5E.txt">UR5e</a> arm come from <a href="https://github.com/google-deepmind/mujoco_menagerie/tree/98a70c569c4c1b6da467a20012f766ee1f8dc521">MuJoCo Menagerie</a>, with studio materials. <a href="lifting/learning-by-doing.mp4?v=4" download>Download the film</a>.</p>
 </div></details>
 </div>
 <p class="links"><a href="https://github.com/spheroid-ai/metriplectic-neuron-research/tree/main/lifting">Study on GitHub ↗</a><a href="lifting/brains.csv" download>Results CSV ↓</a><a href="#turning">Turning by touch ↓</a></p>
@@ -637,8 +649,8 @@ const C=[['alone','After practising alone','Each brain is alone with bulbs at pl
 ['oneway','One way only','Everything repeated with the same hand, but it practised only the first of its two ways.'],
 ['silent_tips','Numb fingertips','The same brains, but the fingertips report no load.'],
 ['forgetful','No memory','The same brains, but every cell is set back to its first state 20 times a second.'],
-['swapped','Wrong picture','The same brains look at the picture of another table. The hand goes to the wrong place.'],
-['no_picture','No picture','The same brains see nothing at the start.'],
+['swapped','Wrong photo','The brains get the photo of another table and reach for the bulb in that photo. The few lifts are luck: there both bulbs stood close together.'],
+['no_picture','No photo','The same brains see nothing at the start.'],
 ['fine','Finer physics','The same visits, calculated in steps of 2 ms instead of 5 ms.']];
 const pct=v=>(100*v/N),el=id=>document.getElementById('lift-'+id),live=a=>a.filter(x=>x!==null),mean=a=>(100*live(a).reduce((x,y)=>x+y,0)/(N*live(a).length)).toFixed(1)+'%';
 const plot=el('plot'),tip=document.createElement('div');tip.className='tip';
