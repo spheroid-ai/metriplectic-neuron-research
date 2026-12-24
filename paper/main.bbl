@@ -63,6 +63,15 @@ Emanuel Todorov, Tom Erez, and Yuval Tassa.
 \newblock URL \url{https://www.sharpa.com/pages/wave}.
 \newblock Product description accessed December 20, 2026.
 
+\bibitem[Bellec et~al.(2020)Bellec, Scherr, Subramoney, Hajek, Salaj,
+  Legenstein, and Maass]{eprop}
+Guillaume Bellec, Franz Scherr, Anand Subramoney, Elias Hajek, Darian Salaj,
+  Robert Legenstein, and Wolfgang Maass.
+\newblock {A solution to the learning dilemma for recurrent networks of spiking
+  neurons}.
+\newblock \emph{Nature Communications}, 11:\penalty0 3625, 2020.
+\newblock \doi{10.1038/s41467-020-17236-y}.
+
 \bibitem[Wilson(1974)]{wilson}
 Kenneth~G. Wilson.
 \newblock {Confinement of quarks}.
@@ -233,15 +242,6 @@ Thomas Miconi, Kenneth Stanley, and Jeff Clune.
   Learning}, volume~80 of \emph{Proceedings of Machine Learning Research},
   pages 3559--3568, 2018.
 \newblock URL \url{https://proceedings.mlr.press/v80/miconi18a.html}.
-
-\bibitem[Bellec et~al.(2020)Bellec, Scherr, Subramoney, Hajek, Salaj,
-  Legenstein, and Maass]{eprop}
-Guillaume Bellec, Franz Scherr, Anand Subramoney, Elias Hajek, Darian Salaj,
-  Robert Legenstein, and Wolfgang Maass.
-\newblock {A solution to the learning dilemma for recurrent networks of spiking
-  neurons}.
-\newblock \emph{Nature Communications}, 11:\penalty0 3625, 2020.
-\newblock \doi{10.1038/s41467-020-17236-y}.
 
 \bibitem[Hodgkin and Huxley(1952)]{hod}
 A.~L. Hodgkin and A.~F. Huxley.

@@ -4,7 +4,16 @@
   <id>https://spheroid.ai/research/</id>
   <link href="https://spheroid.ai/research/feed.xml" rel="self"/>
   <link href="https://spheroid.ai/research/"/>
-  <updated>2026-12-21T19:59:21Z</updated>
+  <updated>2026-12-24T16:24:00Z</updated>
+  <entry>
+    <title>Learning by doing</title>
+    <id>https://spheroid.ai/research/lifting/</id>
+    <author><name>Spheroid Research</name></author>
+    <link href="https://spheroid.ai/research/lifting/"/>
+    <link href="https://spheroid.ai/research/lifting/learning-by-doing.mp4" rel="enclosure" type="video/mp4" length="21652521"/>
+    <updated>2026-12-24T16:24:00Z</updated>
+    <summary>Networks of 140 spiking cells learn to pick up a light bulb in simulation, from their own movements. Compare every network, every control and where they still fail.</summary>
+  </entry>
   <entry>
     <title>Turning by touch</title>
     <id>https://spheroid.ai/research/turning/</id>
@@ -22,6 +31,16 @@
     <link href="https://spheroid.ai/research/#scale"/>
     <updated>2026-12-20T15:00:47Z</updated>
     <summary>Inside three simulated hand controllers with fewer than 1,000 metriplectic neurons each. How we train the circuits, what a connection learns and why we are targeting an always-on onboard computer at 20 W.</summary>
+  </entry>
+  <entry>
+    <title>Computing with Metriplectic Neurons · Working paper 0.7</title>
+    <id>https://github.com/spheroid-ai/metriplectic-neuron-research/tree/v0.7</id>
+    <author><name>Dan Oprisa</name></author>
+    <author><name>Peter Toth</name></author>
+    <link href="https://spheroid.ai/research/"/>
+    <link href="https://spheroid.ai/research/paper/main.pdf" rel="enclosure" type="application/pdf"/>
+    <updated>2026-12-24T16:24:00Z</updated>
+    <summary>Adds a study of 16 small networks that learn to lift a light bulb from their own movements, with the equations of the cell, the learning rule and the results of every network.</summary>
   </entry>
   <entry>
     <title>Computing with Metriplectic Neurons · Working paper 0.6</title>

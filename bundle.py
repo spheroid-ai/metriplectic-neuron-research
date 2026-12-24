@@ -8,7 +8,7 @@ def get(f):
  p=root/f
  assert p.resolve()==p and p.is_file()
  return p.read_bytes()
-files=['main.tex','neurips_2025.sty','main.bbl','references.bib','figures/contrast.pdf','figures/practice.pdf','figures/timing.pdf','figures/displacement.pdf','figures/interaction.pdf','figures/events.pdf']
+files=['main.tex','neurips_2025.sty','main.bbl','references.bib','figures/contrast.pdf','figures/practice.pdf','figures/timing.pdf','figures/displacement.pdf','figures/interaction.pdf','figures/events.pdf','figures/lifts.pdf']
 data=['analyze.py','plots.py','interaction.py','data/README.md']+['data/'+s+'.csv' for s in ['commands','writing','practice','acquisition','recall','development','panel','bulb','contrasts','response','fingertips','motion']]
 buf=io.BytesIO()
 with tarfile.open(fileobj=buf,mode='w',format=tarfile.USTAR_FORMAT) as tar:

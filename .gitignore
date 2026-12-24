@@ -9,6 +9,7 @@
 !/bundle.py
 !/prepare.py
 !/interaction.py
+!/lifts.py
 !/plots.py
 !/assets/
 !/data/
@@ -54,8 +55,18 @@
 !/paper/figures/displacement.pdf
 !/paper/figures/events.pdf
 !/paper/figures/interaction.pdf
+!/paper/figures/lifts.pdf
 !/paper/figures/practice.pdf
 !/paper/figures/timing.pdf
+!/lifting/
+!/lifting/README.md
+!/lifting/brains.csv
+!/lifting/cell.jpg
+!/lifting/brain.jpg
+!/lifting/index.html
+!/lifting/learning-by-doing.mp4
+!/lifting/lifting.jpg
+!/lifting/poster.jpg
 !/turning/
 !/turning/README.md
 !/turning/counts.csv

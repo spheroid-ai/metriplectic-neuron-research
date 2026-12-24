@@ -1,5 +1,12 @@
 # Research history
 
+## Learning by doing · 24 December 2026
+
+- Added a [simulation note](https://spheroid.ai/research/lifting/), a 107-second film and the counts of two studies in which 16 networks each learned to pick up a light bulb from their own movements. Compare every network under every condition.
+- Documented what we supplied, the trainer used in practice, the pass marks that were missed and a counting error we found after the first run. These networks use Landau–Phasor neurons.
+- Added a table of five smaller simulation studies from December with their limits.
+- Working paper 0.7 adds a section on both studies with the cell equations, the learning rule, the results of all 32 networks and the limits.
+
 ## Turning by touch · 21 December 2026
 
 - Added a [simulation note](https://spheroid.ai/research/turning/), a 46.5-second film and aggregate measurements for the 232-neuron finger controller. Compare the same 20 setups with and without grip updates at two simulation timesteps.

@@ -28,7 +28,7 @@ pdftitle={Computing with Metriplectic Neurons},pdfauthor={Dan Oprisa and Peter T
 \title{Computing with Metriplectic Neurons\\[3pt]
 \large A physical architecture for learning through interaction}
 \author{Dan Oprisa \qquad Peter Toth\\[3pt]
-Spheroid Labs \quad $\cdot$ \quad Working paper 0.6 \quad $\cdot$ \quad 20 December 2026}
+Spheroid Labs \quad $\cdot$ \quad Working paper 0.7 \quad $\cdot$ \quad 24 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -40,6 +40,7 @@ A change in that relationship can persist as memory.
 We give a geometric account of which timing differences carry information, derive an energy balance for changes to a connection and identify a common mathematical form for oscillator coupling and local learning.
 In simulation, we trace the effect of timing on motor commands, show that a hand adjusts its reach and carry when objects move, and isolate a change in motor memory that survives a reset.
 These studies use separate circuits with supplied pathways.
+In further studies with a companion cell model, small networks find the movement themselves. After practice from their own movements alone, 16 of them lift 84.8\% of new light bulbs on average.
 Whether a network can discover relationships that remain useful across tasks and bodies is the central open problem.
 \end{abstract}
 
@@ -100,10 +101,11 @@ The stronger hypothesis is that, through experience, a network could select whic
 We supply the candidate paths and the opportunities to write in these experiments.
 
 \paragraph{What we can test today.}
-The general proposal motivates three experiments, each testing one part of it.
+The general proposal motivates four experiments, each testing one part of it.
 In a motor circuit, we trace a change in timing along a particular route to the output (Section~\ref{sec:results}).
 In a trained robotic hand, we isolate the persistent effect of motor and fingertip activity on a later key press (Section~\ref{sec:piano}).
 In a second hand, we test what can change during a reach and grasp while holding learned settings fixed (Section~\ref{sec:wave}).
+In a third hand, small networks of a companion cell model learn to lift a bulb from their own movements (Section~\ref{sec:lift}).
 The hands operate in simulation. The studies identify mechanisms and leave the benefits of integrating them in one adaptive controller to be established.
 
 \section{From learning physical laws to computing with them}\label{sec:lineage}
@@ -767,6 +769,177 @@ The ability to guide a grasp to a displaced target leaves a distinct control pro
 A hand can keep squeezing while the bulb backs out.
 For a controller that must learn from touch, distinguishing a stable grasp from progress along the thread is an important next test.
 
+
+\section{A hand that finds its own grip}\label{sec:lift}
+In the preceding experiments we chose the pathways and supplied parts of the movement.
+Here we ask how far a small network gets when it has to find the movement itself.
+In two studies, 16 newborn networks each learn to pick up a standing bulb from the table with the simulated arm and hand of Section~\ref{sec:wave}.
+They receive no demonstration, no joint targets and no finger timing.
+
+This study uses a different cell.
+We call it a \emph{Landau--Phasor neuron} and develop it alongside the metriplectic neuron.
+The implementation tested here has no energy store and no heat balance, so the results say nothing about the resource limits of Section~\ref{sec:write}.
+What the two share is the idea that a rhythm, an amplitude and a phase carry the state of a cell, and that a connection learns from what passes through it.
+
+\paragraph{The cell.}
+Cell $i$ has a complex amplitude $x_i$, described in a frame that turns 20 times per second.
+Every 5\,ms it receives
+\begin{equation}
+ P_i=\sum_{j\in R(i)}W_{ij}s_j+\sum_c B_{ic}u_c+\sum_{m=1}^{8}J_{im}\psi_m,\qquad
+ \psi_m=\sum_{j\in S}\overline{H_{mj}}\,x_j, \label{eq:lpnin}
+\end{equation}
+from the cells of its own region $R(i)$, from its sensory lines $u$ and from the shared field $\psi$.
+A gate decides how far this input may move the cell,
+\begin{equation}
+\begin{aligned}
+ p_i&=\sigma\Big(b_i+\sum_{j\in R(i)}\langle D_{ij},s_j\rangle+\sum_c E_{ic}u_c+\langle d_i,x_i\rangle+\kappa_i\,|P_i-\hat P_i|^2\Big),\\
+ v_i&=(1-p_i)\,g\,x_i+p_iP_i,\qquad x_i\leftarrow \tanh(|v_i|)\,v_i/|v_i| .
+\end{aligned}\label{eq:lpn}
+\end{equation}
+Here $\hat P_i$ is a running average of the input with rate $0.1$ per step, and $\langle\cdot,\cdot\rangle$ is the real inner product in the plane.
+The last term opens the gate when the input is surprising.
+With $g=1.1$ a cell whose gate stays closed settles at an amplitude near $0.5$ and keeps its phase.
+Once per turn of the frame, when its phase passes a threshold, the cell sends a spike to the other cells of its region.
+The spike carries the current amplitude and phase, $s_i=x_i$, and holds until the next one.
+
+\paragraph{Two regions and a field.}
+In the region $S$, 56 cells feel. They receive one look at the table at the start of a visit, through 8{,}192 fixed eye cells, and the load on five fingertips throughout.
+In the region $C$, 84 cells command. They receive the instruction, a copy of the last command and the speed of arm and fingers.
+Their activity sets the target of 28 motors 20 times per second.
+There are no connections between the regions. The eight field values $\psi_m$ are the only link.
+
+\paragraph{Learning.}
+During practice each motor has a target. Let $e_k(t)$ be its error.
+A command cell weighs the errors with its own output weights and collects them over the beat for which its spike is held.
+Every connection keeps a trace of what its signal did to the receiving cell. Its change is the product of this trace and the collected error.
+At its spike the command cell also pushes back on the field through the coupling $J$ it reads with.
+A feeling cell hears the push through the coupling $H$ it writes with and treats it like an error of its own.
+Effects that pass from one cell to another within a region are ignored, and so are errors from later beats.
+Each connection scales its steps by two running averages of its own changes.
+The rule is a truncated gradient in the family of e-prop \citep{eprop}, with the shared field as the path of the learning signal.
+On a small test network with fixed spike times and without connections inside the regions, it agrees with a numerical derivative to eight digits.
+
+\paragraph{A life, first study.}
+Each hand starts with about 5{,}400 random movements.
+We then place bulbs where thumb and fingers would fit around them. In about 5{,}600 random closings, 50 to 80 bulbs come up by chance.
+Variation and selection refine the best of these grips. Free movements spread it over the table, followed by a second round of selection.
+Lifts that worked and cheap movements without contact become the first lessons of the network.
+Then it practises alone. It moves by itself, we interrupt it at a random moment, and the hand tries its own four positions from exactly there. What ends in a lift becomes a lesson.
+Together these are 87{,}000 movements per network, without counting retries.
+
+During practice a trainer knows where bulb and socket stand and in which order the hand's own positions follow each other.
+In the test there is no trainer, no target position and no signal that a stage is over.
+
+\paragraph{Test.}
+We fixed all settings and five pass marks before the networks were created and ran the study once.
+Every network met the same 240 new bulbs.
+A lift counts if the lowest point of the bulb is at least 3\,cm above the table and only the hand touches it, for one second without interruption, and if this still holds when the 8.5\,s end.
+A visit fails if two bodies overlap by more than 2.5\,mm, if arm or hand press on the table or the socket, or if the bulb is lost.
+Table~\ref{tab:lift} and Figure~\ref{fig:lift} give the results.
+
+\begin{table}[!htbp]
+\caption{\textbf{First study, 16 networks.} Mean, weakest and best network in percent of the same 240 new bulbs. The last three rows train networks on identical recorded lessons and change only how the feeling cells are taught.}
+\label{tab:lift}\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Condition & Mean & Weakest & Best\\
+\midrule
+After practising alone & \textbf{57.5} & 27.1 & 79.6\\
+Same learning time, without practising alone & 45.8 & 1.2 & 77.5\\
+First lessons only & 43.8 & 1.7 & 71.2\\
+Fingertips report no load & 10.8 & 0.0 & 51.2\\
+No picture & 0.7 & 0.0 & 1.2\\
+Picture of another table & 0.1 & 0.0 & 0.4\\
+Physics steps of 2\,ms instead of 5\,ms & 57.7 & 27.5 & 80.0\\
+Trainer leads the same hands (no network) & 64.8 & 38.3 & 85.8\\
+\midrule
+Lessons only, push returns through the right coupling & 50.1 & 25.4 & 71.7\\
+Lessons only, push returns through a random coupling & 37.6 & 21.2 & 62.1\\
+Lessons only, feeling cells never taught & 13.3 & 7.1 & 26.2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.96\linewidth]{lifts.pdf}
+\caption{\textbf{Every network of both studies.} Bars show the share of 240 new bulbs that each network lifts alone, pale bars its twin that spent the same learning time without practising alone. Lines mark the same hand led by the trainer.}
+\label{fig:lift}
+\end{figure}
+
+Practising alone added 11.7 points to the same learning time. Fourteen of 16 networks gained (exact sign-flip test over networks, $p=0.002$).
+The four weakest starters gained most, from 14\% to 49\%.
+Without the right picture the networks lift almost nothing. The condition without fingertip load cuts two things at once, the sense of touch of the network and the easing-off built into the fingers. In the second study we separate them.
+The way back over the field mattered as well. After the same lessons all 16 networks did better than their twins whose feeling cells were never taught, and 14 of 16 better than those with a random way back.
+
+Four of the five pass marks were met. The weakest network had to reach 30\% and reached 27.1\%.
+Our program first ignored the overlap limit for bulbs that were already in the air and counted 166 failures as lifts, 61.8\% on average. All numbers here follow the rule as written before the study.
+
+\paragraph{What limits these hands.}
+On the open side of the table the networks lifted 74\%, behind the socket 38\%.
+Each hand had found a single posture for the whole table, and with it often hit the socket.
+Of all failures, 27\% happened where the hand had found no way at all, 47\% where the trainer failed with the same hand too, and 26\% only without the trainer.
+Bulbs that were large and heavy at once, a combination never practised, were lifted in 58.8\% of the visits, thinner and more slippery ones than any in practice in 43.4\%.
+
+\paragraph{Second study: practice all over the table.}
+The first study pointed to the hand as the main limit. We changed what hand and network can practise and repeated everything with 16 new hands and networks.
+Cells, senses and learning rule stayed the same.
+
+After its first grips each hand now makes 15{,}360 free movements and keeps where every command brought it and how it was turned there.
+It tries its own grip from 45 sides of the bulb and improves the best one in whole visits all over the table.
+On the scenes where that way fails it looks for a second one.
+It tries its ways on the same 400 scenes and remembers which one worked where.
+In practice the trainer follows the way that worked at similar places. The network never sees this memory. It has to learn from the picture which way fits.
+
+Practice alone is now judged by its outcome.
+The network moves by itself, and a lift becomes a lesson as it was.
+After a failure the scene goes back to a moment before it went wrong. The hand tries its own ways from there, up to three times each with small variations, and the most reliable continuation that lifts becomes the lesson.
+
+We again fixed all settings, six pass marks and a new draw of 240 bulbs before the networks were created, and ran the study once (Table~\ref{tab:lift2}, Figure~\ref{fig:lift}).
+The networks lift 84.8\% of the new bulbs, the weakest 54.2\% and the best 94.2\%.
+Behind the socket they lift 72.0\%, on the open side 89.3\%.
+Networks with the same learning time but without practising alone lift 54.8\%. Practising alone adds 30.1 points, and 12 of 16 networks gain (exact sign-flip test, $p = 0.0015$). It mostly rescues weak starters: the eight networks with the weakest first lessons rise from 22 to 83\%, without practising alone only to 34\%. The eight others rise from 70 to 86\%, without it to 75\%.
+
+Five of the six pass marks were met. The missed one asked for a clear advantage of the second way. Networks whose hand knows only its first way lift 81.8\%, which is 3.1 points less, and only 10 of 16 networks are better with two ways ($p = 0.15$). Behind the socket the second way adds 8.1 points (12 of 16, $p = 0.008$), a comparison for which we had fixed no mark.
+
+The trainer that chooses the lesson after a failure matters. Its main rule, fixed beforehand, takes the quickest of the continuations that lift reliably. Two copies of every network continued from the same first lessons with other rules. After 12 instead of 8 rounds of practice, the networks of the main rule fall to 78.2\%, because more hands go up before the fingers have closed. With a trainer that keeps to the usual order they reach 88.6\% (14 of 16 better, $p < 0.001$). We had predicted the opposite for the shorter practice.
+
+In the first study the hand was the limit. Now a trainer who knows the place of the bulb lifts 94.1\% with the same hands, and it lifts 72\% of the bulbs that the networks fail to lift. Two kinds of bulb never appeared in practice. Large and heavy at once, the networks lift 86.9\%. Thinner and more slippery than any practised bulb, they lift 45.6\% and the trainer 85.9\%.
+
+The condition without fingertip load cuts two things at once, the sense of touch of the network and the easing-off that we built into the fingers. We separated them after the test by repeating it on a second computer. With touch cut for the network only, 72.9\% are lifted, for the easing-off only 46.4\%, for both 43.8\%. So most of the benefit of touch comes through the supplied easing-off. Six networks also need it themselves, ten hardly do.
+
+\begin{table}[!htbp]
+\caption{\textbf{Second study, 16 new networks.} Mean, weakest and best network in percent of the same 240 new bulbs, and the mean for the bulbs behind the socket.}
+\label{tab:lift2}\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Condition & Mean & Weakest & Best & Behind socket\\
+\midrule
+After practising alone & \textbf{84.8} & 54.2 & 94.2 & 72.0\\
+Half as much practice again & 78.2 & 19.2 & 93.8 & 64.3\\
+Same learning time, without practising alone & 54.8 & 3.3 & 92.9 & 44.1\\
+First lessons only & 46.0 & 5.0 & 87.9 & 39.9\\
+Hand with one way only & 81.8 & 62.9 & 91.2 & 63.9\\
+Trainer insists on closing first & 86.0 & 52.5 & 95.4 & 73.6\\
+The same, half as much practice again & 85.0 & 57.1 & 94.6 & 70.3\\
+Trainer keeps to the usual order & 87.7 & 73.3 & 94.6 & 73.3\\
+The same, half as much practice again & 88.6 & 77.1 & 97.1 & 73.8\\
+Fingertips report no load & 43.7 & 0.0 & 93.3 & 33.1\\
+Every cell reset at every decision & 0.0 & 0.0 & 0.0 & 0.0\\
+No picture & 0.0 & 0.0 & 0.4 & 0.0\\
+Picture of another table & 1.4 & 0.8 & 2.5 & 0.7\\
+Physics steps of 2\,ms instead of 5\,ms & 85.3 & 53.8 & 95.0 & 72.0\\
+Trainer leads the same hands (no network) & 94.1 & 84.2 & 98.8 & 85.6\\
+Trainer, first way only (no network) & 88.9 & 72.5 & 93.8 & 71.0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two studies differ in several things at once. The first way in is practised in whole visits from many sides, there is a second way, practice is judged by its outcome, hands and networks are new, and the bulbs are another draw from the same generator. The comparison between the studies measures all of this together. Single changes are measured by the controls inside the second study.
+
+\paragraph{Scope.}
+We supplied the body, a fixed motor stage, the fixed eye cells, the plan of the two regions and the field, the form in which each fingertip holds back, in the second study the list of 45 sides to try first, and the trainer during practice.
+The bulbs were standing. Carrying them to the socket and turning them in were not part of these studies.
+We did not compare the cells with ordinary units, so the results do not show that their rhythm is needed.
 
 \section{The relationship to prior work}\label{sec:related}
 \paragraph{Transport and gauges.}

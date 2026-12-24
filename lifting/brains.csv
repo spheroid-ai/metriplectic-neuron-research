@@ -1,0 +1,28 @@
+study,condition,new_bulbs_per_brain,brain_1,brain_2,brain_3,brain_4,brain_5,brain_6,brain_7,brain_8,brain_9,brain_10,brain_11,brain_12,brain_13,brain_14,brain_15,brain_16,mean_percent
+2,after practising alone,240,209,221,226,203,204,202,221,130,212,188,209,206,185,213,214,215,84.8
+2,"after practising alone, half as long again",240,162,212,217,198,195,185,225,136,215,46,183,207,184,212,203,221,78.2
+2,same learning time without practising alone,240,210,178,19,187,24,46,167,8,223,219,52,111,81,203,155,220,54.8
+2,first lessons only,240,148,46,20,140,168,28,102,12,207,211,82,116,12,154,167,154,46.0
+2,the hand knows one way only,240,219,206,210,201,189,203,214,151,215,209,174,152,175,219,201,202,81.8
+2,trainer: close before going up,240,215,226,224,205,190,210,229,126,212,202,201,206,196,218,214,229,86.0
+2,"trainer: close before going up, half as much practice again",240,216,227,225,212,208,207,218,137,203,161,203,204,198,215,212,218,85.0
+2,trainer: usual order first,240,218,225,222,209,214,211,227,176,215,220,199,194,188,212,213,224,87.7
+2,"trainer: usual order first, half as much practice again",240,215,222,225,201,216,210,233,185,219,222,205,202,201,211,213,224,88.6
+2,fingertips report no load,240,116,28,224,153,3,190,16,115,46,0,107,172,95,186,66,162,43.7
+2,every cell reset 20 times a second,240,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0
+2,no picture,240,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0
+2,picture of another table,240,2,2,5,2,5,2,4,2,4,4,2,3,5,4,6,2,1.4
+2,physics steps of 2 ms instead of 5 ms,240,209,223,228,204,200,205,222,129,215,195,208,205,186,216,214,215,85.3
+2,not a brain: trainer leads the same hand,240,228,237,234,225,219,224,230,203,230,226,220,230,202,235,235,236,94.1
+2,"not a brain: trainer leads the same hand, first way only",240,225,220,217,221,208,217,221,201,218,222,210,219,174,223,203,214,88.9
+1,after practising alone,240,183,152,84,120,65,163,117,116,152,101,191,117,155,168,184,140,57.5
+1,same learning time without practising alone,240,150,105,90,118,45,160,99,114,53,82,186,122,153,154,126,3,45.8
+1,first lessons only,240,171,137,24,117,4,128,116,101,97,100,170,127,136,150,87,17,43.8
+1,fingertips feel nothing,240,14,44,13,123,69,1,21,14,40,67,0,0,0,0,0,8,10.8
+1,no picture,240,1,0,2,3,0,2,2,3,2,1,0,0,2,3,1,3,0.7
+1,picture of another scene,240,0,1,0,0,0,0,1,0,0,0,0,1,0,1,0,1,0.1
+1,2 ms physics steps,240,183,150,84,120,66,164,117,117,152,102,192,119,156,168,187,139,57.7
+1,not a brain: trainer leads the same hand,240,192,174,92,145,96,181,140,135,157,128,206,138,171,163,204,167,64.8
+1,"lessons only, random way back",240,118,114,51,89,59,107,79,57,99,70,97,80,81,130,149,65,37.6
+1,"lessons only, feeling cells never taught",240,63,45,26,32,20,25,17,34,24,17,47,40,19,36,32,34,13.3
+1,"lessons only, right way back",240,166,122,78,118,61,141,107,100,138,67,150,125,139,123,172,118,50.1
