@@ -2,14 +2,16 @@
 
 ## Learning by doing · 24 December 2026
 
-- Added a [simulation note](https://spheroid.ai/research/lifting/), a 107-second film and the counts of two studies in which 16 networks each learned to pick up a light bulb from their own movements. Compare every network under every condition.
+- Added a [simulation note](https://spheroid.ai/research/#lifting), a film and the counts of two studies in which 16 networks each learned to pick up a light bulb from their own movements. Compare every network under every condition.
 - Documented what we supplied, the trainer used in practice, the pass marks that were missed and a counting error we found after the first run. These networks use Landau–Phasor neurons.
 - Added a table of five smaller simulation studies from December with their limits.
+- Put all studies and the article on one [research page](https://spheroid.ai/research/), the newest study on top. Every part opens in place. The former addresses of the two studies lead there.
+- Replaced the first cut of the film on the same day. The arm is now visible wherever a hand is shown, and there are no formulas on screen. Recordings and numbers are the same.
 - Working paper 0.7 adds a section on both studies with the cell equations, the learning rule, the results of all 32 networks and the limits.
 
 ## Turning by touch · 21 December 2026
 
-- Added a [simulation note](https://spheroid.ai/research/turning/), a 46.5-second film and aggregate measurements for the 232-neuron finger controller. Compare the same 20 setups with and without grip updates at two simulation timesteps.
+- Added a [simulation note](https://spheroid.ai/research/#turning), a 46.5-second film and aggregate measurements for the 232-neuron finger controller. Compare the same 20 setups with and without grip updates at two simulation timesteps.
 - Documented the supplied calibration, arm force rule, prepared start and dependence on contact limits. The pickup experiment and working paper 0.6 are unchanged.
 
 ## Early simulations · 20 December 2026

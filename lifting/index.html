@@ -1,156 +1,21 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://spheroid.ai/research/">
+<script>location.replace('../#'+({'#brains':'brains','#first':'first','#inside':'inside'}[location.hash]||'lifting'))</script>
+<noscript><meta http-equiv="refresh" content="0; url=../#lifting"></noscript>
 <title>Learning by doing · Spheroid Research</title>
-<meta name="description" content="Sixteen networks of 140 spiking cells taught themselves to pick up a light bulb in simulation, from their own movements. See every brain, every control and where they still fail.">
-<link rel="canonical" href="https://spheroid.ai/research/lifting/">
-<link rel="alternate" type="application/atom+xml" href="https://spheroid.ai/research/feed.xml" title="Spheroid Research">
+<meta name="description" content="Sixteen networks of 140 spiking cells learned to pick up a light bulb in simulation, from their own movements. See every brain, every control and where they still fail.">
 <meta name="theme-color" content="#faf9f5">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Learning by doing · Spheroid Research">
 <meta property="og:description" content="Sixteen networks of 140 spiking cells learned to pick up a light bulb from their own movements. No demonstrations, no backpropagation through time.">
-<meta property="og:url" content="https://spheroid.ai/research/lifting/">
+<meta property="og:url" content="https://spheroid.ai/research/">
 <meta property="og:image" content="https://spheroid.ai/research/lifting/lifting.jpg">
-<meta property="og:image:alt" content="A simulated five-finger hand holds a glowing light bulb above a dark table.">
+<meta property="og:image:alt" content="A simulated robot arm with a five-finger hand holds a glowing light bulb. Behind it the words Learning by doing.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="article:published_time" content="2026-12-24">
-<style>
-*{box-sizing:border-box}body{margin:0;color:#172a38;background:#faf9f5;font:18px/1.57 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
-body>header,article,footer{width:min(90%,1040px);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:1.55rem 0;border-bottom:1px solid #ccd3d5}
-a{color:#174e94;text-underline-offset:.2em}header a{text-decoration:none}header strong{letter-spacing:.18em;color:#172a38}
-header span,.tag,figcaption,footer,small{font-size:.84rem;color:#475c68}.tag{letter-spacing:.1em;color:#0e7065;text-transform:uppercase;font:600 .8rem/1.5 Menlo,monospace}
-main{padding:clamp(35px,6vw,78px) 0}
-h1,h2{font-family:"Iowan Old Style",Georgia,serif;letter-spacing:-.04em;font-weight:400;line-height:1.05}
-h1{font-size:clamp(50px,7vw,87px);margin:18px 0 22px}h2{font-size:clamp(33px,4.2vw,51px);margin:1.3em 0 .45em}
-.intro{font-size:clamp(19px,2.2vw,24px);max-width:785px;margin:0 0 2rem}figure{margin:0}
-.front{display:block}video{display:block;width:100%;height:auto;background:#05070d;aspect-ratio:16/9;border-radius:4px}figcaption{margin:.8rem 0 0}
-.facts{margin:1.9rem 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(18px,3vw,38px)}.facts li{border-top:1px solid #ccd3d5;padding:.95rem 0}.facts b{display:block;font:400 clamp(30px,3.6vw,44px)/1.1 "Iowan Old Style",Georgia,serif;letter-spacing:-.03em}.facts span{color:#475c68;font-size:.97rem}
-.copy{max-width:725px;margin:0 auto}.dark{margin:1.9rem 0}.dark img{display:block;width:100%;height:auto;background:#05070d;border-radius:4px}.law{font:400 clamp(20px,2.7vw,27px)/1.4 "Iowan Old Style",Georgia,serif;margin:1.4rem 0;padding:.9rem 0;border-block:1px solid #ccd3d5}.box{padding:clamp(18px,3vw,36px);background:#e8f0f3;border-radius:5px;margin:2.4rem 0}
-button{color:#174e94;background:#fff;border:1px solid #adbdc5;padding:.54em .78em;border-radius:5px;font:inherit;font-size:.94rem;cursor:pointer}
-button[aria-pressed=true]{color:white;background:#193a4e;border-color:#193a4e}button:focus-visible,.col:focus-visible{outline:3px solid #b64b24;outline-offset:3px}
-.controls{display:flex;gap:6px;flex-wrap:wrap;margin:.45rem 0 1.1rem}
-.mean{display:flex;align-items:baseline;gap:.6rem;margin:1.1rem 0 .3rem}.mean b{font:400 clamp(40px,5vw,58px)/1 "Iowan Old Style",Georgia,serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.plot{position:relative;display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px;height:210px;margin:1.2rem 0 0 34px;border-bottom:1px solid #8799a3}
-.plot i{position:absolute;left:-34px;right:0;border-top:1px solid #cfdbdf;font-style:normal;font-size:.78rem;line-height:1;color:#475c68;pointer-events:none}.plot i span{position:absolute;top:-.95em;left:0}
-.col{position:relative;height:100%;cursor:default;z-index:1}.col div{position:absolute;bottom:0;left:12%;right:12%;background:#0e7065;border-radius:4px 4px 0 0;transition:height .35s}.col em{position:absolute;left:0;right:0;height:2px;background:#b64b24;transition:bottom .35s}
-.names{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px;margin:.35rem 0 0 34px;font-size:.78rem;color:#475c68;text-align:center;font-variant-numeric:tabular-nums}
-.key{display:flex;gap:1.3rem;flex-wrap:wrap;margin:.9rem 0 0;font-size:.84rem;color:#475c68}.key span:before{content:"";display:inline-block;width:14px;height:12px;background:#0e7065;border-radius:3px 3px 0 0;margin-right:.45em;vertical-align:-1px}.key span+span:before{height:2px;background:#b64b24;border-radius:0;vertical-align:4px}
-#say{margin:.9rem 0 .2rem}#tip{position:absolute;z-index:3;background:#172a38;color:#fff;font-size:.84rem;line-height:1.35;padding:.45em .7em;border-radius:4px;pointer-events:none;white-space:nowrap;transform:translate(-50%,-112%);display:none}
-summary{cursor:pointer;color:#174e94;font-weight:600}details{border-block-start:1px solid #ccd3d5;padding:1rem 0;font-size:1rem}
-table{width:100%;border-collapse:collapse;font-size:.94rem;font-variant-numeric:tabular-nums;text-align:right}th,td{padding:10px 5px;border-bottom:1px solid #ccd3d5}th:first-child,td:first-child{text-align:left}
-ol.way{list-style:none;padding:0;margin:1.5rem 0;counter-reset:w}ol.way li{counter-increment:w;padding:.72rem 0 .72rem 3rem;border-top:1px solid #ccd3d5;position:relative}ol.way li:before{content:counter(w);position:absolute;left:.3rem;top:.45rem;font:400 1.7rem/1.2 "Iowan Old Style",Georgia,serif;color:#0e7065}
-footer{padding:1.5rem 0 3rem;border-top:1px solid #ccd3d5}a:focus-visible,summary:focus-visible{outline:3px solid #b64b24}
-.links{display:flex;flex-wrap:wrap;gap:12px 23px;font-size:16px;margin-top:30px}
-@media(max-width:860px){.facts{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){body{font-size:16px}body>header{font-size:14px;gap:12px}body>header span{display:none}h1{font-size:47px}.box{padding:16px;margin:1.8rem -.45rem}.box button{font-size:14px}.plot{height:170px}table{font-size:.83rem}.front figure{width:calc(100% + 10vw);margin-inline:-5vw}.front figcaption{padding-inline:5vw}}
-@media(prefers-reduced-motion:reduce){.col div,.col em{transition:none}}
-</style></head>
-<body><header><a href="https://spheroid.ai/"><strong>( SPHEROID</strong></a><span>Research notes &nbsp; / &nbsp; 24 December 2026</span><a href="https://spheroid.ai/research/">All research ↗</a></header>
-<main><article>
-<div class="tag">Dexterity &nbsp; / &nbsp; MuJoCo simulation</div>
-<h1>Learning by doing</h1>
-<p class="intro">Nobody showed these hands how to hold a light bulb. Small networks started with random movements, found grips of their own and practised them alone. How far does that take them?</p>
-<div class="front">
-<figure><video controls playsinline muted preload="metadata" poster="poster.jpg" width="2560" height="1440" aria-label="Film of simulated hands learning to pick up a bulb, with the spikes of their cells and the force on the fingertips"><source src="learning-by-doing.mp4" type="video/mp4"></video>
-<figcaption>107 seconds, no sound. Rendered in Blender from recorded visits. A bulb lights up when its lift counts.</figcaption></figure>
-<ul class="facts">
-<li><b>84.8%</b><span>of 240 new bulbs lifted by each brain, on average. The best lifts 94.2%, the weakest 54.2%.</span></li>
-<li><b>140 cells</b><span>per brain. 56 feel, 84 command the 28 motors of arm and hand.</span></li>
-<li><b>89,000</b><span>movements of its own in the life of one brain, retries included.</span></li>
-<li><b>0</b><span>demonstrations. No backpropagation through time either.</span></li>
-</ul></div>
-<div class="copy">
-<h2>A life of movements</h2>
-<p>A baby finds out what its hands can do by using them. We gave each network the same chance, with a simulated robot arm and a five-finger hand that senses contact at its fingertips.</p>
-<ol class="way">
-<li><strong>Play.</strong> The arm and the fingers move at random until they have reached every part of the table.</li>
-<li><strong>First grips.</strong> We put bulbs where thumb and fingers would fit around them. The hand closes at random. In about 6,000 tries, 70 to 144 bulbs come up by chance.</li>
-<li><strong>Ways of its own.</strong> The hand varies those lucky grips and keeps what works. It tries the best one from 45 sides and practises it until it is smooth. Then it looks for a second way, for places where the first one fails.</li>
-<li><strong>First lessons.</strong> The network learns from the lifts of its own hand.</li>
-<li><strong>Practice alone.</strong> The network moves the hand itself. A lift becomes a new lesson. After a failure we set the scene back a moment, and the hand tries its own ways from there. The most reliable one that lifts becomes the lesson.</li>
-</ol>
-<p>During practice a trainer knows where the bulb is, remembers which of the hand’s own ways worked nearby, and works out which of its positions comes next. <strong>In the test there is no trainer.</strong> Each network gets one look at the table and the load on its fingertips. The bulbs stand at places it has never seen.</p>
-<h2 id="brains">Did practising alone help?</h2>
-<p>It added 30.1 points on average. 12 of the 16 brains did better than an identical brain that spent the same learning time on its first lessons only. The other four did as well or better without practising alone.</p>
-<p>Practice mostly rescues a bad start. The eight brains with the weakest first lessons rose from 22% to 83%. With more learning from first lessons only, they reached 34%. The eight stronger ones went from 70% to 86%, without practising alone to 75%.</p>
-<div class="box">
-<div class="tag">Sixteen brains, the same 240 new bulbs</div>
-<div class="controls" id="pick" role="group" aria-label="Condition"></div>
-<div aria-live="polite"><div class="mean"><b id="mean">84.8%</b><span>lifted on average</span></div><p id="say"></p></div>
-<div class="plot" id="plot" role="group" aria-label="Share of bulbs lifted by each brain"></div><div class="names" id="names" aria-hidden="true"></div>
-<div class="key"><span>This condition</span><span>The same hand, led by the trainer</span></div>
-</div>
-<p>The controls show what the networks use. With the picture of another table they lift 1.4%. If every cell is set back to its first state 20 times a second, none of the bulbs come up. The cells carry what is needed from one beat to the next.</p>
-<p>When the fingertips report no load, 43.7% remain. After the test we looked at why. Most of the loss comes from something we built in: each finger eases off when its tip feels load, and without that it presses too deep. When only the brain is cut off from touch and the fingers still ease off, it is 73%. Six of the brains need the touch, one of them for almost every lift. The other ten hardly notice.</p>
-<h2 id="first">What changed since our first study</h2>
-<p>In our first study 16 other brains with the same cells, senses and learning rule lifted 57.5% of 240 other new bulbs. Their hands set the limit. Even led by the trainer they lifted only 65%.</p>
-<p>So we changed what a hand can practise. It now tries its grip from 45 sides, improves it in whole visits all over the table and repeats it until it is smooth. It can add a second way for the places where the first one fails. And after a failure of the network, the hand tries its own ways from a moment before it went wrong. Led by the trainer the new hands lift 94.1%.</p>
-<p>Does the second way matter? We repeated everything with the same hands and only their first way. Those brains lift 81.8%. Over the whole table that difference could still be chance (10 of 16 brains better, p = 0.15). Behind the socket, where the second way was meant to help, it is 72.0% with two ways and 63.9% with one. So most of the step from the first study comes from practising one way better, not from having two.</p>
-<p>The trainer matters too. After a failure several ways may lead to a lift, and the trainer has to choose one of them as the lesson. We gave each brain two twins with the same first lessons and another rule for this choice.</p>
-<table><thead><tr><th scope="col">The trainer picks</th><th scope="col">Lifted after practice</th><th scope="col">After half as much again</th></tr></thead><tbody><tr><th scope="row" style="font-weight:400">the quickest way that works reliably</th><td>84.8%</td><td>78.2%</td></tr><tr><th scope="row" style="font-weight:400">the same, but never “up” before the hand has closed</th><td>86.0%</td><td>85.0%</td></tr><tr><th scope="row" style="font-weight:400">the usual order</th><td>87.7%</td><td>88.6%</td></tr></tbody></table>
-<p>The first rule was our main one, fixed before the brains were born. It teaches haste: with longer practice more hands go up before the fingers have closed, and one brain fell from 78% to 19%. With the usual order this does not happen. We had expected that rule to be the slower one.</p>
-<p>The two studies differ in several things at once, so the step from 57.5% to 84.8% measures all of them together.</p>
-<h2 id="inside">Inside the brain</h2>
-<p>Each brain has 140 Landau–Phasor neurons. 56 of them feel. They get one look at the table at the start, and after that only the load on five fingertips. The other 84 command 28 motors, 20 times a second. No wire runs directly between the two groups. They share eight patterns. The feeling cells write into them and the command cells read from them.</p>
-<figure class="dark"><img src="brain.jpg" width="1600" height="900" loading="lazy" alt="Two clouds of cells side by side, warm on the left and white on the right, joined only by eight thin strands. On the far left two small pictures of the table and five fingertips, on the far right 28 motors. Beside them a plot in which every dot is a spike."><figcaption>The brain of one hand during a lift, from the recording. Bright cells have just spiked. We drew it in 3D by its wiring, so cells with strong links stand close together. The network itself has no shape.</figcaption></figure>
-<p>One cell is an arrow that turns 20 times a second. Each time it passes the top, the cell spikes and sends out how long its arrow is and where it stands in the common rhythm. Without news the arrow keeps turning as before. That is its memory. A gate decides how far new input may change it:</p>
-<p class="law">next x = tanh[ (1 − p) · 1.1 x + p · P ]</p>
-<p>Here x is the arrow, P is everything that comes in, and p is how far the gate is open, from 0 to 1. The tanh limits the length of the arrow and leaves its direction alone. The gate opens when the input differs from what the cell got used to. Its connections can also learn to open or close it. For lifting, this surprise mattered little. In our first study, brains with the same lessons lifted 50.1% with it and 47.6% without.</p>
-<figure class="dark"><img src="cell.jpg" width="1600" height="900" loading="lazy" alt="One glowing cell with its arrow inside a dial. Two curves on the left show the turning arrow and the gate that opens after the touch. Grey lines show the same cell without the touch: its gate stays closed."><figcaption>One feeling cell, recorded while the fingertips meet the bulb. The gate opens, the arrow takes in the news and then keeps turning in a new phase. The grey lines come from the same visit, repeated with the fingertips switched off just before the touch. There the gate stays closed. We picked a clear case. Of all feeling cells in the hands that lifted this bulb, 4% opened their gate at least a quarter wider at the touch, and 37% shifted noticeably.</figcaption></figure>
-<h2>How does a connection know what to change?</h2>
-<p>Learning uses the same meeting place, the eight shared patterns.</p>
-<ol class="way">
-<li>Each command cell hears the errors of its own motors.</li>
-<li>When it spikes, it pushes back on the shared patterns.</li>
-<li>The feeling cells hear that push. Each connection changes only by what it contributed itself.</li>
-</ol>
-<p>So the error goes one step back, through the same couplings that carry the patterns forward. It is not sent back in time, as it is when recurrent networks are trained by backpropagation.</p>
-<p>That way back matters. In our first study we gave groups of 16 brains the same lessons. With the right way back they lifted 50%. When the push came back scrambled, it was 38%. When it never reached the feeling cells, 13%.</p>
-<h2>Where it still fails</h2>
-<p>Behind the socket the brains lift 72.0%, on the open side 89.3%. In the first study it was 38% and 74%. There the hand still runs into the socket or the table in one visit out of seven. The weakest brain lifts 54.2%.</p>
-<p>In our first study the hand was the limit. Now it is the brain. Of the bulbs a brain fails to lift, the trainer lifts 72% with the same hand. The gap is widest with bulbs that are thinner and more slippery than any in practice: the brains lift 45.6%, the trainer 85.9%.</p>
-<details><summary>What counts as a lift, and a mistake of ours</summary>
-<p>The lowest point of the bulb must be at least 3 cm above the table, touched only by the hand, for one full second, and it must still be there when the 8.5 seconds end. The visit fails if two bodies overlap by more than 2.5 mm, if the hand or arm presses on the table or socket, or if the bulb is lost.</p>
-<p>We wrote these rules down before the brains were born, with five pass marks for the first study and six for the second. In the first study our program then forgot the overlap rule for bulbs that were already in the air and counted 166 failures as lifts, 61.8% on average. All numbers on this page use the written rule. In the first study four of the five marks were met. The weakest brain needed 30% and reached 27.1%. In the second study five of the six were met. The missed one asked for a clear advantage of the second way over the whole table.</p>
-<p>With physics steps of 2 ms instead of 5 ms, the average is 85.3%.</p></details>
-<details><summary>What did we supply, and what was learned?</summary>
-<p><strong>Supplied:</strong> the simulated body, a fixed motor stage that turns 28 commands into joint speeds, 8,192 fixed eye cells, the plan of two regions with eight shared patterns, the form of the easing-off at each fingertip, a list of 45 sides to try first, and in practice the trainer with the order above, around, closed, up.</p>
-<p><strong>Learned from its own movements:</strong> the grip, the paths of arm and fingers, which side it comes from, how strongly each finger holds back, and every connection of the 140 cells. The networks got no demonstration, no joint target and no finger timing from us.</p>
-<p><strong>The learning rule</strong> ignores what one cell passes on to another inside its own group, and errors from later than one 50 ms beat. In a small test network with fixed spike times, the changes within one beat agree with a numerical derivative of the motor error to eight digits.</p></details>
-<details><summary>What this does not show</summary>
-<p>All of this is simulation. The bulbs were standing, and of the kinds the brains had practised. Two kinds they had never practised: large and heavy at once 86.9%, thin and slippery ones only 45.6%. Carrying the bulb to the socket and screwing it in were not part of this study.</p>
-<p>We did not compare these cells with ordinary ones, so we cannot say that their rhythm is needed for lifting.</p>
-<p>Landau–Phasor neurons are an architecture we develop alongside our <a href="https://spheroid.ai/research/#architecture">metriplectic neurons</a>. The results of the two should not be mixed.</p></details>
-<details><summary>All numbers</summary><div style="overflow-x:auto"><table id="table"></table></div><p><a href="brains.csv" download>Download the counts of every brain</a></p></details>
-<details><summary>Video description and credits</summary>
-<p>A simulated hand holds a glowing bulb. Hands drawn as points of light make their first random movements. In practice a hand knocks a bulb over, the scene runs back a second, and ten tries follow from there. In the test the hand lifts a bulb alone, first at normal speed, then close up and 8 times slower, with the fingertip load and the spikes of the feeling cells. Then come the whole brain, one cell and the learning rule as a diagram, five grips, all 16 brains on the same bulb, the results, and one bulb behind the socket with a hand of the first study and one of the second.</p>
-<p>Simulation and rendering by Spheroid. The visual models of the <a href="../assets/LICENSE_SHARPA.txt">Sharpa Wave</a> hand and the <a href="../assets/LICENSE_UR5E.txt">UR5e</a> arm come from <a href="https://github.com/google-deepmind/mujoco_menagerie/tree/98a70c569c4c1b6da467a20012f766ee1f8dc521">MuJoCo Menagerie</a>, with studio materials. <a href="learning-by-doing.mp4" download>Download the film</a>.</p></details>
-<p class="links"><a href="https://github.com/spheroid-ai/metriplectic-neuron-research/tree/main/lifting">Study on GitHub ↗</a><a href="brains.csv" download>Results CSV ↓</a><a href="../turning/index.html">Turning by touch ↗</a></p>
-</div></article></main>
-<footer>Spheroid Research &nbsp;·&nbsp; Simulation note &nbsp;·&nbsp; 24 December 2026</footer>
-<script>
-const N=240,D={alone:[209,221,226,203,204,202,221,130,212,188,209,206,185,213,214,215],long:[162,212,217,198,195,185,225,136,215,46,183,207,184,212,203,221],nolife:[210,178,19,187,24,46,167,8,223,219,52,111,81,203,155,220],before:[148,46,20,140,168,28,102,12,207,211,82,116,12,154,167,154],oneway:[219,206,210,201,189,203,214,151,215,209,174,152,175,219,201,202],firm:[215,226,224,205,190,210,229,126,212,202,201,206,196,218,214,229],firmlong:[216,227,225,212,208,207,218,137,203,161,203,204,198,215,212,218],order:[218,225,222,209,214,211,227,176,215,220,199,194,188,212,213,224],orderlong:[215,222,225,201,216,210,233,185,219,222,205,202,201,211,213,224],silent_tips:[116,28,224,153,3,190,16,115,46,0,107,172,95,186,66,162],forgetful:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],no_picture:[0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],swapped:[2,2,5,2,5,2,4,2,4,4,2,3,5,4,6,2],fine:[209,223,228,204,200,205,222,129,215,195,208,205,186,216,214,215],trainer:[228,237,234,225,219,224,230,203,230,226,220,230,202,235,235,236],trainer_one:[225,220,217,221,208,217,221,201,218,222,210,219,174,223,203,214]};
-const FIRST={alone:[183,152,84,120,65,163,117,116,152,101,191,117,155,168,184,140],replay:[166,122,78,118,61,141,107,100,138,67,150,125,139,123,172,118],random:[118,114,51,89,59,107,79,57,99,70,97,80,81,130,149,65],deaf:[63,45,26,32,20,25,17,34,24,17,47,40,19,36,32,34],trainer:[192,174,92,145,96,181,140,135,157,128,206,138,171,163,204,167]};
-const C=[['alone','After practising alone','Each brain is alone with bulbs at places it has never seen.'],
-['nolife','No practice alone','An identical brain spends the same learning time on its first lessons, without practising alone.'],
-['before','First lessons only','The same brains before they practised alone.'],
-['oneway','One way only','Everything repeated with the same hand, but it practised only the first of its two ways.'],
-['silent_tips','Numb fingertips','The same brains, but the fingertips report no load.'],
-['forgetful','No memory','The same brains, but every cell is set back to its first state 20 times a second.'],
-['swapped','Wrong picture','The same brains look at the picture of another table. The hand goes to the wrong place.'],
-['no_picture','No picture','The same brains see nothing at the start.'],
-['fine','Finer physics','The same visits, calculated in steps of 2 ms instead of 5 ms.']];
-const pct=v=>(100*v/N),el=id=>document.getElementById(id),live=a=>a.filter(x=>x!==null),mean=a=>(100*live(a).reduce((x,y)=>x+y,0)/(N*live(a).length)).toFixed(1)+'%';
-const plot=el('plot'),tip=document.createElement('div');tip.id='tip';
-[0,50,100].forEach(v=>{const i=document.createElement('i');i.style.bottom=v+'%';if(v)i.innerHTML='<span>'+v+'%</span>';plot.append(i)});
-let now=0;const cols=D.alone.map((_,b)=>{const c=document.createElement('div');c.className='col';c.tabIndex=0;c.append(document.createElement('div'),document.createElement('em'));plot.append(c);
- const show=()=>{const k=C[now][0];tip.textContent='Brain '+(b+1)+': '+D[k][b]+' of '+N+' lifted ('+Math.round(pct(D[k][b]))+'%), trainer '+Math.round(pct(D.trainer[b]))+'%';tip.style.display='block';
-  const w=plot.clientWidth,x=c.offsetLeft+c.offsetWidth/2,h=tip.offsetWidth/2;tip.style.left=Math.max(h-34,Math.min(w-h,x))+'px';tip.style.top=(100-Math.max(pct(D[k][b]),pct(D.trainer[b])))+'%'};
- const hide=()=>tip.style.display='none';c.addEventListener('pointerenter',show);c.addEventListener('pointerleave',hide);c.addEventListener('focus',show);c.addEventListener('blur',hide);const n=document.createElement('span');n.textContent=b+1;el('names').append(n);return c});plot.append(tip);
-function draw(k){now=k;const v=D[C[k][0]];el('mean').textContent=mean(v);el('say').textContent=C[k][2];cols.forEach((c,b)=>{c.children[0].style.height=pct(v[b])+'%';c.children[1].style.bottom=pct(D.trainer[b])+'%';c.setAttribute('aria-label','Brain '+(b+1)+', '+Math.round(pct(v[b]))+'% lifted')});[...el('pick').children].forEach((e,i)=>e.setAttribute('aria-pressed',String(i===k)))}
-C.forEach((c,k)=>{const b=document.createElement('button');b.textContent=c[1];b.addEventListener('click',()=>draw(k));el('pick').append(b)});
-const rows=[...C.map(c=>[c[1],D[c[0]]]),['Half as much practice again',D.long],['Trainer insists on closing first',D.firm],['The same, half as much practice again',D.firmlong],['Trainer keeps to the usual order',D.order],['The same, half as much practice again',D.orderlong],['The trainer leads the same hands',D.trainer],['The trainer, first way only',D.trainer_one],
-['First study, 16 other brains',FIRST.alone],['First study: the trainer leads those hands',FIRST.trainer],['First study: lessons only, right way back',FIRST.replay],['First study: lessons only, scrambled way back',FIRST.random],['First study: lessons only, feeling cells never taught',FIRST.deaf]];
-el('table').innerHTML='<thead><tr><th>Lifted, % of 240 new bulbs</th><th>Mean</th><th>Weakest</th><th>Best</th></tr></thead><tbody>'+rows.map(([n,v])=>'<tr><td>'+n+'</td><td>'+mean(v)+'</td><td>'+mean([Math.min(...live(v))])+'</td><td>'+mean([Math.max(...live(v))])+'</td></tr>').join('')+'</tbody>';
-draw(0);
-</script></body></html>
+<style>body{width:min(89%,640px);margin:14vh auto;color:#172a38;background:#faf9f5;font:18px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}a{color:#174e94}</style>
+</head><body>
+<p>Our studies are now together on one page. Continue to <a href="../#lifting">Learning by doing</a>.</p>
+</body></html>

@@ -2,7 +2,7 @@
 
 Spheroid Research · 21 December 2026 · Simulation note
 
-[Watch and compare the trials](https://spheroid.ai/research/turning/) · [Video](turning-by-touch.mp4) · [Aggregate results](counts.csv)
+[Watch and compare the trials](https://spheroid.ai/research/#turning) · [Video](turning-by-touch.mp4) · [Aggregate results](counts.csv)
 
 Five fingertips sense contact as a simulated hand turns a bulb that starts partway in the socket. A circuit of 232 metriplectic neurons can change its grip during the turn. We supplied the rhythm and mapping to the finger joints. A separate force rule guides the arm. The hand is positioned using inverse kinematics before each trial.
 

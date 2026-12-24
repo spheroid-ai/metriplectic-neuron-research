@@ -22,7 +22,7 @@ Our network is built from groups of metriplectic neurons. Their rhythms help det
 
 ## Learning by doing · 24 December 2026
 
-[![A simulated five-finger hand lifts a glowing bulb](lifting/lifting.jpg)](https://spheroid.ai/research/lifting/)
+[![A simulated five-finger hand lifts a glowing bulb](lifting/lifting.jpg)](https://spheroid.ai/research/#lifting)
 
 Small newborn networks found their own way to pick up a standing light bulb in simulation. Each has 140 spiking oscillator cells and started with random movements. There were no demonstrations and no backpropagation through time.
 
@@ -30,17 +30,17 @@ Alone with 240 new bulbs each, 16 networks lift **84.8%** on average, the best 9
 
 The cells are Landau–Phasor neurons, an architecture we develop alongside metriplectic neurons. We have not compared them with ordinary cells. Bulbs behind the socket are still harder, 72.0%, and thin, slippery ones much harder, 45.6%.
 
-[Watch the film and compare the brains](https://spheroid.ai/research/lifting/) · [Methods and limits](lifting/README.md) · [Counts of every brain](lifting/brains.csv)
+[Watch the film and compare the brains](https://spheroid.ai/research/#lifting) · [Methods and limits](lifting/README.md) · [Counts of every brain](lifting/brains.csv)
 
 ## Turning by touch · 21 December 2026
 
-[![A simulated hand turns a bulb while the panel shows touch, grip updates and joint commands](turning/turning.jpg)](https://spheroid.ai/research/turning/)
+[![A simulated hand turns a bulb while the panel shows touch, grip updates and joint commands](turning/turning.jpg)](https://spheroid.ai/research/#turning)
 
 In a separate experiment, the bulb starts partway in the socket. A circuit of **232 metriplectic neurons** uses fingertip forces to adjust the grip as the fingers turn. We supplied the rhythm, starting pose, joint calibration and a force rule that guides the arm down.
 
 With limited socket guidance, 12 of 20 cases passed with grip updates and 5 without them at a 2 ms timestep. An additional check requiring less than 2.5 mm overlap across all simulated parts reduced those counts to 3 and 4. One network that learns the whole movement, from pickup to final seating, remains open.
 
-[Watch the film and compare the trials](https://spheroid.ai/research/turning/) · [Methods and limits](turning/README.md) · [Aggregate results](turning/counts.csv)
+[Watch the film and compare the trials](https://spheroid.ai/research/#turning) · [Methods and limits](turning/README.md) · [Aggregate results](turning/counts.csv)
 
 ## Smaller studies · December 2026
 
@@ -76,7 +76,7 @@ Robotic manipulation lets us measure how sensory information changes a movement 
 | Can practice change a later movement? | Retaining a memory of touch changed when a trained hand released a key after a reset. The benefit on a familiar exercise has yet to transfer to a changed instrument. |
 | Which signals matter? | Shifting the timing of selected populations changed motor commands. Removing a specific pathway eliminated that effect. |
 
-For the full story, open **index.html** locally. The main article leads with the architecture. Expand each study to see the traces, methods and competing explanations. The [measurement guide](data/README.md), [analysis code](analyze.py) and [local rule](interaction.py) support closer inspection.
+For the full story, open **index.html** locally. The studies come first, the newest on top, then the main article. Expand each study and chapter to see the traces, methods and competing explanations. The [measurement guide](data/README.md), [analysis code](analyze.py) and [local rule](interaction.py) support closer inspection.
 
 Our first proposed industrial trial would compare the engineering effort needed to adapt an existing robot cell to a new connector. We would hold inspection quality, cycle time and force limits fixed. The [team and proposed trial](https://spheroid.ai/research/#company) are part of the article. The results here come from simulation.
 
@@ -84,7 +84,7 @@ The research builds on [Criticality & Deep Learning I](https://arxiv.org/abs/170
 
 ## Read offline
 
-Download a repository snapshot, extract it and open index.html in a browser. The video, diagrams, tables and styles load from the same directory. No build, third-party web scripts or remote data calls are required. If serving it over HTTP, use a local static server in this folder only. Links to the Spheroid homepage, GitHub and external papers require a connection. The hero, ideal tree maze, clock diagrams, signal path and budget example are illustrations. The main film pairs the Wave motion with fingertip loads and sensory spikes from that run. Its expandable companion shows an earlier run. The [synchronised hand diagrams](https://spheroid.ai/research/#comparison) reconstruct three layouts and a separate matched replay from recorded poses. Twelve CSVs cover circuit interventions, practice, paired piano comparisons and the Wave displacement study. The five simulated fingertip pads provide forces and torques. No physical-hand calibration or hardware transfer is claimed.
+Download a repository snapshot, extract it and open index.html in a browser. The video, diagrams, tables and styles load from the same directory. No build, third-party web scripts or remote data calls are required. If serving it over HTTP, use a local static server in this folder only. Links to the Spheroid homepage, GitHub and external papers require a connection. The wave field at the head of the article, ideal tree maze, clock diagrams, signal path and budget example are illustrations. The main film pairs the Wave motion with fingertip loads and sensory spikes from that run. Its expandable companion shows an earlier run. The [synchronised hand diagrams](https://spheroid.ai/research/#comparison) reconstruct three layouts and a separate matched replay from recorded poses. Twelve CSVs cover circuit interventions, practice, paired piano comparisons and the Wave displacement study. The five simulated fingertip pads provide forces and torques. No physical-hand calibration or hardware transfer is claimed.
 
 ## Reproduce the analysis
 

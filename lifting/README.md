@@ -2,7 +2,7 @@
 
 Spheroid Research · 24 December 2026 · Simulation note
 
-[Watch and compare the brains](https://spheroid.ai/research/lifting/) · [Video](learning-by-doing.mp4) · [Counts of every brain](brains.csv)
+[Watch and compare the brains](https://spheroid.ai/research/#lifting) · [Video](learning-by-doing.mp4) · [Counts of every brain](brains.csv)
 
 Newborn networks learned to pick up a standing light bulb with a simulated UR5e arm and Sharpa Wave hand. Each has 140 spiking oscillator cells. 56 feel, 84 command, and the two groups meet only in eight shared patterns. There were no demonstrations, joint targets or finger timings, and no backpropagation through time.
 
